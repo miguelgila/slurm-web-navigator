@@ -1,0 +1,174 @@
+import pytest
+
+from swn.config import ConfigError, load_config, parse_config
+
+FULL = """
+server:
+  poll_interval: 20
+clusters:
+  - id: daint
+    name: Daint
+    description: optional text
+    slurmrestd:
+      url: http://slurmrestd.example:6820/
+      api_version: auto
+      user: swn
+      token_file: /etc/swn/secrets/daint.token
+      jwt_key_file: null
+      verify_tls: true
+      ca_file: null
+      timeout: 30
+    poll_interval: 10
+    topology:
+      source: auto
+      file: null
+      layout_file: null
+  - id: demo
+    name: Demo
+    demo: { nodes: 5000 }
+"""
+
+
+def test_full_example(tmp_path):
+    path = tmp_path / "config.yaml"
+    path.write_text(FULL)
+    config = load_config({"SWN_CONFIG": str(path)})
+    daint, demo = config.clusters
+    assert daint.id == "daint" and daint.name == "Daint"
+    assert daint.description == "optional text"
+    assert daint.poll_interval == 10
+    assert daint.slurmrestd.url == "http://slurmrestd.example:6820"
+    assert daint.slurmrestd.token_file == "/etc/swn/secrets/daint.token"
+    assert daint.slurmrestd.verify_tls is True
+    assert daint.topology.source == "auto"
+    assert daint.demo is None
+    assert demo.demo.nodes == 5000
+    assert demo.demo.job_resources is False
+    assert demo.poll_interval == 20
+    assert demo.slurmrestd is None
+
+
+def test_defaults():
+    config = parse_config({"clusters": [{"id": "c1", "slurmrestd": {"url": "https://x"}}]})
+    (cluster,) = config.clusters
+    assert cluster.name == "c1"
+    assert cluster.poll_interval == 20
+    assert cluster.slurmrestd.api_version == "auto"
+    assert cluster.slurmrestd.timeout == 30
+
+
+@pytest.mark.parametrize(
+    ("data", "message"),
+    [
+        ([], "expected a mapping"),
+        (None, "non-empty list"),
+        ({"clusters": []}, "non-empty list"),
+        ({"clusters": [{"slurmrestd": {"url": "http://x"}}]}, r"clusters\[0\]\.id"),
+        ({"clusters": [{"id": "a b", "demo": True}]}, "letters, digits"),
+        ({"clusters": [{"id": "a"}]}, "exactly one of"),
+        ({"clusters": [{"id": "a", "demo": True, "slurmrestd": {"url": "http://x"}}]}, "exactly"),
+        ({"clusters": [{"id": "a", "demo": True}, {"id": "a", "demo": True}]}, "duplicate id"),
+        ({"clusters": [{"id": "a", "slurmrestd": {"url": "x"}}]}, "url"),
+        (
+            {"clusters": [{"id": "a", "slurmrestd": {"url": "http://x", "api_version": "42"}}]},
+            "api",
+        ),
+        (
+            {
+                "clusters": [
+                    {"id": "a", "slurmrestd": {"url": "http://x", "token": "t", "token_env": "E"}}
+                ]
+            },
+            "only one of token, token_env",
+        ),
+        (
+            {"clusters": [{"id": "a", "slurmrestd": {"url": "http://x", "jwt_key_file": "/k"}}]},
+            "user",
+        ),
+        (
+            {"clusters": [{"id": "a", "slurmrestd": {"url": "http://x", "verify_tls": "no"}}]},
+            "bool",
+        ),
+        ({"clusters": [{"id": "a", "slurmrestd": {"url": "http://x", "timeout": 0}}]}, "positive"),
+        (
+            {"clusters": [{"id": "a", "slurmrestd": {"url": "http://x", "tokn": "t"}}]},
+            "unknown key",
+        ),
+        ({"clusters": [{"id": "a", "demo": {"nodes": 0}}]}, "nodes"),
+        ({"clusters": [{"id": "a", "demo": True, "topology": {"source": "magic"}}]}, "source"),
+        ({"clusters": [{"id": "a", "demo": True, "topology": {"source": "file"}}]}, "file"),
+        (
+            {"clusters": [{"id": "a", "demo": True, "topology": {"source": "layout"}}]},
+            "layout_file",
+        ),
+        ({"server": {"poll_interval": -1}, "clusters": [{"id": "a", "demo": True}]}, "positive"),
+        ({"clusters": [{"id": "a", "demo": True}], "extra": 1}, "unknown key"),
+    ],
+)
+def test_validation_errors(data, message):
+    with pytest.raises(ConfigError, match=message):
+        parse_config(data)
+
+
+def test_demo_fallback_without_anything(tmp_path, monkeypatch):
+    monkeypatch.setattr("swn.config.DEFAULT_CONFIG_PATH", str(tmp_path / "absent.yaml"))
+    (cluster,) = load_config({}).clusters
+    assert cluster.id == "demo" and cluster.demo.nodes == 5000
+
+
+def test_swn_demo_wins(tmp_path):
+    path = tmp_path / "config.yaml"
+    path.write_text(FULL)
+    (cluster,) = load_config({"SWN_DEMO": "1", "SWN_CONFIG": str(path)}).clusters
+    assert cluster.demo is not None
+
+
+def test_env_shortcut(tmp_path, monkeypatch):
+    monkeypatch.setattr("swn.config.DEFAULT_CONFIG_PATH", str(tmp_path / "absent.yaml"))
+    env = {
+        "SWN_SLURMRESTD_URL": "http://ctl:6820",
+        "SWN_SLURMRESTD_TOKEN": "abc",
+        "SWN_SLURMRESTD_USER": "swn",
+        "SWN_CLUSTER_NAME": "My Cluster",
+    }
+    (cluster,) = load_config(env).clusters
+    assert cluster.id == "my-cluster" and cluster.name == "My Cluster"
+    assert cluster.slurmrestd.url == "http://ctl:6820"
+    assert cluster.slurmrestd.token == "abc"
+    assert cluster.slurmrestd.user == "swn"
+
+
+def test_explicit_config_errors(tmp_path):
+    with pytest.raises(ConfigError, match="cannot read"):
+        load_config({"SWN_CONFIG": str(tmp_path / "missing.yaml")})
+    bad = tmp_path / "bad.yaml"
+    bad.write_text("clusters: [\n")
+    with pytest.raises(ConfigError, match="invalid YAML"):
+        load_config({"SWN_CONFIG": str(bad)})
+    invalid = tmp_path / "invalid.yaml"
+    invalid.write_text("clusters: []\n")
+    with pytest.raises(ConfigError, match=f"{invalid}: clusters"):
+        load_config({"SWN_CONFIG": str(invalid)})
+
+
+def test_show_job_commands():
+    base = {"clusters": [{"id": "a", "demo": True}]}
+    assert parse_config(base).show_job_commands is False
+    on = parse_config({**base, "server": {"show_job_commands": True}})
+    assert on.show_job_commands is True
+    with pytest.raises(ConfigError, match="bool"):
+        parse_config({**base, "server": {"show_job_commands": "yes"}})
+
+
+def test_token_value_is_not_echoed():
+    data = {"clusters": [{"id": "a", "slurmrestd": {"url": "http://x", "token": 12345678}}]}
+    with pytest.raises(ConfigError) as err:
+        parse_config(data)
+    assert "12345678" not in str(err.value)
+
+
+def test_demo_job_resources_option():
+    config = parse_config({"clusters": [{"id": "d", "demo": {"job_resources": True}}]})
+    assert config.clusters[0].demo.job_resources is True
+    with pytest.raises(ConfigError, match="job_resources"):
+        parse_config({"clusters": [{"id": "d", "demo": {"job_resources": 1}}]})

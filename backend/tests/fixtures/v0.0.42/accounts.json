@@ -1,0 +1,74 @@
+{
+ "accounts": [
+  {
+   "associations": [],
+   "coordinators": [],
+   "description": "default root account",
+   "name": "root",
+   "organization": "root",
+   "flags": []
+  },
+  {
+   "associations": [],
+   "coordinators": [],
+   "description": "physics",
+   "name": "physics",
+   "organization": "science",
+   "flags": []
+  },
+  {
+   "associations": [],
+   "coordinators": [],
+   "description": "astrophysics",
+   "name": "astro",
+   "organization": "science",
+   "flags": []
+  },
+  {
+   "associations": [],
+   "coordinators": [],
+   "description": "machine learning",
+   "name": "ml",
+   "organization": "science",
+   "flags": []
+  },
+  {
+   "associations": [],
+   "coordinators": [],
+   "description": "biology",
+   "name": "bio",
+   "organization": "life",
+   "flags": []
+  }
+ ],
+ "last_update": {
+  "set": true,
+  "infinite": false,
+  "number": 1764442000
+ },
+ "meta": {
+  "plugin": {
+   "type": "openapi/slurmctld",
+   "name": "Slurm OpenAPI slurmctld",
+   "data_parser": "data_parser/v0.0.42",
+   "accounting_storage": "accounting_storage/slurmdbd"
+  },
+  "client": {
+   "source": "[10.0.0.5]:41234(fd:9)",
+   "user": "swn",
+   "group": "swn"
+  },
+  "command": [],
+  "slurm": {
+   "version": {
+    "major": "24",
+    "micro": "3",
+    "minor": "11"
+   },
+   "release": "24.11.3",
+   "cluster": "test"
+  }
+ },
+ "errors": [],
+ "warnings": []
+}

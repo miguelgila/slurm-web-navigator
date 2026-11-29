@@ -1,0 +1,21 @@
+apiVersion: v2
+name: slurm-web-navigator
+description: Read-only web dashboard for one or more Slurm clusters, fed by slurmrestd.
+type: application
+# Overwritten from the git tag by the release workflow.
+version: 0.1.0
+appVersion: "0.1.0"
+kubeVersion: ">=1.25.0-0"
+home: https://github.com/miguelgila/slurm-web-navigator
+sources:
+  - https://github.com/miguelgila/slurm-web-navigator
+maintainers:
+  - name: Miguel Gila
+    url: https://github.com/miguelgila
+keywords:
+  - slurm
+  - hpc
+  - dashboard
+  - slurmrestd
+annotations:
+  licenses: Apache-2.0

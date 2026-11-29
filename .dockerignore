@@ -1,0 +1,21 @@
+# Keep the build context to what the Dockerfile copies.
+*
+!backend/
+!frontend/
+
+# Local build and tool output inside the allowed directories.
+**/node_modules
+**/dist
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.ruff_cache
+**/.mypy_cache
+**/*.egg-info
+**/coverage
+**/.coverage
+**/.DS_Store
+**/.env
+**/.env.*
+backend/tests/

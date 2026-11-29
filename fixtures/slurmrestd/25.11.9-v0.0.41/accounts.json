@@ -1,0 +1,133 @@
+{
+  "accounts": [
+    {
+      "associations": [],
+      "coordinators": [],
+      "description": "machine learning",
+      "name": "ai",
+      "organization": "engineering",
+      "flags": []
+    },
+    {
+      "associations": [],
+      "coordinators": [],
+      "description": "astrophysics simulations",
+      "name": "astro",
+      "organization": "science",
+      "flags": []
+    },
+    {
+      "associations": [],
+      "coordinators": [],
+      "description": "chemistry department",
+      "name": "chemistry",
+      "organization": "science",
+      "flags": []
+    },
+    {
+      "associations": [],
+      "coordinators": [],
+      "description": "engineering",
+      "name": "engineering",
+      "organization": "engineering",
+      "flags": []
+    },
+    {
+      "associations": [],
+      "coordinators": [],
+      "description": "high energy physics",
+      "name": "hep",
+      "organization": "science",
+      "flags": []
+    },
+    {
+      "associations": [],
+      "coordinators": [],
+      "description": "hpc operations",
+      "name": "hpc",
+      "organization": "engineering",
+      "flags": []
+    },
+    {
+      "associations": [],
+      "coordinators": [],
+      "description": "language models",
+      "name": "llm",
+      "organization": "engineering",
+      "flags": []
+    },
+    {
+      "associations": [],
+      "coordinators": [],
+      "description": "physics department",
+      "name": "physics",
+      "organization": "science",
+      "flags": []
+    },
+    {
+      "associations": [],
+      "coordinators": [],
+      "description": "quantum chemistry",
+      "name": "qchem",
+      "organization": "science",
+      "flags": []
+    },
+    {
+      "associations": [],
+      "coordinators": [],
+      "description": "default root account",
+      "name": "root",
+      "organization": "root",
+      "flags": []
+    },
+    {
+      "associations": [],
+      "coordinators": [],
+      "description": "natural sciences",
+      "name": "science",
+      "organization": "science",
+      "flags": []
+    },
+    {
+      "associations": [],
+      "coordinators": [],
+      "description": "tooling and benchmarks",
+      "name": "tools",
+      "organization": "engineering",
+      "flags": []
+    },
+    {
+      "associations": [],
+      "coordinators": [],
+      "description": "computer vision",
+      "name": "vision",
+      "organization": "engineering",
+      "flags": []
+    }
+  ],
+  "meta": {
+    "plugin": {
+      "type": "openapi/slurmdbd",
+      "name": "Slurm OpenAPI slurmdbd",
+      "data_parser": "data_parser/v0.0.41",
+      "accounting_storage": "accounting_storage/slurmdbd"
+    },
+    "client": {
+      "source": "slurmrestd:6820(fd:9)",
+      "user": "nobody",
+      "group": ""
+    },
+    "command": [],
+    "slurm": {
+      "version": {
+        "major": "25",
+        "micro": "9",
+        "minor": "11"
+      },
+      "release": "25.11.9",
+      "cluster": "swn-dev"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

@@ -1,0 +1,111 @@
+{
+  "reservations": [
+    {
+      "accounts": "",
+      "burst_buffer": "",
+      "core_count": 128,
+      "core_specializations": [],
+      "end_time": {
+        "set": true,
+        "infinite": false,
+        "number": 1796581784
+      },
+      "features": "",
+      "flags": [
+        "IGNORE_JOBS",
+        "SPEC_NODES"
+      ],
+      "groups": "",
+      "licenses": "",
+      "max_start_delay": 0,
+      "name": "workshop",
+      "node_count": 2,
+      "node_list": "nid[001044-001045]",
+      "partition": "",
+      "purge_completed": {
+        "time": {
+          "set": true,
+          "infinite": false,
+          "number": 300
+        }
+      },
+      "start_time": {
+        "set": true,
+        "infinite": false,
+        "number": 1795976984
+      },
+      "watts": {},
+      "tres": "cpu=128",
+      "users": "alice,bob"
+    },
+    {
+      "accounts": "",
+      "burst_buffer": "",
+      "core_count": 864,
+      "core_specializations": [],
+      "end_time": {
+        "set": true,
+        "infinite": false,
+        "number": 1796077784
+      },
+      "features": "",
+      "flags": [
+        "MAINT",
+        "IGNORE_JOBS",
+        "SPEC_NODES"
+      ],
+      "groups": "",
+      "licenses": "",
+      "max_start_delay": 0,
+      "name": "gh200-maint",
+      "node_count": 3,
+      "node_list": "nid[002012-002014]",
+      "partition": "",
+      "purge_completed": {
+        "time": {
+          "set": true,
+          "infinite": false,
+          "number": 300
+        }
+      },
+      "start_time": {
+        "set": true,
+        "infinite": false,
+        "number": 1796063384
+      },
+      "watts": {},
+      "tres": "cpu=864",
+      "users": "root"
+    }
+  ],
+  "last_update": {
+    "set": true,
+    "infinite": false,
+    "number": 1795977164
+  },
+  "meta": {
+    "plugin": {
+      "type": "openapi/slurmctld",
+      "name": "Slurm OpenAPI slurmctld",
+      "data_parser": "data_parser/v0.0.41",
+      "accounting_storage": "accounting_storage/slurmdbd"
+    },
+    "client": {
+      "source": "slurmrestd:6820(fd:9)",
+      "user": "root",
+      "group": "root"
+    },
+    "command": [],
+    "slurm": {
+      "version": {
+        "major": "25",
+        "micro": "9",
+        "minor": "11"
+      },
+      "release": "25.11.9",
+      "cluster": "swn-dev"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

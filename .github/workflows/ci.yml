@@ -1,0 +1,196 @@
+name: CI
+
+# Runs on pull requests. Pushes to main and release tags run the same jobs
+# through release.yml, which calls this workflow before publishing anything.
+
+on:
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      version:
+        description: Version baked into the test image and expected from /api/version
+        type: string
+        required: false
+        default: ""
+
+# Only pull requests share a group, so a new push to a PR cancels the old run.
+# When called from release.yml every run gets its own group; that workflow
+# has its own concurrency settings.
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: "26"
+  KUBECONFORM_VERSION: v0.8.0
+  CHART_DIR: deploy/helm/slurm-web-navigator
+  IMAGE: slurm-web-navigator:ci
+
+jobs:
+  backend:
+    name: Backend (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.12 is what the image ships; 3.13 guards requires-python >= 3.12.
+        python: ["3.12", "3.13"]
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Ruff
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Tests
+        run: pytest
+
+  frontend:
+    name: Frontend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  chart:
+    name: Helm chart
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: azure/setup-helm@v5
+      - name: Install kubeconform
+        run: |
+          curl -sSfL "https://github.com/yannh/kubeconform/releases/download/${KUBECONFORM_VERSION}/kubeconform-linux-amd64.tar.gz" \
+            | sudo tar -xz -C /usr/local/bin kubeconform
+      - name: Lint and validate
+        run: |
+          set -euo pipefail
+          for values in "" "$CHART_DIR"/ci/*.yaml; do
+            args=()
+            [ -n "$values" ] && args=(-f "$values")
+            echo "::group::${values:-default values}"
+            helm lint --strict "$CHART_DIR" "${args[@]}"
+            helm template swn "$CHART_DIR" "${args[@]}" | kubeconform -strict -summary
+            echo "::endgroup::"
+          done
+
+  image:
+    name: Image
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: version
+        name: Version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: echo "version=${INPUT_VERSION:-dev-${GITHUB_SHA::7}}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v4
+      - name: Build
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64
+          push: false
+          tags: ${{ env.IMAGE }}
+          build-args: |
+            VERSION=${{ steps.version.outputs.version }}
+            REVISION=${{ github.sha }}
+          outputs: type=docker,dest=${{ runner.temp }}/image.tar
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - uses: actions/upload-artifact@v7
+        with:
+          name: image
+          path: ${{ runner.temp }}/image.tar
+          retention-days: 1
+
+  e2e:
+    name: End to end (kind)
+    runs-on: ubuntu-latest
+    needs: [image, chart]
+    env:
+      VERSION: ${{ needs.image.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: image
+          path: ${{ runner.temp }}
+      - name: Smoke test with docker run
+        run: |
+          set -euo pipefail
+          docker load -i "$RUNNER_TEMP/image.tar"
+          docker run -d --name swn --read-only --cap-drop ALL --tmpfs /tmp -p 8080:8080 "$IMAGE"
+          for _ in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8080/api/health && break
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8080/api/health | jq -e '.status == "ok"'
+          curl -fsS http://127.0.0.1:8080/api/clusters | jq -e 'length >= 1'
+          curl -fsS http://127.0.0.1:8080/api/version | jq -e --arg v "$VERSION" '.version == $v'
+          curl -fsS -o /dev/null http://127.0.0.1:8080/
+      - name: Container logs
+        if: always()
+        run: docker logs swn || true
+      - uses: helm/kind-action@v1
+        with:
+          cluster_name: swn
+      - uses: azure/setup-helm@v5
+      - name: Install chart
+        run: |
+          set -euo pipefail
+          kind load image-archive "$RUNNER_TEMP/image.tar" --name swn
+          helm install swn "$CHART_DIR" \
+            --namespace swn --create-namespace \
+            --set image.repository="${IMAGE%%:*}" \
+            --set image.tag="${IMAGE##*:}" \
+            --set image.pullPolicy=Never \
+            --wait --timeout 3m
+          kubectl -n swn rollout status deploy/swn-slurm-web-navigator --timeout 2m
+      - name: Query through port-forward
+        run: |
+          set -euo pipefail
+          kubectl -n swn port-forward svc/swn-slurm-web-navigator 18080:80 >/tmp/pf.log 2>&1 &
+          for _ in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:18080/api/health && break
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:18080/api/health | jq -e '.status == "ok"'
+          curl -fsS http://127.0.0.1:18080/api/clusters | jq -e 'length >= 1 and .[0].demo == true'
+          curl -fsS http://127.0.0.1:18080/api/version | jq -e --arg v "$VERSION" '.version == $v'
+          curl -fsS http://127.0.0.1:18080/ | grep -qi '<html'
+      - name: Helm test
+        run: helm test swn -n swn --logs
+      - name: Diagnostics
+        if: failure()
+        run: |
+          kubectl -n swn get all,cm,secret -o wide || true
+          kubectl -n swn describe pods || true
+          kubectl -n swn logs deploy/swn-slurm-web-navigator --all-containers || true

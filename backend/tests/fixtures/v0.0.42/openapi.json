@@ -1,0 +1,12 @@
+{
+ "openapi": "3.0.3",
+ "info": {"title": "Slurm REST API", "version": "Slurm-24.11.3"},
+ "paths": {
+  "/slurm/v0.0.40/ping/": {},
+  "/slurm/v0.0.41/ping/": {},
+  "/slurm/v0.0.42/ping/": {},
+  "/slurm/v0.0.42/nodes/": {},
+  "/slurmdb/v0.0.42/qos/": {},
+  "/openapi/v3": {}
+ }
+}

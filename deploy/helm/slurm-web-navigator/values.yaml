@@ -1,0 +1,211 @@
+# Default values for slurm-web-navigator.
+#
+# With these defaults the chart deploys the dashboard in demo mode: one
+# synthetic cluster, no slurmrestd needed. Add entries to `config.clusters`
+# to point it at real clusters.
+
+# -- Number of pods. Keep 1: each pod polls slurmrestd on its own and keeps
+# its snapshot in memory, so more replicas only multiply the load on Slurm.
+replicaCount: 1
+
+image:
+  repository: ghcr.io/miguelgila/slurm-web-navigator
+  # -- Defaults to the chart appVersion.
+  tag: ""
+  # -- Pin by digest (sha256:...). Takes precedence over tag.
+  digest: ""
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+# -- Extra labels added to every object.
+commonLabels: {}
+
+# -- Application configuration, rendered verbatim into config.yaml and
+# mounted at /etc/swn/config/config.yaml (SWN_CONFIG points there).
+# The format is the one documented in the project README.
+#
+# `clusters: []` renders no config file at all: the app then uses the
+# single-cluster SWN_SLURMRESTD_* variables from `env` if set, or demo mode.
+#
+# Multi-cluster example (tokens come from `secrets` below, mounted under
+# /etc/swn/secrets; topology files from `topologyFiles`, mounted under
+# /etc/swn/topology):
+#
+#   config:
+#     server:
+#       poll_interval: 20
+#       show_job_commands: false   # job command lines may contain secrets
+#     clusters:
+#       - id: daint
+#         name: Daint
+#         description: GH200 production system
+#         slurmrestd:
+#           url: http://slurmrestd.daint.example:6820
+#           api_version: auto
+#           user: swn
+#           token_file: /etc/swn/secrets/daint.token
+#           verify_tls: true
+#         topology:
+#           source: file
+#           file: /etc/swn/topology/daint-topology.conf
+#       - id: eiger
+#         name: Eiger
+#         slurmrestd:
+#           url: https://slurmrestd.eiger.example:6820
+#           user: swn
+#           token_file: /etc/swn/secrets/eiger.token
+#           ca_file: /etc/swn/secrets/eiger-ca.pem
+#         poll_interval: 60
+#         topology:
+#           source: layout
+#           layout_file: /etc/swn/topology/eiger-layout.yaml
+#       - id: demo
+#         name: Demo
+#         demo:
+#           nodes: 2000
+config:
+  server:
+    poll_interval: 20
+  clusters: []
+
+secrets:
+  # -- Use a Secret you manage yourself (for example with sealed-secrets or
+  # external-secrets). Every key becomes a file in /etc/swn/secrets.
+  # When set, `tokens` is ignored.
+  existingSecret: ""
+  # -- Inline secrets; the chart creates a Secret from them. Each key is the
+  # file name under /etc/swn/secrets, each value its content. Fine for
+  # testing; prefer existingSecret in production.
+  #   tokens:
+  #     daint.token: "eyJhbGciOi..."
+  tokens: {}
+
+# -- Topology or layout files, rendered into a ConfigMap and mounted at
+# /etc/swn/topology. Each key is a file name, each value its content.
+#   topologyFiles:
+#     daint-topology.conf: |
+#       SwitchName=s0 Nodes=nid[001000-001063]
+#     eiger-layout.yaml: |
+#       levels: [room, rack]
+#       tree:
+#         - name: room-1
+#           children:
+#             - { name: rack-01, nodes: "nid[000001-000064]" }
+topologyFiles: {}
+
+# -- Extra environment variables for the container, e.g. the single-cluster
+# shortcut (SWN_SLURMRESTD_URL, SWN_SLURMRESTD_USER, SWN_CLUSTER_NAME) or
+# variables referenced by `token_env` in the config.
+#   env:
+#     - name: SWN_SLURMRESTD_TOKEN
+#       valueFrom:
+#         secretKeyRef: { name: my-token, key: token }
+env: []
+# -- Extra envFrom sources (ConfigMaps or Secrets).
+envFrom: []
+
+# -- Extra volumes and mounts, e.g. a CA bundle ConfigMap.
+extraVolumes: []
+extraVolumeMounts: []
+
+serviceAccount:
+  create: true
+  name: ""
+  annotations: {}
+  # -- The app never talks to the Kubernetes API.
+  automountServiceAccountToken: false
+
+podAnnotations: {}
+podLabels: {}
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  runAsGroup: 10001
+  fsGroup: 10001
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  privileged: false
+  capabilities:
+    drop:
+      - ALL
+
+service:
+  type: ClusterIP
+  port: 80
+  annotations: {}
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  #   cert-manager.io/cluster-issuer: letsencrypt
+  hosts:
+    - host: swn.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+  #  - secretName: swn-tls
+  #    hosts:
+  #      - swn.example.com
+
+# -- Memory grows with the number of jobs slurmrestd returns; see "Sizing"
+# in the chart README.
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    memory: 1Gi
+
+livenessProbe:
+  httpGet:
+    path: /api/health
+    port: http
+  periodSeconds: 20
+  timeoutSeconds: 3
+  failureThreshold: 3
+readinessProbe:
+  httpGet:
+    path: /api/health
+    port: http
+  periodSeconds: 10
+  timeoutSeconds: 3
+  failureThreshold: 3
+startupProbe:
+  httpGet:
+    path: /api/health
+    port: http
+  periodSeconds: 2
+  timeoutSeconds: 3
+  failureThreshold: 30
+
+networkPolicy:
+  enabled: false
+  # -- Who may reach the pod on its HTTP port. Empty means anyone. The
+  # chart's `helm test` pod is always allowed.
+  #   ingressFrom:
+  #     - namespaceSelector:
+  #         matchLabels:
+  #           kubernetes.io/metadata.name: ingress-nginx
+  ingressFrom: []
+  # -- Egress rules. Empty means egress is not restricted. When set, DNS to
+  # any destination is allowed automatically; add a rule per slurmrestd.
+  #   egress:
+  #     - to:
+  #         - ipBlock: { cidr: 10.10.0.0/16 }
+  #       ports:
+  #         - { port: 6820, protocol: TCP }
+  egress: []
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+priorityClassName: ""

@@ -1,0 +1,11 @@
+SwitchName=leaf-c1 Level=0 LinkSpeed=1 Nodes=nid[001000-001007]
+SwitchName=leaf-c2 Level=0 LinkSpeed=1 Nodes=nid[001008-001015]
+SwitchName=leaf-c3 Level=0 LinkSpeed=1 Nodes=nid[001016-001023]
+SwitchName=leaf-c4 Level=0 LinkSpeed=1 Nodes=nid[001024-001031]
+SwitchName=leaf-c5 Level=0 LinkSpeed=1 Nodes=nid[001032-001039]
+SwitchName=leaf-c6 Level=0 LinkSpeed=1 Nodes=nid[001040-001047]
+SwitchName=leaf-g1 Level=0 LinkSpeed=1 Nodes=nid[002000-002007]
+SwitchName=leaf-g2 Level=0 LinkSpeed=1 Nodes=nid[002008-002015]
+SwitchName=leaf-a1 Level=0 LinkSpeed=1 Nodes=nid[003000-003007]
+SwitchName=spine-cpu Level=1 LinkSpeed=1 Nodes=nid[001000-001047] Switches=leaf-c[1-6]
+SwitchName=spine-gpu Level=1 LinkSpeed=1 Nodes=nid[002000-002015,003000-003007] Switches=leaf-g[1-2],leaf-a1

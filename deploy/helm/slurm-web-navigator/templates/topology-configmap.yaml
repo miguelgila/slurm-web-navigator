@@ -1,0 +1,10 @@
+{{- if .Values.topologyFiles }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "swn.fullname" . }}-topology
+  labels:
+    {{- include "swn.labels" . | nindent 4 }}
+data:
+  {{- toYaml .Values.topologyFiles | nindent 2 }}
+{{- end }}

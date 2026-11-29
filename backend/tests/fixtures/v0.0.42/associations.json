@@ -1,0 +1,1041 @@
+{
+ "associations": [
+  {
+   "accounting": [],
+   "account": "root",
+   "cluster": "test",
+   "comment": "",
+   "default": {
+    "qos": ""
+   },
+   "flags": [],
+   "max": {
+    "jobs": {
+     "per": {
+      "count": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "accruing": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "submitted": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "wall_clock": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      }
+     },
+     "active": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     },
+     "accruing": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     },
+     "total": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     }
+    },
+    "tres": {
+     "total": [],
+     "group": {
+      "minutes": [],
+      "active": []
+     },
+     "minutes": {
+      "total": [],
+      "per": {
+       "job": []
+      }
+     },
+     "per": {
+      "job": [],
+      "node": []
+     }
+    },
+    "per": {
+     "account": {
+      "wall_clock": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      }
+     }
+    }
+   },
+   "id": 1,
+   "is_default": false,
+   "lineage": "/root/",
+   "min": {
+    "priority_threshold": {
+     "set": false,
+     "infinite": true,
+     "number": 0
+    }
+   },
+   "parent_account": "",
+   "partition": "",
+   "priority": {
+    "set": false,
+    "infinite": true,
+    "number": 0
+   },
+   "qos": [
+    "normal",
+    "debug"
+   ],
+   "shares_raw": 1,
+   "user": ""
+  },
+  {
+   "accounting": [],
+   "account": "root",
+   "cluster": "test",
+   "comment": "",
+   "default": {
+    "qos": ""
+   },
+   "flags": [],
+   "max": {
+    "jobs": {
+     "per": {
+      "count": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "accruing": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "submitted": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "wall_clock": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      }
+     },
+     "active": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     },
+     "accruing": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     },
+     "total": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     }
+    },
+    "tres": {
+     "total": [],
+     "group": {
+      "minutes": [],
+      "active": []
+     },
+     "minutes": {
+      "total": [],
+      "per": {
+       "job": []
+      }
+     },
+     "per": {
+      "job": [],
+      "node": []
+     }
+    },
+    "per": {
+     "account": {
+      "wall_clock": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      }
+     }
+    }
+   },
+   "id": 1,
+   "is_default": true,
+   "lineage": "/root/0-root/",
+   "min": {
+    "priority_threshold": {
+     "set": false,
+     "infinite": true,
+     "number": 0
+    }
+   },
+   "parent_account": "",
+   "partition": "",
+   "priority": {
+    "set": false,
+    "infinite": true,
+    "number": 0
+   },
+   "qos": [
+    "normal",
+    "debug"
+   ],
+   "shares_raw": 1,
+   "user": "root"
+  },
+  {
+   "accounting": [],
+   "account": "physics",
+   "cluster": "test",
+   "comment": "",
+   "default": {
+    "qos": ""
+   },
+   "flags": [],
+   "max": {
+    "jobs": {
+     "per": {
+      "count": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "accruing": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "submitted": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "wall_clock": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      }
+     },
+     "active": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     },
+     "accruing": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     },
+     "total": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     }
+    },
+    "tres": {
+     "total": [],
+     "group": {
+      "minutes": [],
+      "active": []
+     },
+     "minutes": {
+      "total": [],
+      "per": {
+       "job": []
+      }
+     },
+     "per": {
+      "job": [],
+      "node": []
+     }
+    },
+    "per": {
+     "account": {
+      "wall_clock": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      }
+     }
+    }
+   },
+   "id": 1,
+   "is_default": false,
+   "lineage": "/physics/",
+   "min": {
+    "priority_threshold": {
+     "set": false,
+     "infinite": true,
+     "number": 0
+    }
+   },
+   "parent_account": "root",
+   "partition": "",
+   "priority": {
+    "set": false,
+    "infinite": true,
+    "number": 0
+   },
+   "qos": [
+    "normal",
+    "debug"
+   ],
+   "shares_raw": 1,
+   "user": ""
+  },
+  {
+   "accounting": [],
+   "account": "astro",
+   "cluster": "test",
+   "comment": "",
+   "default": {
+    "qos": ""
+   },
+   "flags": [],
+   "max": {
+    "jobs": {
+     "per": {
+      "count": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "accruing": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "submitted": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "wall_clock": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      }
+     },
+     "active": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     },
+     "accruing": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     },
+     "total": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     }
+    },
+    "tres": {
+     "total": [
+      {
+       "type": "cpu",
+       "name": "",
+       "id": 1,
+       "count": 1024
+      }
+     ],
+     "group": {
+      "minutes": [],
+      "active": []
+     },
+     "minutes": {
+      "total": [],
+      "per": {
+       "job": []
+      }
+     },
+     "per": {
+      "job": [],
+      "node": []
+     }
+    },
+    "per": {
+     "account": {
+      "wall_clock": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      }
+     }
+    }
+   },
+   "id": 1,
+   "is_default": false,
+   "lineage": "/astro/",
+   "min": {
+    "priority_threshold": {
+     "set": false,
+     "infinite": true,
+     "number": 0
+    }
+   },
+   "parent_account": "physics",
+   "partition": "",
+   "priority": {
+    "set": false,
+    "infinite": true,
+    "number": 0
+   },
+   "qos": [
+    "normal",
+    "debug"
+   ],
+   "shares_raw": 1,
+   "user": ""
+  },
+  {
+   "accounting": [],
+   "account": "astro",
+   "cluster": "test",
+   "comment": "",
+   "default": {
+    "qos": "normal"
+   },
+   "flags": [],
+   "max": {
+    "jobs": {
+     "per": {
+      "count": {
+       "set": true,
+       "infinite": false,
+       "number": 50
+      },
+      "accruing": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "submitted": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "wall_clock": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      }
+     },
+     "active": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     },
+     "accruing": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     },
+     "total": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     }
+    },
+    "tres": {
+     "total": [],
+     "group": {
+      "minutes": [],
+      "active": []
+     },
+     "minutes": {
+      "total": [],
+      "per": {
+       "job": []
+      }
+     },
+     "per": {
+      "job": [],
+      "node": []
+     }
+    },
+    "per": {
+     "account": {
+      "wall_clock": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      }
+     }
+    }
+   },
+   "id": 1,
+   "is_default": true,
+   "lineage": "/astro/0-alice/",
+   "min": {
+    "priority_threshold": {
+     "set": false,
+     "infinite": true,
+     "number": 0
+    }
+   },
+   "parent_account": "",
+   "partition": "",
+   "priority": {
+    "set": false,
+    "infinite": true,
+    "number": 0
+   },
+   "qos": [
+    "normal",
+    "debug"
+   ],
+   "shares_raw": 1,
+   "user": "alice"
+  },
+  {
+   "accounting": [],
+   "account": "ml",
+   "cluster": "test",
+   "comment": "",
+   "default": {
+    "qos": ""
+   },
+   "flags": [],
+   "max": {
+    "jobs": {
+     "per": {
+      "count": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "accruing": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "submitted": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "wall_clock": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      }
+     },
+     "active": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     },
+     "accruing": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     },
+     "total": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     }
+    },
+    "tres": {
+     "total": [],
+     "group": {
+      "minutes": [],
+      "active": []
+     },
+     "minutes": {
+      "total": [],
+      "per": {
+       "job": []
+      }
+     },
+     "per": {
+      "job": [],
+      "node": []
+     }
+    },
+    "per": {
+     "account": {
+      "wall_clock": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      }
+     }
+    }
+   },
+   "id": 1,
+   "is_default": false,
+   "lineage": "/ml/",
+   "min": {
+    "priority_threshold": {
+     "set": false,
+     "infinite": true,
+     "number": 0
+    }
+   },
+   "parent_account": "physics",
+   "partition": "",
+   "priority": {
+    "set": false,
+    "infinite": true,
+    "number": 0
+   },
+   "qos": [
+    "normal",
+    "debug"
+   ],
+   "shares_raw": 1,
+   "user": ""
+  },
+  {
+   "accounting": [],
+   "account": "ml",
+   "cluster": "test",
+   "comment": "",
+   "default": {
+    "qos": ""
+   },
+   "flags": [],
+   "max": {
+    "jobs": {
+     "per": {
+      "count": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "accruing": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "submitted": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "wall_clock": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      }
+     },
+     "active": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     },
+     "accruing": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     },
+     "total": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     }
+    },
+    "tres": {
+     "total": [],
+     "group": {
+      "minutes": [],
+      "active": []
+     },
+     "minutes": {
+      "total": [],
+      "per": {
+       "job": []
+      }
+     },
+     "per": {
+      "job": [],
+      "node": []
+     }
+    },
+    "per": {
+     "account": {
+      "wall_clock": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      }
+     }
+    }
+   },
+   "id": 1,
+   "is_default": true,
+   "lineage": "/ml/0-bob/",
+   "min": {
+    "priority_threshold": {
+     "set": false,
+     "infinite": true,
+     "number": 0
+    }
+   },
+   "parent_account": "",
+   "partition": "",
+   "priority": {
+    "set": false,
+    "infinite": true,
+    "number": 0
+   },
+   "qos": [
+    "normal",
+    "debug"
+   ],
+   "shares_raw": 1,
+   "user": "bob"
+  },
+  {
+   "accounting": [],
+   "account": "ml",
+   "cluster": "test",
+   "comment": "",
+   "default": {
+    "qos": ""
+   },
+   "flags": [],
+   "max": {
+    "jobs": {
+     "per": {
+      "count": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "accruing": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "submitted": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "wall_clock": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      }
+     },
+     "active": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     },
+     "accruing": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     },
+     "total": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     }
+    },
+    "tres": {
+     "total": [],
+     "group": {
+      "minutes": [],
+      "active": []
+     },
+     "minutes": {
+      "total": [],
+      "per": {
+       "job": []
+      }
+     },
+     "per": {
+      "job": [],
+      "node": []
+     }
+    },
+    "per": {
+     "account": {
+      "wall_clock": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      }
+     }
+    }
+   },
+   "id": 1,
+   "is_default": true,
+   "lineage": "/ml/0-alice/",
+   "min": {
+    "priority_threshold": {
+     "set": false,
+     "infinite": true,
+     "number": 0
+    }
+   },
+   "parent_account": "",
+   "partition": "",
+   "priority": {
+    "set": false,
+    "infinite": true,
+    "number": 0
+   },
+   "qos": [
+    "normal",
+    "debug"
+   ],
+   "shares_raw": 1,
+   "user": "alice"
+  },
+  {
+   "accounting": [],
+   "account": "bio",
+   "cluster": "test",
+   "comment": "",
+   "default": {
+    "qos": ""
+   },
+   "flags": [],
+   "max": {
+    "jobs": {
+     "per": {
+      "count": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "accruing": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "submitted": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "wall_clock": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      }
+     },
+     "active": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     },
+     "accruing": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     },
+     "total": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     }
+    },
+    "tres": {
+     "total": [],
+     "group": {
+      "minutes": [],
+      "active": []
+     },
+     "minutes": {
+      "total": [],
+      "per": {
+       "job": []
+      }
+     },
+     "per": {
+      "job": [],
+      "node": []
+     }
+    },
+    "per": {
+     "account": {
+      "wall_clock": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      }
+     }
+    }
+   },
+   "id": 1,
+   "is_default": false,
+   "lineage": "/bio/",
+   "min": {
+    "priority_threshold": {
+     "set": false,
+     "infinite": true,
+     "number": 0
+    }
+   },
+   "parent_account": "root",
+   "partition": "",
+   "priority": {
+    "set": false,
+    "infinite": true,
+    "number": 0
+   },
+   "qos": [
+    "normal",
+    "debug"
+   ],
+   "shares_raw": 1,
+   "user": ""
+  },
+  {
+   "accounting": [],
+   "account": "bio",
+   "cluster": "test",
+   "comment": "",
+   "default": {
+    "qos": ""
+   },
+   "flags": [],
+   "max": {
+    "jobs": {
+     "per": {
+      "count": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "accruing": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "submitted": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      },
+      "wall_clock": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      }
+     },
+     "active": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     },
+     "accruing": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     },
+     "total": {
+      "set": false,
+      "infinite": true,
+      "number": 0
+     }
+    },
+    "tres": {
+     "total": [],
+     "group": {
+      "minutes": [],
+      "active": []
+     },
+     "minutes": {
+      "total": [],
+      "per": {
+       "job": []
+      }
+     },
+     "per": {
+      "job": [],
+      "node": []
+     }
+    },
+    "per": {
+     "account": {
+      "wall_clock": {
+       "set": false,
+       "infinite": true,
+       "number": 0
+      }
+     }
+    }
+   },
+   "id": 1,
+   "is_default": true,
+   "lineage": "/bio/0-carol/",
+   "min": {
+    "priority_threshold": {
+     "set": false,
+     "infinite": true,
+     "number": 0
+    }
+   },
+   "parent_account": "",
+   "partition": "",
+   "priority": {
+    "set": false,
+    "infinite": true,
+    "number": 0
+   },
+   "qos": [
+    "normal",
+    "debug"
+   ],
+   "shares_raw": 1,
+   "user": "carol"
+  }
+ ],
+ "last_update": {
+  "set": true,
+  "infinite": false,
+  "number": 1764442000
+ },
+ "meta": {
+  "plugin": {
+   "type": "openapi/slurmctld",
+   "name": "Slurm OpenAPI slurmctld",
+   "data_parser": "data_parser/v0.0.42",
+   "accounting_storage": "accounting_storage/slurmdbd"
+  },
+  "client": {
+   "source": "[10.0.0.5]:41234(fd:9)",
+   "user": "swn",
+   "group": "swn"
+  },
+  "command": [],
+  "slurm": {
+   "version": {
+    "major": "24",
+    "micro": "3",
+    "minor": "11"
+   },
+   "release": "24.11.3",
+   "cluster": "test"
+  }
+ },
+ "errors": [],
+ "warnings": []
+}

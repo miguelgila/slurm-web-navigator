@@ -1,0 +1,80 @@
+# Two real clusters plus a demo cluster, inline tokens, topology files and
+# a restrictive NetworkPolicy.
+config:
+  server:
+    poll_interval: 30
+  clusters:
+    - id: alpha
+      name: Alpha
+      description: Test cluster with a tree topology
+      slurmrestd:
+        url: http://slurmrestd.alpha.example:6820
+        api_version: auto
+        user: swn
+        token_file: /etc/swn/secrets/alpha.token
+        verify_tls: true
+        timeout: 30
+      topology:
+        source: file
+        file: /etc/swn/topology/alpha-topology.conf
+    - id: beta
+      name: Beta
+      slurmrestd:
+        url: https://slurmrestd.beta.example:6820
+        user: swn
+        token_env: BETA_TOKEN
+        ca_file: /etc/swn/ca/ca.pem
+      poll_interval: 60
+      topology:
+        source: layout
+        layout_file: /etc/swn/topology/beta-layout.yaml
+    - id: demo
+      name: Demo
+      demo:
+        nodes: 500
+
+secrets:
+  tokens:
+    alpha.token: "not-a-real-token"
+
+env:
+  - name: BETA_TOKEN
+    valueFrom:
+      secretKeyRef:
+        name: beta-slurm-token
+        key: token
+
+topologyFiles:
+  alpha-topology.conf: |
+    SwitchName=s1 Nodes=nid[000001-000032]
+    SwitchName=s2 Nodes=nid[000033-000064]
+    SwitchName=top Switches=s[1-2]
+  beta-layout.yaml: |
+    levels: [room, rack]
+    tree:
+      - name: room-1
+        children:
+          - { name: rack-01, nodes: "b[001-032]" }
+
+extraVolumes:
+  - name: ca
+    configMap:
+      name: beta-ca
+extraVolumeMounts:
+  - name: ca
+    mountPath: /etc/swn/ca
+    readOnly: true
+
+networkPolicy:
+  enabled: true
+  ingressFrom:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: ingress-nginx
+  egress:
+    - to:
+        - ipBlock:
+            cidr: 10.0.0.0/8
+      ports:
+        - port: 6820
+          protocol: TCP

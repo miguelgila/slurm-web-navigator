@@ -1,0 +1,23 @@
+Slurm Web Navigator {{ include "swn.imageTag" . }} is deployed as {{ include "swn.fullname" . }} in namespace {{ .Release.Namespace }}.
+
+{{- if .Values.config.clusters }}
+Clusters configured: {{ range $i, $c := .Values.config.clusters }}{{ if $i }}, {{ end }}{{ $c.id }}{{ end }}
+{{- else }}
+No clusters configured: running in demo mode with a synthetic cluster.
+Set `config.clusters` to point it at slurmrestd (see the chart README).
+{{- end }}
+
+Open it:
+{{- if .Values.ingress.enabled }}
+{{- range $host := .Values.ingress.hosts }}
+{{- range .paths }}
+  http{{ if $.Values.ingress.tls }}s{{ end }}://{{ $host.host }}{{ .path }}
+{{- end }}
+{{- end }}
+{{- else }}
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "swn.fullname" . }} 8080:{{ .Values.service.port }}
+  then browse to http://127.0.0.1:8080
+{{- end }}
+
+Check it:
+  helm test {{ .Release.Name }} -n {{ .Release.Namespace }}

@@ -1,0 +1,18 @@
+# Demo mode behind an Ingress with TLS and an existing token Secret.
+ingress:
+  enabled: true
+  className: nginx
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+  hosts:
+    - host: swn.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: swn-tls
+      hosts:
+        - swn.example.com
+
+secrets:
+  existingSecret: swn-slurm-tokens

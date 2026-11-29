@@ -1,0 +1,117 @@
+{
+ "reservations": [
+  {
+   "accounts": "",
+   "burst_buffer": "",
+   "core_count": 288,
+   "core_specializations": [],
+   "end_time": {
+    "set": true,
+    "infinite": false,
+    "number": 1764528400
+   },
+   "features": "",
+   "flags": [
+    "MAINT",
+    "SPEC_NODES"
+   ],
+   "groups": "",
+   "licenses": "",
+   "max_start_delay": 0,
+   "name": "gpu-maint",
+   "node_count": 1,
+   "node_list": "gpu003",
+   "partition": "",
+   "purge_completed": {
+    "time": {
+     "set": true,
+     "infinite": false,
+     "number": 0
+    }
+   },
+   "start_time": {
+    "set": true,
+    "infinite": false,
+    "number": 1764438400
+   },
+   "watts": {
+    "set": false,
+    "infinite": true,
+    "number": 0
+   },
+   "tres": "cpu=288",
+   "users": "root"
+  },
+  {
+   "accounts": "ml",
+   "burst_buffer": "",
+   "core_count": 64,
+   "core_specializations": [],
+   "end_time": {
+    "set": true,
+    "infinite": false,
+    "number": 1764614800
+   },
+   "features": "",
+   "flags": [
+    "SPEC_NODES"
+   ],
+   "groups": "",
+   "licenses": "",
+   "max_start_delay": 0,
+   "name": "workshop",
+   "node_count": 1,
+   "node_list": "gpu004",
+   "partition": "gpu",
+   "purge_completed": {
+    "time": {
+     "set": true,
+     "infinite": false,
+     "number": 0
+    }
+   },
+   "start_time": {
+    "set": true,
+    "infinite": false,
+    "number": 1764528400
+   },
+   "watts": {
+    "set": false,
+    "infinite": true,
+    "number": 0
+   },
+   "tres": "cpu=64",
+   "users": "alice,bob"
+  }
+ ],
+ "last_update": {
+  "set": true,
+  "infinite": false,
+  "number": 1764442000
+ },
+ "meta": {
+  "plugin": {
+   "type": "openapi/slurmctld",
+   "name": "Slurm OpenAPI slurmctld",
+   "data_parser": "data_parser/v0.0.42",
+   "accounting_storage": "accounting_storage/slurmdbd"
+  },
+  "client": {
+   "source": "[10.0.0.5]:41234(fd:9)",
+   "user": "swn",
+   "group": "swn"
+  },
+  "command": [],
+  "slurm": {
+   "version": {
+    "major": "24",
+    "micro": "3",
+    "minor": "11"
+   },
+   "release": "24.11.3",
+   "cluster": "test"
+  }
+ },
+ "errors": [],
+ "warnings": []
+}

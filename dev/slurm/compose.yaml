@@ -1,0 +1,83 @@
+name: swn-slurm
+
+x-slurm: &slurm
+  image: swn-dev-slurm:${SLURM_VERSION:-25.11.9}
+  build:
+    context: .
+    args:
+      SLURM_VERSION: ${SLURM_VERSION:-25.11.9}
+  init: true
+  volumes:
+    - keys:/keys:ro
+    - ./etc:/etc/slurm-src:ro
+    - ./scripts:/opt/swn:ro
+
+services:
+  keys:
+    <<: *slurm
+    command: ["keys"]
+    volumes:
+      - keys:/keys
+
+  mariadb:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpass
+      MARIADB_DATABASE: slurm_acct_db
+      MARIADB_USER: slurm
+      MARIADB_PASSWORD: slurmdbpass
+    command: ["--innodb-buffer-pool-size=256M", "--innodb-lock-wait-timeout=900"]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  slurmdbd:
+    <<: *slurm
+    hostname: slurmdbd
+    command: ["slurmdbd"]
+    depends_on:
+      keys: { condition: service_completed_successfully }
+      mariadb: { condition: service_healthy }
+
+  slurmctld:
+    <<: *slurm
+    hostname: slurmctld
+    command: ["slurmctld"]
+    depends_on:
+      keys: { condition: service_completed_successfully }
+      slurmdbd: { condition: service_started }
+      # slurmctld resolves every node address at start, so "compute" must exist first.
+      compute: { condition: service_started }
+    healthcheck:
+      test: ["CMD", "scontrol", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  compute:
+    <<: *slurm
+    hostname: compute
+    command: ["compute"]
+    environment:
+      COMPUTE_NODES: "nid[001000-001047],nid[002000-002015],nid[003000-003007]"
+      # Never started: these nodes stay DOWN (not responding).
+      COMPUTE_SKIP: "nid002015,nid003007"
+    depends_on:
+      keys: { condition: service_completed_successfully }
+
+  slurmrestd:
+    <<: *slurm
+    hostname: slurmrestd
+    command: ["slurmrestd"]
+    environment:
+      # Namespace isolation needs privileges a plain container does not have.
+      SLURMRESTD_SECURITY: disable_unshare_sysv,disable_unshare_files
+    ports:
+      - "${SLURMRESTD_PORT:-6820}:6820"
+    depends_on:
+      slurmctld: { condition: service_healthy }
+
+volumes:
+  keys:

@@ -1,0 +1,2466 @@
+{
+  "associations": [
+    {
+      "accounting": [],
+      "account": "root",
+      "cluster": "swn-dev",
+      "comment": "",
+      "default": {
+        "qos": ""
+      },
+      "flags": [],
+      "max": {
+        "jobs": {
+          "per": {
+            "count": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "accruing": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "submitted": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          },
+          "active": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "accruing": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "total": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          }
+        },
+        "tres": {
+          "total": [],
+          "group": {
+            "minutes": [],
+            "active": []
+          },
+          "minutes": {
+            "total": [],
+            "per": {
+              "job": []
+            }
+          },
+          "per": {
+            "job": [],
+            "node": []
+          }
+        },
+        "per": {
+          "account": {
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          }
+        }
+      },
+      "id": 1,
+      "is_default": false,
+      "lineage": "/",
+      "min": {
+        "priority_threshold": {
+          "set": false,
+          "infinite": true,
+          "number": 0
+        }
+      },
+      "parent_account": "",
+      "partition": "",
+      "priority": {
+        "set": false,
+        "infinite": true,
+        "number": 0
+      },
+      "qos": [
+        "normal"
+      ],
+      "shares_raw": 1,
+      "user": ""
+    },
+    {
+      "accounting": [],
+      "account": "root",
+      "cluster": "swn-dev",
+      "comment": "",
+      "default": {
+        "qos": ""
+      },
+      "flags": [],
+      "max": {
+        "jobs": {
+          "per": {
+            "count": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "accruing": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "submitted": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          },
+          "active": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "accruing": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "total": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          }
+        },
+        "tres": {
+          "total": [],
+          "group": {
+            "minutes": [],
+            "active": []
+          },
+          "minutes": {
+            "total": [],
+            "per": {
+              "job": []
+            }
+          },
+          "per": {
+            "job": [],
+            "node": []
+          }
+        },
+        "per": {
+          "account": {
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          }
+        }
+      },
+      "id": 2,
+      "is_default": true,
+      "lineage": "/0-root/",
+      "min": {
+        "priority_threshold": {
+          "set": false,
+          "infinite": true,
+          "number": 0
+        }
+      },
+      "parent_account": "",
+      "partition": "",
+      "priority": {
+        "set": false,
+        "infinite": true,
+        "number": 0
+      },
+      "qos": [
+        "normal"
+      ],
+      "shares_raw": 1,
+      "user": "root"
+    },
+    {
+      "accounting": [],
+      "account": "root",
+      "cluster": "swn-dev",
+      "comment": "",
+      "default": {
+        "qos": "normal"
+      },
+      "flags": [],
+      "max": {
+        "jobs": {
+          "per": {
+            "count": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "accruing": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "submitted": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          },
+          "active": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "accruing": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "total": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          }
+        },
+        "tres": {
+          "total": [],
+          "group": {
+            "minutes": [],
+            "active": []
+          },
+          "minutes": {
+            "total": [],
+            "per": {
+              "job": []
+            }
+          },
+          "per": {
+            "job": [],
+            "node": []
+          }
+        },
+        "per": {
+          "account": {
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          }
+        }
+      },
+      "id": 24,
+      "is_default": true,
+      "lineage": "/0-swn/",
+      "min": {
+        "priority_threshold": {
+          "set": false,
+          "infinite": true,
+          "number": 0
+        }
+      },
+      "parent_account": "",
+      "partition": "",
+      "priority": {
+        "set": false,
+        "infinite": true,
+        "number": 0
+      },
+      "qos": [
+        "normal",
+        "high",
+        "low",
+        "gpu",
+        "debug"
+      ],
+      "shares_raw": 1,
+      "user": "swn"
+    },
+    {
+      "accounting": [],
+      "account": "engineering",
+      "cluster": "swn-dev",
+      "comment": "",
+      "default": {
+        "qos": ""
+      },
+      "flags": [],
+      "max": {
+        "jobs": {
+          "per": {
+            "count": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "accruing": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "submitted": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          },
+          "active": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "accruing": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "total": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          }
+        },
+        "tres": {
+          "total": [],
+          "group": {
+            "minutes": [],
+            "active": []
+          },
+          "minutes": {
+            "total": [],
+            "per": {
+              "job": []
+            }
+          },
+          "per": {
+            "job": [],
+            "node": []
+          }
+        },
+        "per": {
+          "account": {
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          }
+        }
+      },
+      "id": 4,
+      "is_default": false,
+      "lineage": "/engineering/",
+      "min": {
+        "priority_threshold": {
+          "set": false,
+          "infinite": true,
+          "number": 0
+        }
+      },
+      "parent_account": "root",
+      "partition": "",
+      "priority": {
+        "set": false,
+        "infinite": true,
+        "number": 0
+      },
+      "qos": [
+        "normal"
+      ],
+      "shares_raw": 1,
+      "user": ""
+    },
+    {
+      "accounting": [],
+      "account": "ai",
+      "cluster": "swn-dev",
+      "comment": "",
+      "default": {
+        "qos": ""
+      },
+      "flags": [],
+      "max": {
+        "jobs": {
+          "per": {
+            "count": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "accruing": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "submitted": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          },
+          "active": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "accruing": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "total": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          }
+        },
+        "tres": {
+          "total": [],
+          "group": {
+            "minutes": [],
+            "active": []
+          },
+          "minutes": {
+            "total": [],
+            "per": {
+              "job": []
+            }
+          },
+          "per": {
+            "job": [],
+            "node": []
+          }
+        },
+        "per": {
+          "account": {
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          }
+        }
+      },
+      "id": 7,
+      "is_default": false,
+      "lineage": "/engineering/ai/",
+      "min": {
+        "priority_threshold": {
+          "set": false,
+          "infinite": true,
+          "number": 0
+        }
+      },
+      "parent_account": "engineering",
+      "partition": "",
+      "priority": {
+        "set": false,
+        "infinite": true,
+        "number": 0
+      },
+      "qos": [
+        "normal"
+      ],
+      "shares_raw": 1,
+      "user": ""
+    },
+    {
+      "accounting": [],
+      "account": "llm",
+      "cluster": "swn-dev",
+      "comment": "",
+      "default": {
+        "qos": ""
+      },
+      "flags": [],
+      "max": {
+        "jobs": {
+          "per": {
+            "count": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "accruing": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "submitted": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "wall_clock": {
+              "set": true,
+              "infinite": false,
+              "number": 2880
+            }
+          },
+          "active": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "accruing": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "total": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          }
+        },
+        "tres": {
+          "total": [
+            {
+              "type": "gres",
+              "name": "gpu",
+              "id": 1001,
+              "count": 48
+            }
+          ],
+          "group": {
+            "minutes": [],
+            "active": []
+          },
+          "minutes": {
+            "total": [],
+            "per": {
+              "job": []
+            }
+          },
+          "per": {
+            "job": [],
+            "node": []
+          }
+        },
+        "per": {
+          "account": {
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          }
+        }
+      },
+      "id": 12,
+      "is_default": false,
+      "lineage": "/engineering/ai/llm/",
+      "min": {
+        "priority_threshold": {
+          "set": false,
+          "infinite": true,
+          "number": 0
+        }
+      },
+      "parent_account": "ai",
+      "partition": "",
+      "priority": {
+        "set": false,
+        "infinite": true,
+        "number": 0
+      },
+      "qos": [
+        "normal"
+      ],
+      "shares_raw": 1,
+      "user": ""
+    },
+    {
+      "accounting": [],
+      "account": "llm",
+      "cluster": "swn-dev",
+      "comment": "",
+      "default": {
+        "qos": "normal"
+      },
+      "flags": [],
+      "max": {
+        "jobs": {
+          "per": {
+            "count": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "accruing": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "submitted": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "wall_clock": {
+              "set": true,
+              "infinite": false,
+              "number": 2880
+            }
+          },
+          "active": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "accruing": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "total": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          }
+        },
+        "tres": {
+          "total": [],
+          "group": {
+            "minutes": [],
+            "active": []
+          },
+          "minutes": {
+            "total": [],
+            "per": {
+              "job": []
+            }
+          },
+          "per": {
+            "job": [],
+            "node": []
+          }
+        },
+        "per": {
+          "account": {
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          }
+        }
+      },
+      "id": 19,
+      "is_default": true,
+      "lineage": "/engineering/ai/llm/0-erin/",
+      "min": {
+        "priority_threshold": {
+          "set": false,
+          "infinite": true,
+          "number": 0
+        }
+      },
+      "parent_account": "",
+      "partition": "",
+      "priority": {
+        "set": false,
+        "infinite": true,
+        "number": 0
+      },
+      "qos": [
+        "normal",
+        "high",
+        "low",
+        "gpu",
+        "debug"
+      ],
+      "shares_raw": 1,
+      "user": "erin"
+    },
+    {
+      "accounting": [],
+      "account": "llm",
+      "cluster": "swn-dev",
+      "comment": "",
+      "default": {
+        "qos": "normal"
+      },
+      "flags": [],
+      "max": {
+        "jobs": {
+          "per": {
+            "count": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "accruing": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "submitted": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "wall_clock": {
+              "set": true,
+              "infinite": false,
+              "number": 2880
+            }
+          },
+          "active": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "accruing": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "total": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          }
+        },
+        "tres": {
+          "total": [],
+          "group": {
+            "minutes": [],
+            "active": []
+          },
+          "minutes": {
+            "total": [],
+            "per": {
+              "job": []
+            }
+          },
+          "per": {
+            "job": [
+              {
+                "type": "gres",
+                "name": "gpu",
+                "id": 1001,
+                "count": 16
+              }
+            ],
+            "node": []
+          }
+        },
+        "per": {
+          "account": {
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          }
+        }
+      },
+      "id": 20,
+      "is_default": true,
+      "lineage": "/engineering/ai/llm/0-frank/",
+      "min": {
+        "priority_threshold": {
+          "set": false,
+          "infinite": true,
+          "number": 0
+        }
+      },
+      "parent_account": "",
+      "partition": "",
+      "priority": {
+        "set": false,
+        "infinite": true,
+        "number": 0
+      },
+      "qos": [
+        "normal",
+        "high",
+        "low",
+        "gpu",
+        "debug"
+      ],
+      "shares_raw": 1,
+      "user": "frank"
+    },
+    {
+      "accounting": [],
+      "account": "vision",
+      "cluster": "swn-dev",
+      "comment": "",
+      "default": {
+        "qos": ""
+      },
+      "flags": [],
+      "max": {
+        "jobs": {
+          "per": {
+            "count": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "accruing": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "submitted": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          },
+          "active": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "accruing": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "total": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          }
+        },
+        "tres": {
+          "total": [],
+          "group": {
+            "minutes": [],
+            "active": []
+          },
+          "minutes": {
+            "total": [],
+            "per": {
+              "job": []
+            }
+          },
+          "per": {
+            "job": [],
+            "node": []
+          }
+        },
+        "per": {
+          "account": {
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          }
+        }
+      },
+      "id": 13,
+      "is_default": false,
+      "lineage": "/engineering/ai/vision/",
+      "min": {
+        "priority_threshold": {
+          "set": false,
+          "infinite": true,
+          "number": 0
+        }
+      },
+      "parent_account": "ai",
+      "partition": "",
+      "priority": {
+        "set": false,
+        "infinite": true,
+        "number": 0
+      },
+      "qos": [
+        "normal"
+      ],
+      "shares_raw": 1,
+      "user": ""
+    },
+    {
+      "accounting": [],
+      "account": "vision",
+      "cluster": "swn-dev",
+      "comment": "",
+      "default": {
+        "qos": "normal"
+      },
+      "flags": [],
+      "max": {
+        "jobs": {
+          "per": {
+            "count": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "accruing": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "submitted": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          },
+          "active": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "accruing": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "total": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          }
+        },
+        "tres": {
+          "total": [],
+          "group": {
+            "minutes": [],
+            "active": []
+          },
+          "minutes": {
+            "total": [],
+            "per": {
+              "job": []
+            }
+          },
+          "per": {
+            "job": [],
+            "node": []
+          }
+        },
+        "per": {
+          "account": {
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          }
+        }
+      },
+      "id": 21,
+      "is_default": true,
+      "lineage": "/engineering/ai/vision/0-grace/",
+      "min": {
+        "priority_threshold": {
+          "set": false,
+          "infinite": true,
+          "number": 0
+        }
+      },
+      "parent_account": "",
+      "partition": "",
+      "priority": {
+        "set": false,
+        "infinite": true,
+        "number": 0
+      },
+      "qos": [
+        "normal",
+        "high",
+        "low",
+        "gpu",
+        "debug"
+      ],
+      "shares_raw": 1,
+      "user": "grace"
+    },
+    {
+      "accounting": [],
+      "account": "hpc",
+      "cluster": "swn-dev",
+      "comment": "",
+      "default": {
+        "qos": ""
+      },
+      "flags": [],
+      "max": {
+        "jobs": {
+          "per": {
+            "count": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "accruing": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "submitted": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          },
+          "active": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "accruing": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "total": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          }
+        },
+        "tres": {
+          "total": [],
+          "group": {
+            "minutes": [],
+            "active": []
+          },
+          "minutes": {
+            "total": [],
+            "per": {
+              "job": []
+            }
+          },
+          "per": {
+            "job": [],
+            "node": []
+          }
+        },
+        "per": {
+          "account": {
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          }
+        }
+      },
+      "id": 8,
+      "is_default": false,
+      "lineage": "/engineering/hpc/",
+      "min": {
+        "priority_threshold": {
+          "set": false,
+          "infinite": true,
+          "number": 0
+        }
+      },
+      "parent_account": "engineering",
+      "partition": "",
+      "priority": {
+        "set": false,
+        "infinite": true,
+        "number": 0
+      },
+      "qos": [
+        "normal"
+      ],
+      "shares_raw": 1,
+      "user": ""
+    },
+    {
+      "accounting": [],
+      "account": "tools",
+      "cluster": "swn-dev",
+      "comment": "",
+      "default": {
+        "qos": ""
+      },
+      "flags": [],
+      "max": {
+        "jobs": {
+          "per": {
+            "count": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "accruing": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "submitted": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          },
+          "active": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "accruing": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "total": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          }
+        },
+        "tres": {
+          "total": [],
+          "group": {
+            "minutes": [],
+            "active": []
+          },
+          "minutes": {
+            "total": [],
+            "per": {
+              "job": []
+            }
+          },
+          "per": {
+            "job": [],
+            "node": []
+          }
+        },
+        "per": {
+          "account": {
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          }
+        }
+      },
+      "id": 14,
+      "is_default": false,
+      "lineage": "/engineering/hpc/tools/",
+      "min": {
+        "priority_threshold": {
+          "set": false,
+          "infinite": true,
+          "number": 0
+        }
+      },
+      "parent_account": "hpc",
+      "partition": "",
+      "priority": {
+        "set": false,
+        "infinite": true,
+        "number": 0
+      },
+      "qos": [
+        "normal"
+      ],
+      "shares_raw": 1,
+      "user": ""
+    },
+    {
+      "accounting": [],
+      "account": "tools",
+      "cluster": "swn-dev",
+      "comment": "",
+      "default": {
+        "qos": "normal"
+      },
+      "flags": [],
+      "max": {
+        "jobs": {
+          "per": {
+            "count": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "accruing": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "submitted": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          },
+          "active": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "accruing": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "total": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          }
+        },
+        "tres": {
+          "total": [],
+          "group": {
+            "minutes": [],
+            "active": []
+          },
+          "minutes": {
+            "total": [],
+            "per": {
+              "job": []
+            }
+          },
+          "per": {
+            "job": [],
+            "node": []
+          }
+        },
+        "per": {
+          "account": {
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          }
+        }
+      },
+      "id": 23,
+      "is_default": false,
+      "lineage": "/engineering/hpc/tools/0-alice/",
+      "min": {
+        "priority_threshold": {
+          "set": false,
+          "infinite": true,
+          "number": 0
+        }
+      },
+      "parent_account": "",
+      "partition": "",
+      "priority": {
+        "set": false,
+        "infinite": true,
+        "number": 0
+      },
+      "qos": [
+        "normal",
+        "high",
+        "low",
+        "gpu",
+        "debug"
+      ],
+      "shares_raw": 1,
+      "user": "alice"
+    },
+    {
+      "accounting": [],
+      "account": "tools",
+      "cluster": "swn-dev",
+      "comment": "",
+      "default": {
+        "qos": "normal"
+      },
+      "flags": [],
+      "max": {
+        "jobs": {
+          "per": {
+            "count": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "accruing": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "submitted": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          },
+          "active": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "accruing": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "total": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          }
+        },
+        "tres": {
+          "total": [],
+          "group": {
+            "minutes": [],
+            "active": []
+          },
+          "minutes": {
+            "total": [],
+            "per": {
+              "job": []
+            }
+          },
+          "per": {
+            "job": [],
+            "node": []
+          }
+        },
+        "per": {
+          "account": {
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          }
+        }
+      },
+      "id": 22,
+      "is_default": true,
+      "lineage": "/engineering/hpc/tools/0-heidi/",
+      "min": {
+        "priority_threshold": {
+          "set": false,
+          "infinite": true,
+          "number": 0
+        }
+      },
+      "parent_account": "",
+      "partition": "",
+      "priority": {
+        "set": false,
+        "infinite": true,
+        "number": 0
+      },
+      "qos": [
+        "normal",
+        "high",
+        "low",
+        "gpu",
+        "debug"
+      ],
+      "shares_raw": 1,
+      "user": "heidi"
+    },
+    {
+      "accounting": [],
+      "account": "science",
+      "cluster": "swn-dev",
+      "comment": "",
+      "default": {
+        "qos": ""
+      },
+      "flags": [],
+      "max": {
+        "jobs": {
+          "per": {
+            "count": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "accruing": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "submitted": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          },
+          "active": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "accruing": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "total": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          }
+        },
+        "tres": {
+          "total": [],
+          "group": {
+            "minutes": [],
+            "active": []
+          },
+          "minutes": {
+            "total": [],
+            "per": {
+              "job": []
+            }
+          },
+          "per": {
+            "job": [],
+            "node": []
+          }
+        },
+        "per": {
+          "account": {
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          }
+        }
+      },
+      "id": 3,
+      "is_default": false,
+      "lineage": "/science/",
+      "min": {
+        "priority_threshold": {
+          "set": false,
+          "infinite": true,
+          "number": 0
+        }
+      },
+      "parent_account": "root",
+      "partition": "",
+      "priority": {
+        "set": false,
+        "infinite": true,
+        "number": 0
+      },
+      "qos": [
+        "normal"
+      ],
+      "shares_raw": 1,
+      "user": ""
+    },
+    {
+      "accounting": [],
+      "account": "chemistry",
+      "cluster": "swn-dev",
+      "comment": "",
+      "default": {
+        "qos": ""
+      },
+      "flags": [],
+      "max": {
+        "jobs": {
+          "per": {
+            "count": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "accruing": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "submitted": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          },
+          "active": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "accruing": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "total": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          }
+        },
+        "tres": {
+          "total": [],
+          "group": {
+            "minutes": [],
+            "active": []
+          },
+          "minutes": {
+            "total": [],
+            "per": {
+              "job": []
+            }
+          },
+          "per": {
+            "job": [],
+            "node": []
+          }
+        },
+        "per": {
+          "account": {
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          }
+        }
+      },
+      "id": 6,
+      "is_default": false,
+      "lineage": "/science/chemistry/",
+      "min": {
+        "priority_threshold": {
+          "set": false,
+          "infinite": true,
+          "number": 0
+        }
+      },
+      "parent_account": "science",
+      "partition": "",
+      "priority": {
+        "set": false,
+        "infinite": true,
+        "number": 0
+      },
+      "qos": [
+        "normal"
+      ],
+      "shares_raw": 1,
+      "user": ""
+    },
+    {
+      "accounting": [],
+      "account": "qchem",
+      "cluster": "swn-dev",
+      "comment": "",
+      "default": {
+        "qos": ""
+      },
+      "flags": [],
+      "max": {
+        "jobs": {
+          "per": {
+            "count": {
+              "set": true,
+              "infinite": false,
+              "number": 20
+            },
+            "accruing": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "submitted": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          },
+          "active": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "accruing": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "total": {
+            "set": true,
+            "infinite": false,
+            "number": 40
+          }
+        },
+        "tres": {
+          "total": [],
+          "group": {
+            "minutes": [],
+            "active": []
+          },
+          "minutes": {
+            "total": [],
+            "per": {
+              "job": []
+            }
+          },
+          "per": {
+            "job": [],
+            "node": []
+          }
+        },
+        "per": {
+          "account": {
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          }
+        }
+      },
+      "id": 11,
+      "is_default": false,
+      "lineage": "/science/chemistry/qchem/",
+      "min": {
+        "priority_threshold": {
+          "set": false,
+          "infinite": true,
+          "number": 0
+        }
+      },
+      "parent_account": "chemistry",
+      "partition": "",
+      "priority": {
+        "set": false,
+        "infinite": true,
+        "number": 0
+      },
+      "qos": [
+        "normal"
+      ],
+      "shares_raw": 1,
+      "user": ""
+    },
+    {
+      "accounting": [],
+      "account": "qchem",
+      "cluster": "swn-dev",
+      "comment": "",
+      "default": {
+        "qos": "normal"
+      },
+      "flags": [],
+      "max": {
+        "jobs": {
+          "per": {
+            "count": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "accruing": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "submitted": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          },
+          "active": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "accruing": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "total": {
+            "set": true,
+            "infinite": false,
+            "number": 40
+          }
+        },
+        "tres": {
+          "total": [],
+          "group": {
+            "minutes": [],
+            "active": []
+          },
+          "minutes": {
+            "total": [],
+            "per": {
+              "job": []
+            }
+          },
+          "per": {
+            "job": [],
+            "node": []
+          }
+        },
+        "per": {
+          "account": {
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          }
+        }
+      },
+      "id": 18,
+      "is_default": true,
+      "lineage": "/science/chemistry/qchem/0-dave/",
+      "min": {
+        "priority_threshold": {
+          "set": false,
+          "infinite": true,
+          "number": 0
+        }
+      },
+      "parent_account": "",
+      "partition": "",
+      "priority": {
+        "set": false,
+        "infinite": true,
+        "number": 0
+      },
+      "qos": [
+        "normal",
+        "high",
+        "low",
+        "gpu",
+        "debug"
+      ],
+      "shares_raw": 1,
+      "user": "dave"
+    },
+    {
+      "accounting": [],
+      "account": "physics",
+      "cluster": "swn-dev",
+      "comment": "",
+      "default": {
+        "qos": ""
+      },
+      "flags": [],
+      "max": {
+        "jobs": {
+          "per": {
+            "count": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "accruing": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "submitted": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          },
+          "active": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "accruing": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "total": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          }
+        },
+        "tres": {
+          "total": [],
+          "group": {
+            "minutes": [],
+            "active": []
+          },
+          "minutes": {
+            "total": [],
+            "per": {
+              "job": []
+            }
+          },
+          "per": {
+            "job": [],
+            "node": []
+          }
+        },
+        "per": {
+          "account": {
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          }
+        }
+      },
+      "id": 5,
+      "is_default": false,
+      "lineage": "/science/physics/",
+      "min": {
+        "priority_threshold": {
+          "set": false,
+          "infinite": true,
+          "number": 0
+        }
+      },
+      "parent_account": "science",
+      "partition": "",
+      "priority": {
+        "set": false,
+        "infinite": true,
+        "number": 0
+      },
+      "qos": [
+        "normal"
+      ],
+      "shares_raw": 1,
+      "user": ""
+    },
+    {
+      "accounting": [],
+      "account": "astro",
+      "cluster": "swn-dev",
+      "comment": "",
+      "default": {
+        "qos": ""
+      },
+      "flags": [],
+      "max": {
+        "jobs": {
+          "per": {
+            "count": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "accruing": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "submitted": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          },
+          "active": {
+            "set": true,
+            "infinite": false,
+            "number": 50
+          },
+          "accruing": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "total": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          }
+        },
+        "tres": {
+          "total": [
+            {
+              "type": "cpu",
+              "name": "",
+              "id": 1,
+              "count": 2048
+            }
+          ],
+          "group": {
+            "minutes": [],
+            "active": []
+          },
+          "minutes": {
+            "total": [],
+            "per": {
+              "job": []
+            }
+          },
+          "per": {
+            "job": [],
+            "node": []
+          }
+        },
+        "per": {
+          "account": {
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          }
+        }
+      },
+      "id": 9,
+      "is_default": false,
+      "lineage": "/science/physics/astro/",
+      "min": {
+        "priority_threshold": {
+          "set": false,
+          "infinite": true,
+          "number": 0
+        }
+      },
+      "parent_account": "physics",
+      "partition": "",
+      "priority": {
+        "set": false,
+        "infinite": true,
+        "number": 0
+      },
+      "qos": [
+        "normal"
+      ],
+      "shares_raw": 1,
+      "user": ""
+    },
+    {
+      "accounting": [],
+      "account": "astro",
+      "cluster": "swn-dev",
+      "comment": "",
+      "default": {
+        "qos": "normal"
+      },
+      "flags": [],
+      "max": {
+        "jobs": {
+          "per": {
+            "count": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "accruing": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "submitted": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          },
+          "active": {
+            "set": true,
+            "infinite": false,
+            "number": 50
+          },
+          "accruing": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "total": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          }
+        },
+        "tres": {
+          "total": [],
+          "group": {
+            "minutes": [],
+            "active": []
+          },
+          "minutes": {
+            "total": [],
+            "per": {
+              "job": []
+            }
+          },
+          "per": {
+            "job": [],
+            "node": []
+          }
+        },
+        "per": {
+          "account": {
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          }
+        }
+      },
+      "id": 15,
+      "is_default": true,
+      "lineage": "/science/physics/astro/0-alice/",
+      "min": {
+        "priority_threshold": {
+          "set": false,
+          "infinite": true,
+          "number": 0
+        }
+      },
+      "parent_account": "",
+      "partition": "",
+      "priority": {
+        "set": false,
+        "infinite": true,
+        "number": 0
+      },
+      "qos": [
+        "normal",
+        "high",
+        "low",
+        "gpu",
+        "debug"
+      ],
+      "shares_raw": 1,
+      "user": "alice"
+    },
+    {
+      "accounting": [],
+      "account": "astro",
+      "cluster": "swn-dev",
+      "comment": "",
+      "default": {
+        "qos": "normal"
+      },
+      "flags": [],
+      "max": {
+        "jobs": {
+          "per": {
+            "count": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "accruing": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "submitted": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          },
+          "active": {
+            "set": true,
+            "infinite": false,
+            "number": 20
+          },
+          "accruing": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "total": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          }
+        },
+        "tres": {
+          "total": [],
+          "group": {
+            "minutes": [],
+            "active": []
+          },
+          "minutes": {
+            "total": [],
+            "per": {
+              "job": []
+            }
+          },
+          "per": {
+            "job": [],
+            "node": []
+          }
+        },
+        "per": {
+          "account": {
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          }
+        }
+      },
+      "id": 16,
+      "is_default": true,
+      "lineage": "/science/physics/astro/0-bob/",
+      "min": {
+        "priority_threshold": {
+          "set": false,
+          "infinite": true,
+          "number": 0
+        }
+      },
+      "parent_account": "",
+      "partition": "",
+      "priority": {
+        "set": false,
+        "infinite": true,
+        "number": 0
+      },
+      "qos": [
+        "normal",
+        "high",
+        "low",
+        "gpu",
+        "debug"
+      ],
+      "shares_raw": 1,
+      "user": "bob"
+    },
+    {
+      "accounting": [],
+      "account": "hep",
+      "cluster": "swn-dev",
+      "comment": "",
+      "default": {
+        "qos": ""
+      },
+      "flags": [],
+      "max": {
+        "jobs": {
+          "per": {
+            "count": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "accruing": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "submitted": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          },
+          "active": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "accruing": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "total": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          }
+        },
+        "tres": {
+          "total": [],
+          "group": {
+            "minutes": [],
+            "active": []
+          },
+          "minutes": {
+            "total": [],
+            "per": {
+              "job": []
+            }
+          },
+          "per": {
+            "job": [],
+            "node": []
+          }
+        },
+        "per": {
+          "account": {
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          }
+        }
+      },
+      "id": 10,
+      "is_default": false,
+      "lineage": "/science/physics/hep/",
+      "min": {
+        "priority_threshold": {
+          "set": false,
+          "infinite": true,
+          "number": 0
+        }
+      },
+      "parent_account": "physics",
+      "partition": "",
+      "priority": {
+        "set": false,
+        "infinite": true,
+        "number": 0
+      },
+      "qos": [
+        "normal"
+      ],
+      "shares_raw": 50,
+      "user": ""
+    },
+    {
+      "accounting": [],
+      "account": "hep",
+      "cluster": "swn-dev",
+      "comment": "",
+      "default": {
+        "qos": "normal"
+      },
+      "flags": [],
+      "max": {
+        "jobs": {
+          "per": {
+            "count": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "accruing": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "submitted": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          },
+          "active": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "accruing": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "total": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          }
+        },
+        "tres": {
+          "total": [],
+          "group": {
+            "minutes": [],
+            "active": []
+          },
+          "minutes": {
+            "total": [],
+            "per": {
+              "job": []
+            }
+          },
+          "per": {
+            "job": [],
+            "node": []
+          }
+        },
+        "per": {
+          "account": {
+            "wall_clock": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            }
+          }
+        }
+      },
+      "id": 17,
+      "is_default": true,
+      "lineage": "/science/physics/hep/0-carol/",
+      "min": {
+        "priority_threshold": {
+          "set": false,
+          "infinite": true,
+          "number": 0
+        }
+      },
+      "parent_account": "",
+      "partition": "",
+      "priority": {
+        "set": false,
+        "infinite": true,
+        "number": 0
+      },
+      "qos": [
+        "normal",
+        "high",
+        "low",
+        "gpu",
+        "debug"
+      ],
+      "shares_raw": 1,
+      "user": "carol"
+    }
+  ],
+  "meta": {
+    "plugin": {
+      "type": "openapi/slurmdbd",
+      "name": "Slurm OpenAPI slurmdbd",
+      "data_parser": "data_parser/v0.0.44",
+      "accounting_storage": "accounting_storage/slurmdbd"
+    },
+    "client": {
+      "source": "slurmrestd:6820(fd:9)",
+      "user": "nobody",
+      "group": ""
+    },
+    "command": [],
+    "slurm": {
+      "version": {
+        "major": "25",
+        "micro": "9",
+        "minor": "11"
+      },
+      "release": "25.11.9",
+      "cluster": "swn-dev"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}
