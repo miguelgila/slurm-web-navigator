@@ -13,6 +13,7 @@ from typing import Any, Protocol
 from swn.config import ClusterConfig, Config, DemoConfig
 from swn.demo import DemoCluster
 from swn.normalize import ClusterData, normalize_cluster
+from swn.scripts import ScriptCache
 from swn.slurmrestd import Fetched, SlurmrestdClient, SlurmrestdError
 from swn.topology import Layout, load_layout, resolve
 
@@ -75,6 +76,8 @@ def build_snapshot(fetched: Fetched, layout: Layout | None, now: int) -> Snapsho
 class Source(Protocol):
     async def fetch(self) -> Fetched: ...
 
+    async def job_script(self, job_id: int) -> tuple[str | None, str | None]: ...
+
     async def close(self) -> None: ...
 
 
@@ -89,6 +92,10 @@ class DemoSource:
 
     async def fetch(self) -> Fetched:
         return await asyncio.to_thread(self.cluster.fetch, int(time.time()))
+
+    async def job_script(self, job_id: int) -> tuple[str | None, str | None]:
+        script = self.cluster.job_script(job_id)
+        return (script, None) if script else (None, "not_stored")
 
     async def close(self) -> None:
         pass
@@ -115,6 +122,7 @@ class ClusterState:
             assert config.slurmrestd is not None
             self.source = SlurmrestdClient(config.slurmrestd)
             self.layout = load_layout(topo)
+        self.scripts = ScriptCache(self.source.job_script)
 
     @property
     def status(self) -> str:
@@ -132,6 +140,7 @@ class ClusterState:
             )
             del fetched  # the raw responses are not kept beyond normalisation
             self.snapshot, self.error = snapshot, None
+            self.scripts.retain(snapshot.jobs_by_id)
         except Exception as err:
             self.error = str(err) if isinstance(err, SlurmrestdError) else _describe(err)
             log.warning("cluster %s: poll failed (%s): %s", self.config.id, self.status, self.error)

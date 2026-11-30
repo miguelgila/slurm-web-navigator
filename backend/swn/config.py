@@ -62,8 +62,9 @@ class ClusterConfig:
 @dataclass(frozen=True)
 class Config:
     clusters: list[ClusterConfig]
-    # Job command lines often contain secrets; they are only shown when enabled.
-    show_job_commands: bool = False
+    # Job command lines and batch scripts can contain secrets; both can be turned off.
+    show_job_commands: bool = True
+    show_job_scripts: bool = True
 
 
 def _mapping(value: Any, where: str) -> dict[str, Any]:
@@ -183,8 +184,9 @@ def parse_config(data: Any) -> Config:
     data = _mapping(data, "config")
     _reject_unknown(data, {"server", "clusters"}, "config")
     server = _mapping(data.get("server"), "server")
-    _reject_unknown(server, {"poll_interval", "show_job_commands"}, "server")
+    _reject_unknown(server, {"poll_interval", "show_job_commands", "show_job_scripts"}, "server")
     show_commands = _typed(server, "show_job_commands", bool, "server")
+    show_scripts = _typed(server, "show_job_scripts", bool, "server")
     interval = _positive(server.get("poll_interval", DEFAULT_POLL_INTERVAL), "server.poll_interval")
     raw_clusters = data.get("clusters")
     if not isinstance(raw_clusters, list) or not raw_clusters:
@@ -197,7 +199,11 @@ def parse_config(data: Any) -> Config:
     duplicates = sorted({i for i in ids if ids.count(i) > 1})
     if duplicates:
         raise ConfigError(f"clusters: duplicate id(s): {', '.join(duplicates)}")
-    return Config(clusters=clusters, show_job_commands=bool(show_commands))
+    return Config(
+        clusters=clusters,
+        show_job_commands=show_commands is not False,
+        show_job_scripts=show_scripts is not False,
+    )
 
 
 def demo_config() -> Config:

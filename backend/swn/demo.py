@@ -63,6 +63,24 @@ JOB_NAMES = (
     "train_llm", "gromacs", "cp2k", "lammps", "vasp", "icon_atm", "nemo_ocean", "wrf_forecast",
     "cosmo_sim", "bert_finetune", "resnet_train", "alphafold", "postproc", "hpl", "namd",
 )  # fmt: skip
+# Module and command line used in generated demo batch scripts.
+DEMO_PROGRAMS = {
+    "train_llm": ("pytorch", "python train.py --config configs/llm-7b.yaml"),
+    "bert_finetune": ("pytorch", "python finetune.py --model bert-large --epochs 3"),
+    "resnet_train": ("pytorch", "python train.py --arch resnet50 --data /data/imagenet"),
+    "alphafold": ("alphafold", "run_alphafold.sh --fasta_paths=targets.fasta"),
+    "gromacs": ("gromacs", "gmx_mpi mdrun -deffnm md -maxh 23.5"),
+    "cp2k": ("cp2k", "cp2k.psmp -i input.inp -o output.log"),
+    "lammps": ("lammps", "lmp -in in.melt"),
+    "vasp": ("vasp", "vasp_std"),
+    "namd": ("namd", "namd3 +ppn 63 apoa1.namd"),
+    "icon_atm": ("icon", "./icon -n atm_amip.nml"),
+    "nemo_ocean": ("nemo", "./nemo"),
+    "wrf_forecast": ("wrf", "./wrf.exe"),
+    "cosmo_sim": ("gadget4", "./Gadget4 param.txt"),
+    "postproc": ("python", "python postproc.py --input output/ --format netcdf"),
+    "hpl": ("hpl", "./xhpl"),
+}
 LIMITS_MIN = (30, 60, 120, 240, 360, 720, 1440)
 PENDING_REASONS = (
     ("Priority", 45),
@@ -156,6 +174,7 @@ class Job:
     array_job_id: int = 0
     array_task_id: int | None = None
     array_pending: list[int] = field(default_factory=list)
+    array_size: int = 0
     dependency: str = ""
     exit_code: int = 0
     priority: int = 0
@@ -384,6 +403,7 @@ class DemoCluster:
                     break
                 tasks.remove(task)
             parent.array_pending = tasks
+            parent.array_size = len(tasks) + 10
             parent.reason = "JobArrayTaskLimit"
             self.jobs[parent.id] = parent
 
@@ -619,6 +639,8 @@ class DemoCluster:
             "array_task_id": _n(job.array_task_id),
             "array_task_string": array_tasks,
             "command": f"/users/{job.user}/jobs/{job.name}.sbatch",
+            "submit_line": f"sbatch jobs/{job.name}.sbatch",
+            "comment": "checkpoint every 2h" if job.id % 7 == 0 else "",
             "current_working_directory": f"/users/{job.user}/{job.name}",
             "standard_output": "slurm-%j.out",
             "standard_error": "slurm-%j.out",
@@ -676,6 +698,50 @@ class DemoCluster:
             "cpus": job.node_count * job.cpus_per_node,
             "threads_per_core": _n(self.nodes[job.nodes[0]].kind.threads if job.nodes else 1),
         }
+
+    def job_script(self, job_id: int) -> str | None:
+        """A plausible batch script for a demo job, consistent with its request."""
+        job = self.jobs.get(job_id)
+        if job is None:
+            return None
+        hours, minutes = divmod(job.limit_min, 60)
+        days, hours = divmod(hours, 24)
+        limit = f"{days}-{hours:02d}:{minutes:02d}:00" if days else f"{hours:02d}:{minutes:02d}:00"
+        if job.gpus_per_node:
+            tasks, cpus_per_task = job.gpus_per_node, job.cpus_per_node // job.gpus_per_node
+        else:
+            tasks, cpus_per_task = job.cpus_per_node, 1
+        options = [
+            f"--job-name={job.name}",
+            f"--account={job.account}",
+            f"--partition={job.partition}",
+            f"--qos={job.qos}",
+            f"--nodes={job.node_count}",
+            f"--ntasks-per-node={tasks}",
+            f"--cpus-per-task={cpus_per_task}",
+            f"--mem={job.mem_per_node // 1000}G",
+            f"--time={limit}",
+        ]
+        if job.gpus_per_node:
+            options.append(f"--gpus-per-node={job.gpus_per_node}")
+        if job.array_job_id:
+            options.append(f"--array=0-{max(job.array_size, 1) - 1}%10")
+            options.append("--output=slurm-%A_%a.out")
+        else:
+            options.append("--output=slurm-%j.out")
+        module, command = DEMO_PROGRAMS.get(job.name, ("gcc", f"./{job.name}"))
+        lines = [
+            "#!/bin/bash",
+            *(f"#SBATCH {option}" for option in options),
+            "",
+            "set -euo pipefail",
+            f"module load {module}",
+            f'cd "$SCRATCH/{job.name}"',
+            "",
+            'echo "job $SLURM_JOB_ID on $SLURM_JOB_NODELIST ($SLURM_NTASKS tasks)"',
+            f"srun {command}",
+        ]
+        return "\n".join(lines) + "\n"
 
     def _raw_partition(self, name: str) -> dict[str, Any]:
         kind, max_min, default_min, tier, allow_qos = PARTITIONS[name]

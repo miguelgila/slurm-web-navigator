@@ -11,8 +11,9 @@ Data parsers offered by 25.11.9: `v0.0.41`, `v0.0.42`, `v0.0.43`, `v0.0.44`
 Paths in the OpenAPI document end with `/` (`/slurm/v0.0.44/nodes/`); both forms work.
 
 The cluster: 72 nodes (`nid[001000-001047]` CPU, `nid[002000-002015]` GH200 x4,
-`nid[003000-003007]` A100 x8), fake GPUs, 56 jobs (40 running, 13 pending,
-1 completed, 1 failed, 1 cancelled).
+`nid[003000-003007]` A100 x8), fake GPUs, 58 jobs (40 running, 13 pending,
+2 completed, 1 failed, 1 cancelled). Job counts in some examples below come from an
+earlier capture with 56 jobs; shapes are identical.
 
 ## Envelope
 
@@ -358,6 +359,99 @@ Same shapes for everything above (states as lists, wrapped numbers, gres/tres st
 Differences found by comparing key sets: job fields listed in the Jobs section, node
 `cert_flags`, `tls_cert_last_renewal`, `topology` only in v0.0.44, partition `topology`
 only in v0.0.44. Reservations, QOS, accounts and associations have identical keys.
+
+## Job scripts
+
+Checked on 25.11.9 with `AccountingStoreFlags=job_script,job_comment` in slurm.conf.
+Fixtures: `25.11.9/slurmdb-job.json` and `25.11.9-v0.0.41/slurmdb-job.json`
+(job 4, `post-proc`, submitted from `dev/slurm/scripts/jobs/post-proc.sbatch`).
+
+**The only request that returns a script:**
+
+```
+GET /slurmdb/v0.0.44/jobs?show_batch_script=true&step=<job_id>
+```
+
+Same for v0.0.41 (and the versions in between). Response time: about 5 ms for one job
+(`/slurmdb/v0.0.44/jobs` without filters: 40 ms for about 60 jobs).
+
+- `step` is the job id filter ("CSV step id list" in the OpenAPI document). Several jobs:
+  repeat the parameter, `step=57&step=58`. A literal comma (`step=57,58`) returns the
+  plain text body `Unspecified error`; an encoded comma (`57%2C58`) returns error 9000
+  "Query empty or not RFC7320 compliant".
+- `show_batch_script` is on when it is present with any value except `false` or empty:
+  `show_batch_script`, `=true`, `=1`, `=yes` all work.
+- Without a job filter slurmdbd refuses: the response is `jobs: []` with warning
+  `slurmdb_jobs_get() found nothing`, and slurmdbd logs
+  `User 2100 is requesting job scripts, but no job requested, this is not allowed`.
+- `GET /slurmdb/{v}/job/{job_id}` returns the same job record but `script` is always `""`
+  (its only parameter is `job_id`, there is no way to ask for the script).
+- `GET /slurm/{v}/job/{job_id}` and `/slurm/{v}/jobs` have no script field. They do have
+  `command` (the script path given to sbatch, `"/opt/swn/jobs/post-proc.sbatch"`; `""`
+  for `--wrap` jobs), `submit_line` and `comment`.
+
+Shape: the normal slurmdb job record (`jobs[0]`, 47 keys in v0.0.44, 44 in v0.0.41;
+v0.0.44 adds `qosreq`, `restart_cnt`, `segment_size`) with the script as one string:
+
+```json
+{
+  "jobs": [{
+    "job_id": 4,
+    "name": "post-proc",
+    "user": "alice",
+    "account": "astro",
+    "submit_line": "sbatch --parsable -w nid001008 --comment=checkpoint every 2h /opt/swn/jobs/post-proc.sbatch",
+    "working_directory": "/home/alice",
+    "state": {"current": ["RUNNING"], "reason": "None"},
+    "time": {"submission": 1796032427, "start": 1796032428,
+             "limit": {"set": true, "infinite": false, "number": 600}},
+    "array": {"job_id": 0, "task_id": {"set": false, "infinite": false, "number": 0}, "task": "", "...": "..."},
+    "comment": {"administrator": "", "job": "", "system": ""},
+    "script": "#!/bin/bash\n#SBATCH --job-name=post-proc\n#SBATCH --partition=normal\n#SBATCH --ntasks=16\n#SBATCH --mem=32G\n#SBATCH --time=10:00:00\n#SBATCH --output=post-proc-%j.out\n\n# Post-process simulation snapshots into summary tables.\nset -euo pipefail\n...\nsleep 86400\n",
+    "...": "..."
+  }],
+  "meta": {"...": "..."}, "errors": [], "warnings": []
+}
+```
+
+(In slurmdb records `time.submission`/`time.start` are plain ints, `time.limit` is wrapped,
+in minutes.)
+
+Cases:
+
+| case | `script` |
+|---|---|
+| batch file job (running, pending or finished) | full file text, `\n` separated |
+| `--wrap` job | `"#!/bin/sh\n# This script was created by sbatch --wrap.\n\nsleep 300\n"` |
+| job submitted before the flag was enabled | `""`, no warning (job still returned) |
+| caller is not owner and not operator/admin | job silently left out; `found nothing` warning if none remain |
+
+- Pending, running and finished jobs all work: the script is stored at submit time
+  (checked on a PENDING job 57, a RUNNING job, and COMPLETED job 62).
+- Enabling the flag needs only `scontrol reconfigure` for jobs submitted afterwards.
+- Arrays: every task has the script. `step=<array_job_id>` returns every task record of
+  the array (one of them carries the array job id itself as `job_id`: for array 59, the
+  records were job 59 = task 2, job 60 = task 0, job 61 = task 1). `step=59_1` or the
+  task's own job id (`step=61`) returns one task. Query by the array job id plus
+  `_<task>` or by the task's job id; both give the same script.
+- `job_comment`: `comment.job` in accounting is only filled when the job ends (empty for
+  running jobs even with the flag; filled for a completed job: `"short test with comment"`).
+  For live jobs use `comment` from `/slurm/{v}/jobs`.
+
+Permissions (tested over REST and with `sacct --batch-script`):
+
+- the job owner can read their own scripts (alice reads alice's);
+- another plain user cannot (bob gets nothing for alice's job; in a multi-job query
+  alice only gets her own job back);
+- `AdminLevel=Operator` is enough to read all scripts:
+
+  ```
+  sacctmgr -i modify user where name=swn set AdminLevel=Operator
+  ```
+
+  `./seed.sh` does this for `swn` in the test cluster. Operator is a write-capable
+  level in Slurm (it can e.g. modify jobs and accounting), so a read-only dashboard
+  token gains more than it needs; there is no read-only "can see scripts" level.
 
 ## Operational notes
 

@@ -4,7 +4,7 @@
       "hostname": "slurmctld",
       "pinged": "UP",
       "responding": true,
-      "latency": 431,
+      "latency": 649,
       "mode": "primary",
       "primary": true
     }

@@ -151,13 +151,15 @@ def test_explicit_config_errors(tmp_path):
         load_config({"SWN_CONFIG": str(invalid)})
 
 
-def test_show_job_commands():
+def test_show_job_commands_and_scripts():
     base = {"clusters": [{"id": "a", "demo": True}]}
-    assert parse_config(base).show_job_commands is False
-    on = parse_config({**base, "server": {"show_job_commands": True}})
-    assert on.show_job_commands is True
-    with pytest.raises(ConfigError, match="bool"):
-        parse_config({**base, "server": {"show_job_commands": "yes"}})
+    config = parse_config(base)
+    assert config.show_job_commands is True and config.show_job_scripts is True
+    off = parse_config({**base, "server": {"show_job_commands": False, "show_job_scripts": False}})
+    assert off.show_job_commands is False and off.show_job_scripts is False
+    for key in ("show_job_commands", "show_job_scripts"):
+        with pytest.raises(ConfigError, match="bool"):
+            parse_config({**base, "server": {key: "yes"}})
 
 
 def test_token_value_is_not_echoed():

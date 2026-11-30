@@ -351,12 +351,13 @@ def _output_path(
 # Raw job fields read by normalize_job. The slurmrestd parser keeps only these, so the
 # bulky per-core ``job_resources`` block is never held in memory for every job.
 JOB_FIELDS = (
-    "account", "array_job_id", "array_task_id", "command", "cpus", "current_working_directory",
-    "dependency", "end_time", "exit_code", "features", "gres_detail", "job_id", "job_state",
-    "name", "node_count", "nodes", "partition", "priority", "qos", "resv_name",
-    "standard_error", "standard_output", "start_time", "state_reason", "stderr_expanded",
-    "stdout_expanded", "submit_time", "tasks", "time_limit", "tres_alloc_str", "tres_per_job",
-    "tres_per_node", "tres_per_socket", "tres_per_task", "tres_req_str", "user_name",
+    "account", "array_job_id", "array_task_id", "command", "comment", "cpus",
+    "current_working_directory", "dependency", "end_time", "exit_code", "features",
+    "gres_detail", "job_id", "job_state", "name", "node_count", "nodes", "partition",
+    "priority", "qos", "resv_name", "standard_error", "standard_output", "start_time",
+    "state_reason", "stderr_expanded", "stdout_expanded", "submit_line", "submit_time",
+    "tasks", "time_limit", "tres_alloc_str", "tres_per_job", "tres_per_node",
+    "tres_per_socket", "tres_per_task", "tres_req_str", "user_name",
 )  # fmt: skip
 
 
@@ -416,6 +417,8 @@ def normalize_job(raw: dict[str, Any], now: int) -> tuple[dict[str, Any], dict[s
         "dependency": text(raw.get("dependency")),
         "features": text(raw.get("features")),
         "reservation": text(raw.get("resv_name")),
+        "submit_line": text(raw.get("submit_line")),
+        "comment": text(raw.get("comment")),
         "exit_code": None if state in _UNFINISHED_JOB_STATES else integer(exit_code),
         "node_list": hostlist.expand(nodes),
     }

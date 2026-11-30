@@ -34,6 +34,13 @@ capture() { # api-version dir
     for ep in qos accounts associations; do
         get "/slurmdb/$v/$ep" | jq . > "$dir/$ep.json"
     done
+    # Stored batch script of one job (needs AccountingStoreFlags=job_script and an
+    # operator/admin token or the job owner). /slurmdb/{v}/job/{id} never fills "script".
+    local script_job
+    script_job="$(jq -r '[.jobs[] | select(.name == "post-proc") | .job_id] | first // empty' "$dir/jobs.json")"
+    if [ -n "$script_job" ]; then
+        get "/slurmdb/$v/jobs?show_batch_script=true&step=$script_job" | jq . > "$dir/slurmdb-job.json"
+    fi
     docker compose exec -T slurmctld scontrol show topology > "$dir/scontrol-show-topology.txt"
     cp etc/topology.conf "$dir/topology.conf"
     echo "wrote $dir"

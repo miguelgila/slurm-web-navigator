@@ -212,13 +212,56 @@ def _first_job_detail(client):
     return client.get(f"/api/clusters/demo/jobs/{job['id']}").json()["job"]
 
 
-def test_job_commands_hidden_by_default(client):
-    assert _first_job_detail(client)["command"] is None
+def test_job_commands_shown_by_default(client):
+    detail = _first_job_detail(client)
+    assert detail["command"].endswith(".sbatch")
+    assert detail["submit_line"].startswith("sbatch ")
+    assert "comment" in detail
 
 
-def test_job_commands_shown_when_enabled():
+def test_job_commands_can_be_hidden():
     config = parse_config(
-        {"server": {"show_job_commands": True}, "clusters": [CONFIG["clusters"][0]]}
+        {"server": {"show_job_commands": False}, "clusters": [CONFIG["clusters"][0]]}
     )
     with TestClient(create_app(config, static_dir="/x")) as client:
-        assert _first_job_detail(client)["command"].endswith(".sbatch")
+        detail = _first_job_detail(client)
+    assert detail["command"] is None and detail["submit_line"] is None
+
+
+def _script(client, job_id, cluster="demo"):
+    return client.get(f"/api/clusters/{cluster}/jobs/{job_id}/script")
+
+
+def test_demo_job_script(client):
+    job = next(j for j in client.get("/api/clusters/demo/jobs").json()["jobs"] if j["gpus"])
+    response = _script(client, job["id"])
+    assert response.status_code == 200
+    assert response.headers["cache-control"] == "no-store"
+    body = response.json()
+    assert body["job_id"] == job["id"] and body["reason"] is None
+    assert isinstance(body["updated_at"], int)
+    lines = body["script"].splitlines()
+    assert lines[0] == "#!/bin/bash"
+    assert f"#SBATCH --job-name={job['name']}" in lines
+    assert f"#SBATCH --partition={job['partition']}" in lines
+    assert f"#SBATCH --nodes={job['node_count']}" in lines
+    gpus_per_node = job["gpus"] // job["node_count"]
+    assert f"#SBATCH --gpus-per-node={gpus_per_node}" in lines
+    assert client.head(f"/api/clusters/demo/jobs/{job['id']}/script").status_code == 200
+
+
+def test_job_script_errors(client):
+    assert _script(client, 1).status_code == 404  # not in the snapshot
+    assert _script(client, "abc").status_code == 404
+    assert _script(client, 1, cluster="nope").status_code == 404
+    assert _script(client, 1, cluster="dead").status_code == 503
+
+
+def test_job_scripts_disabled():
+    config = parse_config(
+        {"server": {"show_job_scripts": False}, "clusters": [CONFIG["clusters"][0]]}
+    )
+    with TestClient(create_app(config, static_dir="/x")) as client:
+        job = client.get("/api/clusters/demo/jobs").json()["jobs"][0]
+        body = _script(client, job["id"]).json()
+    assert body["script"] is None and body["reason"] == "disabled"

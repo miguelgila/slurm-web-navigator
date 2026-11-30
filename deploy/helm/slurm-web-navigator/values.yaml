@@ -36,7 +36,8 @@ commonLabels: {}
 #   config:
 #     server:
 #       poll_interval: 20
-#       show_job_commands: false   # job command lines may contain secrets
+#       show_job_commands: true    # set to false to hide job command lines
+#       show_job_scripts: true     # set to false to hide job batch scripts
 #     clusters:
 #       - id: daint
 #         name: Daint

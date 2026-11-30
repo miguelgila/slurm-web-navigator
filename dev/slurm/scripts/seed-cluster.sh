@@ -56,6 +56,8 @@ add_user grace vision DefaultAccount=vision
 add_user heidi tools DefaultAccount=tools
 add_user alice tools
 add_user swn   root  DefaultAccount=root
+# Operator level lets swn read every job's stored batch script (owners can read their own).
+sam modify user where name=swn set AdminLevel=Operator
 
 if [ "$force" = 0 ] && [ -n "$(squeue -h -o %i | head -1)" ]; then
     say "queue not empty, skipping reservations, node states and workload (use --force)"
@@ -93,6 +95,8 @@ wait_running() {
     echo "warning: still pending after 180s: $left"
 }
 LONG="--wrap=sleep 86400"
+# Multi-line batch scripts (stored in accounting, see AccountingStoreFlags)
+JOBS=/opt/swn/jobs
 
 # Whole-node jobs: nodes ALLOCATED
 run alice -p normal -N 2 --exclusive -t 1-00:00:00 -J sim-big   -w nid[001000-001001] "$LONG"
@@ -100,7 +104,7 @@ run bob   -p normal -N 2 --exclusive -t 20:00:00   -J mhd-run   -w nid[001002-00
 run carol -p normal -N 4 --exclusive -t 12:00:00   -J lattice   -w nid[001004-001007] "$LONG"
 
 # Partial jobs: nodes MIXED (cores and memory)
-run alice -p normal -n 16 --mem=32G   -t 10:00:00 -J post-proc  -w nid001008 "$LONG"
+run alice -w nid001008 --comment="checkpoint every 2h" "$JOBS/post-proc.sbatch"
 run bob   -p normal -n 8  --mem=100G  -t 08:00:00 -J analysis   -w nid001008 "$LONG"
 run carol -p normal -n 32 --mem-per-cpu=2G -t 06:00:00 -J mc-gen -w nid001009 "$LONG"
 run dave  -p normal -n 4  --mem=8G    -t 04:00:00 -J dft-small  -w nid001010 "$LONG"
@@ -110,7 +114,7 @@ run heidi -p normal -c 64 --mem=250G  -t 03:00:00 -J stream     -w nid001014 "$L
 
 # Job arrays: 8 tasks fit on nid001020, the rest pend on Resources;
 # a throttled array pends with JobArrayTaskLimit.
-sub carol -p normal -n 8 --mem=16G -t 05:00:00 -J sweep --array=0-11 -w nid001020 "$LONG"
+sub carol -w nid001020 "$JOBS/sweep.sbatch"
 sub alice -p normal -n 2 --mem=4G  -t 05:00:00 -J ensemble --array=1-10%3 "$LONG"
 
 # Reservation job
@@ -124,7 +128,7 @@ DRAINING_JOB=${RUN_IDS[${#RUN_IDS[@]}-1]}
 run erin  -p gpu-gh200 --gres=gpu:gh200:1 -c 72  --mem=100G -t 08:00:00 -J ft-small  -w nid002000 "$LONG"
 run erin  -p gpu-gh200 --gres=gpu:gh200:1 -c 72  --mem=100G -t 08:00:00 -J ft-small2 -w nid002001 "$LONG"
 run frank -p gpu-gh200 --gres=gpu:gh200:1 -c 36  --mem=50G  -t 06:00:00 -J eval      -w nid002001 "$LONG"
-run frank -p gpu-gh200 --gres=gpu:gh200:2 -c 144 --mem=200G -t 10:00:00 -J ft-medium -w nid002002 "$LONG"
+run frank -w nid002002 "$JOBS/ft-medium.sbatch"
 run grace -p gpu-gh200 --gpus-per-node=gh200:4 -N 3 --exclusive -t 12:00:00 -J pretrain -w nid[002003-002005] "$LONG"
 run erin  -p gpu-gh200 --gpus=gh200:4 -N 1 -c 288 --mem=400G -t 12:00:00 -J infer-node -w nid002006 "$LONG"
 
@@ -142,7 +146,7 @@ scontrol update NodeName=nid001039 State=DRAIN Reason="kernel update pending"
 # Pending: Resources (whole A100 partition busy) then Priority behind it
 sub erin  -p gpu-a100 --gpus-per-node=a100:8 -N 4 --exclusive -t 1-00:00:00 -J llm-405b "$LONG"
 sub frank -p gpu-a100 --gpus-per-node=a100:8 -N 2 --exclusive -t 1-00:00:00 -J llm-sft  "$LONG"
-sub carol -p normal -N 30 --exclusive -t 12:00:00 -J lattice-xl "$LONG"
+sub carol "$JOBS/lattice-xl.sbatch"
 sub dave  -p normal -N 30 --exclusive -t 12:00:00 -J md-xl "$LONG"
 
 # Pending: QOS limit (low: 2 running jobs per user)
@@ -163,7 +167,7 @@ sub heidi -p debug -q debug -n 4 -t 00:20:00 -J dbg-2 "$LONG"
 sub carol -p normal -q high -n 16 --mem=32G -t 06:00:00 -J urgent "$LONG"
 
 # Short jobs that finish: COMPLETED, FAILED and CANCELLED appear in the job list
-sub bob   -p debug -n 1 -t 00:05:00 -J quick-ok   --wrap="sleep 2"
+sub bob   "$JOBS/quick-ok.sbatch"
 sub carol -p debug -n 1 -t 00:05:00 -J quick-fail --wrap="sleep 2; exit 3"
 CANCEL=$(sub dave -p normal -n 1 -t 00:05:00 -J to-cancel "$LONG")
 scancel "$CANCEL"

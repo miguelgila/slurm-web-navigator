@@ -1,0 +1,83 @@
+{
+ "jobs": [
+  {
+   "job_id": 4,
+   "name": "post-proc",
+   "user": "alice",
+   "account": "astro",
+   "partition": "normal",
+   "submit_line": "sbatch --parsable -w nid001008 --comment=checkpoint every 2h /opt/swn/jobs/post-proc.sbatch",
+   "working_directory": "/home/alice",
+   "state": {
+    "current": [
+     "RUNNING"
+    ],
+    "reason": "None"
+   },
+   "time": {
+    "elapsed": 39,
+    "eligible": 1796032427,
+    "end": 1796032467,
+    "planned": {
+     "set": true,
+     "infinite": false,
+     "number": 1
+    },
+    "start": 1796032428,
+    "submission": 1796032427,
+    "suspended": 0,
+    "system": {
+     "seconds": 0,
+     "microseconds": 0
+    },
+    "limit": {
+     "set": true,
+     "infinite": false,
+     "number": 600
+    },
+    "total": {
+     "seconds": 0,
+     "microseconds": 0
+    },
+    "user": {
+     "seconds": 0,
+     "microseconds": 0
+    }
+   },
+   "array": {
+    "job_id": 0,
+    "limits": {
+     "max": {
+      "running": {
+       "tasks": 0
+      }
+     }
+    },
+    "task_id": {
+     "set": false,
+     "infinite": false,
+     "number": 0
+    },
+    "task": ""
+   },
+   "comment": {
+    "administrator": "",
+    "job": "",
+    "system": ""
+   },
+   "script": "#!/bin/bash\n#SBATCH --job-name=post-proc\n#SBATCH --partition=normal\n#SBATCH --ntasks=16\n#SBATCH --mem=32G\n#SBATCH --time=10:00:00\n#SBATCH --output=post-proc-%j.out\n\n# Post-process simulation snapshots into summary tables.\nset -euo pipefail\n\necho \"job $SLURM_JOB_ID on $SLURM_JOB_NODELIST, $SLURM_NTASKS tasks\"\nSNAPDIR=$HOME/snapshots\nmkdir -p \"$SNAPDIR\"\n\nfor step in 1 2 3; do\n    echo \"step $step: reducing $SNAPDIR\"\ndone\nsleep 86400\n"
+  }
+ ],
+ "meta": {
+  "plugin": {
+   "type": "openapi/slurmdbd",
+   "data_parser": "data_parser/v0.0.42"
+  },
+  "slurm": {
+   "release": "24.11.3",
+   "cluster": "test"
+  }
+ },
+ "errors": [],
+ "warnings": []
+}

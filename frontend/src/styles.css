@@ -1931,3 +1931,125 @@ a.kpi:hover {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ---------- job script ---------- */
+
+.drawer.roomy {
+  width: min(680px, 100vw);
+}
+.drawer.wide {
+  width: min(1080px, 100vw);
+}
+.drawer-head {
+  gap: 4px;
+}
+.drawer-titles {
+  flex: 1;
+}
+.loading.small {
+  padding: 12px 0;
+  justify-content: flex-start;
+}
+.script-msg {
+  background: var(--surface-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  color: var(--text-2);
+}
+.script-msg p {
+  margin: 0 0 6px;
+}
+.script-msg p:last-child {
+  margin: 0;
+}
+.script-msg.warn {
+  background: var(--warn-soft);
+  color: var(--text);
+}
+.script-msg.err {
+  background: var(--bad-soft);
+  color: var(--text);
+}
+.script-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+.script-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.script-copied {
+  color: var(--text-2);
+  font-size: 12px;
+}
+.script {
+  max-height: min(60vh, 640px);
+  overflow: auto;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.script:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.script pre {
+  margin: 0;
+  padding: 8px 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.55;
+  tab-size: 8;
+  counter-reset: line;
+  width: max-content;
+  min-width: 100%;
+}
+.sl {
+  display: block;
+  white-space: pre;
+  padding-right: 14px;
+  counter-increment: line;
+}
+/* Line numbers come from a CSS counter, so selecting or copying the text leaves them out. */
+.sl::before {
+  content: counter(line);
+  display: inline-block;
+  width: 3.2em;
+  margin-right: 12px;
+  padding-right: 8px;
+  text-align: right;
+  color: var(--text-3);
+  border-right: 1px solid var(--line);
+  user-select: none;
+  font-style: normal;
+  font-weight: 400;
+  position: sticky;
+  left: 0;
+  background: var(--surface-2);
+}
+.sl.k-shebang {
+  color: var(--tone-warn);
+  font-weight: 600;
+}
+.sl.k-sbatch {
+  color: var(--tone-run);
+  background: color-mix(in srgb, var(--tone-run-bg) 55%, transparent);
+}
+.sl.k-sbatch .kw {
+  font-weight: 700;
+}
+.sl.k-ignored {
+  color: var(--text-3);
+  text-decoration: line-through;
+  text-decoration-color: var(--text-3);
+}
+.sl.k-comment {
+  color: var(--text-3);
+  font-style: italic;
+}

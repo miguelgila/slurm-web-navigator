@@ -15,7 +15,8 @@ What is used, in order:
 ```yaml
 server:
   poll_interval: 20            # seconds between refreshes, default for all clusters
-  show_job_commands: false     # show the command line of jobs (they may contain secrets)
+  show_job_commands: true      # show the command line of jobs
+  show_job_scripts: true       # show the batch script of jobs (see "Job scripts")
 
 clusters:
   - id: daint                  # used in URLs; letters, digits, dashes
@@ -89,8 +90,36 @@ ordinary user may not see other users' jobs if `PrivateData` is set in Slurm.
 ## Who can see what
 
 The dashboard has no login. Everyone who can open it sees the same data as the
-Slurm user behind the token. Job command lines are left out unless
-`server.show_job_commands` is `true`, because people put passwords in them.
+Slurm user behind the token, including job command lines and batch scripts.
+People sometimes put passwords in those. To hide them:
+
+```yaml
+server:
+  show_job_commands: false
+  show_job_scripts: false
+```
+
+## Job scripts
+
+The job details can show the batch script. Two things must be true on the
+Slurm side:
+
+- Slurm keeps the scripts: `AccountingStoreFlags=job_script` in `slurm.conf`.
+  Jobs submitted before that was set have no script.
+- The dashboard's Slurm user may read them. An ordinary user only sees the
+  scripts of its own jobs. To see everyone's, the user needs the Operator
+  level:
+
+  ```sh
+  sacctmgr modify user where name=swn set AdminLevel=Operator
+  ```
+
+  Slurm has no read-only level for this: an Operator can also change things in
+  Slurm. The dashboard never does, but its token could. Decide whether that is
+  acceptable for you; without it everything else still works, and scripts show
+  as not available.
+
+Scripts are fetched only when someone opens one, not on every refresh.
 
 ## When a cluster is unreachable
 

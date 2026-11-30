@@ -46,6 +46,22 @@ clusters:
 SWN_CONFIG=./config.yaml .venv/bin/swn
 ```
 
+## Job command lines and scripts
+
+Job details show the command, `submit_line` and comment from slurmctld. Batch scripts
+come from accounting on demand (`GET /api/clusters/{id}/jobs/{job_id}/script`), only for
+jobs in the current snapshot, cached per cluster. Both can contain secrets and can be
+turned off:
+
+```yaml
+server:
+  show_job_commands: false   # default true
+  show_job_scripts: false    # default true
+```
+
+Scripts need `AccountingStoreFlags=job_script` in slurm.conf. The token's user only gets
+its own jobs' scripts unless it has `AdminLevel=Operator` (which also allows changes).
+
 ## Tests and lint
 
 ```sh

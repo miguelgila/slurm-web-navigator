@@ -12,7 +12,8 @@ doing: nodes, jobs, partitions, reservations, QOS and accounts.
   your own layout such as datacenter / island / rack). Each node shows its
   state, how much of its CPU is allocated and how many of its GPUs are in use,
   so a half-used GH200 or A100 node looks different from a full one.
-- **Jobs** with filters, sorting and live progress bars.
+- **Jobs** with filters, sorting and live progress bars, and the batch script
+  of each job.
 - **Accounts** as a tree, with the running jobs, CPUs and GPUs of every branch.
 - **Partitions, reservations and QOS** with their limits and usage.
 - **Several clusters** in one deployment, one tab each.
@@ -24,8 +25,9 @@ serves the latest snapshot.
 
 There is no login yet and nothing can be changed from the UI. Anyone who can
 reach it can see node names, user names, accounts and job names, so put it
-behind your own access control if that is sensitive. Job command lines are
-hidden unless you turn them on.
+behind your own access control if that is sensitive. Job command lines and
+scripts are shown too; they can be
+[turned off](docs/configuration.md#who-can-see-what).
 
 ## Try it
 

@@ -361,6 +361,27 @@ class SlurmrestdClient:
             self._warned_untested = True
         return f"v0.0.{newest}"
 
+    async def job_script(self, job_id: int) -> tuple[str | None, str | None]:
+        """Batch script of one job from accounting: ``(script, None)`` or ``(None, reason)``.
+
+        Only ``/slurmdb/{v}/jobs?show_batch_script&step=<id>`` returns scripts. A job the
+        token's user may not read is silently left out, like a job without a stored script.
+        """
+        if self._version is None:
+            return None, "unavailable"
+        path = f"/slurmdb/{self._version}/jobs?show_batch_script=true&step={job_id}"
+        try:
+            body = await self._get(path, self._headers())
+        except SlurmrestdError as err:
+            log.warning("%s: job script lookup failed: %s", self.cfg.url, err)
+            return None, "unavailable"
+        for job in body.get("jobs") or []:
+            if isinstance(job, dict) and job.get("job_id") == job_id:
+                script = job.get("script")
+                if isinstance(script, str) and script.strip():
+                    return script, None
+        return None, "not_stored"
+
     def _note_failure(self) -> None:
         self._failures += 1
         now = time.monotonic()

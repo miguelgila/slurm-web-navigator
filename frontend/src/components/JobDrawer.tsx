@@ -5,6 +5,7 @@ import { compressHostlist } from "../lib/hostlist";
 import { jobLabel, liveElapsed, liveProgress } from "../lib/jobs";
 import { buildHash } from "../lib/router";
 import { useNow } from "../lib/clock";
+import { ScriptSection } from "./ScriptViewer";
 import { Drawer, Facts, JobState, LoadError, Loading, Pre, Section } from "./ui";
 
 export function JobDrawer(props: { id: string; clusterId: string; onClose: () => void }) {
@@ -15,6 +16,7 @@ export function JobDrawer(props: { id: string; clusterId: string; onClose: () =>
 
   return (
     <Drawer
+      expandable
       label={`Job ${props.id}`}
       title={<span className="mono">{j ? jobLabel(j) : props.id}</span>}
       subtitle={j ? <span className="trunc">{j.name}</span> : null}
@@ -42,6 +44,7 @@ export function JobDrawer(props: { id: string; clusterId: string; onClose: () =>
                 ["Array", j.array_job_id !== null ? `${j.array_job_id} task ${j.array_task_id ?? DASH}` : null],
                 ["Dependency", j.dependency],
                 ["Exit code", j.exit_code === null ? null : String(j.exit_code)],
+                ["Comment", j.comment],
               ]}
             />
           </Section>
@@ -86,12 +89,14 @@ export function JobDrawer(props: { id: string; clusterId: string; onClose: () =>
               items={[
                 // null: the server does not publish command lines unless the administrator enables it.
                 ["Command", j.command === null ? <span className="dim">hidden by the administrator</span> : j.command ? <Pre>{j.command}</Pre> : null],
+                ["Submit line", j.submit_line ? <Pre>{j.submit_line}</Pre> : null],
                 ["Working directory", j.work_dir ? <Pre>{j.work_dir}</Pre> : null],
                 ["stdout", j.stdout ? <Pre>{j.stdout}</Pre> : null],
                 ["stderr", j.stderr ? <Pre>{j.stderr}</Pre> : null],
               ]}
             />
           </Section>
+          <ScriptSection clusterId={props.clusterId} jobId={String(j.id)} />
           <p className="drawer-foot dim">Snapshot {fmtAge(updatedAt, now)}</p>
         </>
       )}

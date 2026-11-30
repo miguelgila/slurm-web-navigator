@@ -3,7 +3,7 @@
     {
       "hostname": "slurmctld",
       "pinged": "UP",
-      "latency": 2201,
+      "latency": 2182,
       "mode": "primary"
     }
   ],

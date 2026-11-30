@@ -62,6 +62,9 @@
             },
             "show_job_commands": {
               "type": "boolean"
+            },
+            "show_job_scripts": {
+              "type": "boolean"
             }
           }
         },
@@ -161,7 +164,7 @@
                 }
               },
               "demo": {
-                "type": "object"
+                "type": ["object", "boolean"]
               }
             }
           }

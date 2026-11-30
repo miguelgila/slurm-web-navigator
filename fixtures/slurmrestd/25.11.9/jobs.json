@@ -5,7 +5,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -111,12 +111,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796063385
+        "number": 1796118828
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -1002,7 +1002,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032428
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -1133,7 +1133,7 @@
         "none"
       ],
       "step_id": {
-        "sluid": "s4D5M8M93XFF00",
+        "sluid": "sFEDM8NXZXXV00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -1155,7 +1155,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032428
       },
       "state_description": "",
       "state_reason": "None",
@@ -1168,7 +1168,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "submit_line": "sbatch --parsable -p normal -N 2 --exclusive -t 1-00:00:00 -J sim-big -w nid[001000-001001] --wrap=sleep 86400",
       "suspend_time": {
@@ -1211,7 +1211,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -1317,12 +1317,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796048985
+        "number": 1796104428
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -2208,7 +2208,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032428
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -2339,7 +2339,7 @@
         "none"
       ],
       "step_id": {
-        "sluid": "s4D5M8M93XFR00",
+        "sluid": "sFEDM8NXZXY400",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -2361,7 +2361,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032428
       },
       "state_description": "",
       "state_reason": "None",
@@ -2374,7 +2374,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "submit_line": "sbatch --parsable -p normal -N 2 --exclusive -t 20:00:00 -J mhd-run -w nid[001002-001003] --wrap=sleep 86400",
       "suspend_time": {
@@ -2417,7 +2417,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -2523,12 +2523,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796020185
+        "number": 1796075628
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -4230,7 +4230,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032428
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -4361,7 +4361,7 @@
         "none"
       ],
       "step_id": {
-        "sluid": "s4D5M8M93XFY00",
+        "sluid": "sFEDM8NXZXYA00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -4383,7 +4383,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032428
       },
       "state_description": "",
       "state_reason": "None",
@@ -4396,7 +4396,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "submit_line": "sbatch --parsable -p normal -N 4 --exclusive -t 12:00:00 -J lattice -w nid[001004-001007] --wrap=sleep 86400",
       "suspend_time": {
@@ -4439,7 +4439,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -4476,8 +4476,8 @@
       "burst_buffer_state": "",
       "cluster": "swn-dev",
       "cluster_features": "",
-      "command": "",
-      "comment": "",
+      "command": "/opt/swn/jobs/post-proc.sbatch",
+      "comment": "checkpoint every 2h",
       "container": "",
       "container_id": "",
       "contiguous": false,
@@ -4547,12 +4547,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796012985
+        "number": 1796068428
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -5030,7 +5030,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032428
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -5159,7 +5159,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93XG300",
+        "sluid": "sFEDM8NXZXYG00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -5181,22 +5181,22 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032428
       },
       "state_description": "",
       "state_reason": "None",
       "standard_input": "/dev/null",
-      "standard_output": "slurm-%j.out",
+      "standard_output": "/home/alice/post-proc-%j.out",
       "standard_error": "",
       "stdin_expanded": "/dev/null",
-      "stdout_expanded": "/home/alice/slurm-4.out",
+      "stdout_expanded": "/home/alice/post-proc-4.out",
       "stderr_expanded": "",
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
-      "submit_line": "sbatch --parsable -p normal -n 16 --mem=32G -t 10:00:00 -J post-proc -w nid001008 --wrap=sleep 86400",
+      "submit_line": "sbatch --parsable -w nid001008 --comment=checkpoint every 2h /opt/swn/jobs/post-proc.sbatch",
       "suspend_time": {
         "set": true,
         "infinite": false,
@@ -5237,7 +5237,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -5345,12 +5345,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796005785
+        "number": 1796061228
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -5828,7 +5828,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032428
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -5957,7 +5957,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93XG700",
+        "sluid": "sFEDM8NXZXYP00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -5979,7 +5979,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032428
       },
       "state_description": "",
       "state_reason": "None",
@@ -5992,7 +5992,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "submit_line": "sbatch --parsable -p normal -n 8 --mem=100G -t 08:00:00 -J analysis -w nid001008 --wrap=sleep 86400",
       "suspend_time": {
@@ -6035,7 +6035,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -6143,12 +6143,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795998585
+        "number": 1796054028
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -6626,7 +6626,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032428
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -6755,7 +6755,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93XGC00",
+        "sluid": "sFEDM8NXZXYV00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -6777,7 +6777,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032428
       },
       "state_description": "",
       "state_reason": "None",
@@ -6790,7 +6790,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "submit_line": "sbatch --parsable -p normal -n 32 --mem-per-cpu=2G -t 06:00:00 -J mc-gen -w nid001009 --wrap=sleep 86400",
       "suspend_time": {
@@ -6833,7 +6833,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -6941,12 +6941,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795991385
+        "number": 1796046828
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -7424,7 +7424,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032428
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -7553,7 +7553,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93XGP00",
+        "sluid": "sFEDM8NXZXZ200",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -7575,7 +7575,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032428
       },
       "state_description": "",
       "state_reason": "None",
@@ -7588,7 +7588,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "submit_line": "sbatch --parsable -p normal -n 4 --mem=8G -t 04:00:00 -J dft-small -w nid001010 --wrap=sleep 86400",
       "suspend_time": {
@@ -7631,7 +7631,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -7739,12 +7739,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796020185
+        "number": 1796075631
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -8630,7 +8630,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -8759,7 +8759,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93XGY00",
+        "sluid": "sFEDM8NXZXZC00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -8781,7 +8781,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -8794,7 +8794,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "submit_line": "sbatch --parsable -p normal -N 2 -n 48 --mem=64G -t 12:00:00 -J dft-medium -w nid[001011-001012] --wrap=sleep 86400",
       "suspend_time": {
@@ -8837,7 +8837,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -8945,12 +8945,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795984185
+        "number": 1796039631
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -9428,7 +9428,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -9557,7 +9557,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93XH400",
+        "sluid": "sFEDM8NXZXZM00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -9579,7 +9579,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -9592,7 +9592,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "submit_line": "sbatch --parsable -p normal -n 1 --mem=1G -t 02:00:00 -J monitor -w nid001013 --wrap=sleep 86400",
       "suspend_time": {
@@ -9635,7 +9635,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -9743,12 +9743,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795987785
+        "number": 1796043231
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -10226,7 +10226,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -10355,7 +10355,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93XHB00",
+        "sluid": "sFEDM8NXZXZW00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -10377,7 +10377,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -10390,7 +10390,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "submit_line": "sbatch --parsable -p normal -c 64 --mem=250G -t 03:00:00 -J stream -w nid001014 --wrap=sleep 86400",
       "suspend_time": {
@@ -10433,7 +10433,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -10470,7 +10470,7 @@
       "burst_buffer_state": "",
       "cluster": "swn-dev",
       "cluster_features": "",
-      "command": "",
+      "command": "/opt/swn/jobs/sweep.sbatch",
       "comment": "",
       "container": "",
       "container_id": "",
@@ -10541,12 +10541,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795994985
+        "number": 1796050431
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -11024,7 +11024,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -11153,7 +11153,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93YDC00",
+        "sluid": "sFEDM8NY00X300",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -11175,22 +11175,22 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
       "standard_input": "/dev/null",
-      "standard_output": "slurm-%A_%a.out",
+      "standard_output": "/home/carol/sweep-%A_%a.out",
       "standard_error": "",
       "stdin_expanded": "/dev/null",
-      "stdout_expanded": "/home/carol/slurm-11_0.out",
+      "stdout_expanded": "/home/carol/sweep-11_0.out",
       "stderr_expanded": "",
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
-      "submit_line": "sbatch --parsable -p normal -n 8 --mem=16G -t 05:00:00 -J sweep --array=0-11 -w nid001020 --wrap=sleep 86400",
+      "submit_line": "sbatch --parsable -w nid001020 /opt/swn/jobs/sweep.sbatch",
       "suspend_time": {
         "set": true,
         "infinite": false,
@@ -11231,7 +11231,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -11339,12 +11339,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795994985
+        "number": 1796050431
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -11822,7 +11822,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -11951,7 +11951,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93YDD01",
+        "sluid": "sFEDM8NY00X601",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -11973,7 +11973,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -11986,7 +11986,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "submit_line": "sbatch --parsable -p normal -n 2 --mem=4G -t 05:00:00 -J ensemble --array=1-10%3 --wrap=sleep 86400",
       "suspend_time": {
@@ -12029,7 +12029,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -12137,12 +12137,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796063384
+        "number": 1796118831
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -12620,7 +12620,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032431
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -12749,7 +12749,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93XJA00",
+        "sluid": "sFEDM8NXZY0C00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -12771,7 +12771,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -12784,7 +12784,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "submit_line": "sbatch --parsable -p normal -n 16 --mem=16G -t 1-00:00:00 -J workshop-demo --reservation=workshop --wrap=sleep 86400",
       "suspend_time": {
@@ -12827,7 +12827,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -12935,12 +12935,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796012985
+        "number": 1796068431
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -13418,7 +13418,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -13547,7 +13547,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93XJD00",
+        "sluid": "sFEDM8NXZY0H00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -13569,7 +13569,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -13582,7 +13582,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "submit_line": "sbatch --parsable -p normal -n 4 --mem=8G -t 10:00:00 -J long-tail -w nid001039 --wrap=sleep 86400",
       "suspend_time": {
@@ -13625,7 +13625,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -13733,12 +13733,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796005785
+        "number": 1796061231
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -15572,7 +15572,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -15701,7 +15701,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93XJM00",
+        "sluid": "sFEDM8NXZY0Q00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -15723,7 +15723,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -15736,7 +15736,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "submit_line": "sbatch --parsable -p gpu-gh200 --gres=gpu:gh200:1 -c 72 --mem=100G -t 08:00:00 -J ft-small -w nid002000 --wrap=sleep 86400",
       "suspend_time": {
@@ -15779,7 +15779,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -15887,12 +15887,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796005785
+        "number": 1796061231
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -17726,7 +17726,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -17855,7 +17855,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93XJW00",
+        "sluid": "sFEDM8NXZY0X00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -17877,7 +17877,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -17890,7 +17890,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "submit_line": "sbatch --parsable -p gpu-gh200 --gres=gpu:gh200:1 -c 72 --mem=100G -t 08:00:00 -J ft-small2 -w nid002001 --wrap=sleep 86400",
       "suspend_time": {
@@ -17933,7 +17933,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -18041,12 +18041,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795998585
+        "number": 1796054031
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -19880,7 +19880,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -20009,7 +20009,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93XJZ00",
+        "sluid": "sFEDM8NXZY1300",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -20031,7 +20031,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -20044,7 +20044,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "submit_line": "sbatch --parsable -p gpu-gh200 --gres=gpu:gh200:1 -c 36 --mem=50G -t 06:00:00 -J eval -w nid002001 --wrap=sleep 86400",
       "suspend_time": {
@@ -20087,7 +20087,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -20124,7 +20124,7 @@
       "burst_buffer_state": "",
       "cluster": "swn-dev",
       "cluster_features": "",
-      "command": "",
+      "command": "/opt/swn/jobs/ft-medium.sbatch",
       "comment": "",
       "container": "",
       "container_id": "",
@@ -20195,12 +20195,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796012985
+        "number": 1796068431
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -22034,7 +22034,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -22163,7 +22163,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93XK400",
+        "sluid": "sFEDM8NXZY1900",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -22185,7 +22185,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -22198,9 +22198,9 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
-      "submit_line": "sbatch --parsable -p gpu-gh200 --gres=gpu:gh200:2 -c 144 --mem=200G -t 10:00:00 -J ft-medium -w nid002002 --wrap=sleep 86400",
+      "submit_line": "sbatch --parsable -w nid002002 /opt/swn/jobs/ft-medium.sbatch",
       "suspend_time": {
         "set": true,
         "infinite": false,
@@ -22241,7 +22241,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -22347,12 +22347,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796020185
+        "number": 1796075631
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -27712,7 +27712,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -27843,7 +27843,7 @@
         "none"
       ],
       "step_id": {
-        "sluid": "s4D5M8M93XKA00",
+        "sluid": "sFEDM8NXZY1F00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -27865,7 +27865,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -27878,7 +27878,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "submit_line": "sbatch --parsable -p gpu-gh200 --gpus-per-node=gh200:4 -N 3 --exclusive -t 12:00:00 -J pretrain -w nid[002003-002005] --wrap=sleep 86400",
       "suspend_time": {
@@ -27921,7 +27921,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -28029,12 +28029,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796020185
+        "number": 1796075631
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -29868,7 +29868,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -29997,7 +29997,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93XKK00",
+        "sluid": "sFEDM8NXZY1Q00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -30019,7 +30019,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -30032,7 +30032,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "submit_line": "sbatch --parsable -p gpu-gh200 --gpus=gh200:4 -N 1 -c 288 --mem=400G -t 12:00:00 -J infer-node -w nid002006 --wrap=sleep 86400",
       "suspend_time": {
@@ -30075,7 +30075,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -30183,12 +30183,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796063385
+        "number": 1796118831
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -30668,7 +30668,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -30797,7 +30797,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93XKV00",
+        "sluid": "sFEDM8NXZY1X00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -30819,7 +30819,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -30832,7 +30832,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "submit_line": "sbatch --parsable -p gpu-a100 --gres=gpu:a100:1 -c 8 --mem=32G -t 1-00:00:00 -J seg-train -w nid003000 --wrap=sleep 86400",
       "suspend_time": {
@@ -30875,7 +30875,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -30983,12 +30983,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796063385
+        "number": 1796118831
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -31468,7 +31468,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -31597,7 +31597,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93XM200",
+        "sluid": "sFEDM8NXZY2300",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -31619,7 +31619,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -31632,7 +31632,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "submit_line": "sbatch --parsable -p gpu-a100 --gres=gpu:a100:2 -c 16 --mem=64G -t 1-00:00:00 -J det-train -w nid003000 --wrap=sleep 86400",
       "suspend_time": {
@@ -31675,7 +31675,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -31783,12 +31783,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796063385
+        "number": 1796118831
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -32268,7 +32268,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -32397,7 +32397,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93XM900",
+        "sluid": "sFEDM8NXZY2900",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -32419,7 +32419,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -32432,7 +32432,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "submit_line": "sbatch --parsable -p gpu-a100 --gres=gpu:a100:2 -c 32 --mem=128G -t 1-00:00:00 -J tok-train -w nid003001 --wrap=sleep 86400",
       "suspend_time": {
@@ -32475,7 +32475,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -32581,12 +32581,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796149785
+        "number": 1796205231
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -33475,7 +33475,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -33606,7 +33606,7 @@
         "none"
       ],
       "step_id": {
-        "sluid": "s4D5M8M93XMG00",
+        "sluid": "sFEDM8NXZY2F00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -33628,7 +33628,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -33641,7 +33641,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "submit_line": "sbatch --parsable -p gpu-a100 --gpus-per-node=a100:8 -N 2 --exclusive -t 2-00:00:00 -J nccl-bench -w nid[003002-003003] --wrap=sleep 86400",
       "suspend_time": {
@@ -33684,7 +33684,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -33790,12 +33790,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796149785
+        "number": 1796205231
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -34684,7 +34684,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -34815,7 +34815,7 @@
         "none"
       ],
       "step_id": {
-        "sluid": "s4D5M8M93XMR00",
+        "sluid": "sFEDM8NXZY2R00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -34837,7 +34837,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -34850,7 +34850,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "submit_line": "sbatch --parsable -p gpu-a100 --gpus-per-node=a100:8 -N 2 --exclusive -t 2-00:00:00 -J llm-70b -w nid[003004-003005] --wrap=sleep 86400",
       "suspend_time": {
@@ -34893,7 +34893,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -34930,7 +34930,7 @@
       "burst_buffer_state": "",
       "cluster": "swn-dev",
       "cluster_features": "",
-      "command": "",
+      "command": "/opt/swn/jobs/sweep.sbatch",
       "comment": "",
       "container": "",
       "container_id": "",
@@ -35001,12 +35001,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795994985
+        "number": 1796050431
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -35484,7 +35484,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -35613,7 +35613,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93YDC01",
+        "sluid": "sFEDM8NY00X400",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -35635,22 +35635,22 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
       "standard_input": "/dev/null",
-      "standard_output": "slurm-%A_%a.out",
+      "standard_output": "/home/carol/sweep-%A_%a.out",
       "standard_error": "",
       "stdin_expanded": "/dev/null",
-      "stdout_expanded": "/home/carol/slurm-11_1.out",
+      "stdout_expanded": "/home/carol/sweep-11_1.out",
       "stderr_expanded": "",
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
-      "submit_line": "sbatch --parsable -p normal -n 8 --mem=16G -t 05:00:00 -J sweep --array=0-11 -w nid001020 --wrap=sleep 86400",
+      "submit_line": "sbatch --parsable -w nid001020 /opt/swn/jobs/sweep.sbatch",
       "suspend_time": {
         "set": true,
         "infinite": false,
@@ -35691,7 +35691,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -35728,7 +35728,7 @@
       "burst_buffer_state": "",
       "cluster": "swn-dev",
       "cluster_features": "",
-      "command": "",
+      "command": "/opt/swn/jobs/sweep.sbatch",
       "comment": "",
       "container": "",
       "container_id": "",
@@ -35799,12 +35799,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795994985
+        "number": 1796050431
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -36282,7 +36282,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -36411,7 +36411,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93YDC02",
+        "sluid": "sFEDM8NY00X401",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -36433,22 +36433,22 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
       "standard_input": "/dev/null",
-      "standard_output": "slurm-%A_%a.out",
+      "standard_output": "/home/carol/sweep-%A_%a.out",
       "standard_error": "",
       "stdin_expanded": "/dev/null",
-      "stdout_expanded": "/home/carol/slurm-11_2.out",
+      "stdout_expanded": "/home/carol/sweep-11_2.out",
       "stderr_expanded": "",
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
-      "submit_line": "sbatch --parsable -p normal -n 8 --mem=16G -t 05:00:00 -J sweep --array=0-11 -w nid001020 --wrap=sleep 86400",
+      "submit_line": "sbatch --parsable -w nid001020 /opt/swn/jobs/sweep.sbatch",
       "suspend_time": {
         "set": true,
         "infinite": false,
@@ -36489,7 +36489,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -36526,7 +36526,7 @@
       "burst_buffer_state": "",
       "cluster": "swn-dev",
       "cluster_features": "",
-      "command": "",
+      "command": "/opt/swn/jobs/sweep.sbatch",
       "comment": "",
       "container": "",
       "container_id": "",
@@ -36597,12 +36597,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795994985
+        "number": 1796050431
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -37080,7 +37080,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -37209,7 +37209,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93YDC03",
+        "sluid": "sFEDM8NY00X402",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -37231,22 +37231,22 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
       "standard_input": "/dev/null",
-      "standard_output": "slurm-%A_%a.out",
+      "standard_output": "/home/carol/sweep-%A_%a.out",
       "standard_error": "",
       "stdin_expanded": "/dev/null",
-      "stdout_expanded": "/home/carol/slurm-11_3.out",
+      "stdout_expanded": "/home/carol/sweep-11_3.out",
       "stderr_expanded": "",
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
-      "submit_line": "sbatch --parsable -p normal -n 8 --mem=16G -t 05:00:00 -J sweep --array=0-11 -w nid001020 --wrap=sleep 86400",
+      "submit_line": "sbatch --parsable -w nid001020 /opt/swn/jobs/sweep.sbatch",
       "suspend_time": {
         "set": true,
         "infinite": false,
@@ -37287,7 +37287,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -37324,7 +37324,7 @@
       "burst_buffer_state": "",
       "cluster": "swn-dev",
       "cluster_features": "",
-      "command": "",
+      "command": "/opt/swn/jobs/sweep.sbatch",
       "comment": "",
       "container": "",
       "container_id": "",
@@ -37395,12 +37395,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795994985
+        "number": 1796050431
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -37878,7 +37878,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -38007,7 +38007,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93YDC04",
+        "sluid": "sFEDM8NY00X500",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -38029,22 +38029,22 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
       "standard_input": "/dev/null",
-      "standard_output": "slurm-%A_%a.out",
+      "standard_output": "/home/carol/sweep-%A_%a.out",
       "standard_error": "",
       "stdin_expanded": "/dev/null",
-      "stdout_expanded": "/home/carol/slurm-11_4.out",
+      "stdout_expanded": "/home/carol/sweep-11_4.out",
       "stderr_expanded": "",
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
-      "submit_line": "sbatch --parsable -p normal -n 8 --mem=16G -t 05:00:00 -J sweep --array=0-11 -w nid001020 --wrap=sleep 86400",
+      "submit_line": "sbatch --parsable -w nid001020 /opt/swn/jobs/sweep.sbatch",
       "suspend_time": {
         "set": true,
         "infinite": false,
@@ -38085,7 +38085,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -38122,7 +38122,7 @@
       "burst_buffer_state": "",
       "cluster": "swn-dev",
       "cluster_features": "",
-      "command": "",
+      "command": "/opt/swn/jobs/sweep.sbatch",
       "comment": "",
       "container": "",
       "container_id": "",
@@ -38193,12 +38193,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795994985
+        "number": 1796050431
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -38676,7 +38676,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -38805,7 +38805,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93YDC05",
+        "sluid": "sFEDM8NY00X501",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -38827,22 +38827,22 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
       "standard_input": "/dev/null",
-      "standard_output": "slurm-%A_%a.out",
+      "standard_output": "/home/carol/sweep-%A_%a.out",
       "standard_error": "",
       "stdin_expanded": "/dev/null",
-      "stdout_expanded": "/home/carol/slurm-11_5.out",
+      "stdout_expanded": "/home/carol/sweep-11_5.out",
       "stderr_expanded": "",
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
-      "submit_line": "sbatch --parsable -p normal -n 8 --mem=16G -t 05:00:00 -J sweep --array=0-11 -w nid001020 --wrap=sleep 86400",
+      "submit_line": "sbatch --parsable -w nid001020 /opt/swn/jobs/sweep.sbatch",
       "suspend_time": {
         "set": true,
         "infinite": false,
@@ -38883,7 +38883,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -38920,7 +38920,7 @@
       "burst_buffer_state": "",
       "cluster": "swn-dev",
       "cluster_features": "",
-      "command": "",
+      "command": "/opt/swn/jobs/sweep.sbatch",
       "comment": "",
       "container": "",
       "container_id": "",
@@ -38991,12 +38991,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795994985
+        "number": 1796050431
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -39474,7 +39474,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -39603,7 +39603,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93YDC06",
+        "sluid": "sFEDM8NY00X502",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -39625,22 +39625,22 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
       "standard_input": "/dev/null",
-      "standard_output": "slurm-%A_%a.out",
+      "standard_output": "/home/carol/sweep-%A_%a.out",
       "standard_error": "",
       "stdin_expanded": "/dev/null",
-      "stdout_expanded": "/home/carol/slurm-11_6.out",
+      "stdout_expanded": "/home/carol/sweep-11_6.out",
       "stderr_expanded": "",
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
-      "submit_line": "sbatch --parsable -p normal -n 8 --mem=16G -t 05:00:00 -J sweep --array=0-11 -w nid001020 --wrap=sleep 86400",
+      "submit_line": "sbatch --parsable -w nid001020 /opt/swn/jobs/sweep.sbatch",
       "suspend_time": {
         "set": true,
         "infinite": false,
@@ -39681,7 +39681,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -39718,7 +39718,7 @@
       "burst_buffer_state": "",
       "cluster": "swn-dev",
       "cluster_features": "",
-      "command": "",
+      "command": "/opt/swn/jobs/sweep.sbatch",
       "comment": "",
       "container": "",
       "container_id": "",
@@ -39789,12 +39789,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795994985
+        "number": 1796050431
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -40272,7 +40272,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -40401,7 +40401,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93YDD00",
+        "sluid": "sFEDM8NY00X600",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -40423,22 +40423,22 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
       "standard_input": "/dev/null",
-      "standard_output": "slurm-%A_%a.out",
+      "standard_output": "/home/carol/sweep-%A_%a.out",
       "standard_error": "",
       "stdin_expanded": "/dev/null",
-      "stdout_expanded": "/home/carol/slurm-11_7.out",
+      "stdout_expanded": "/home/carol/sweep-11_7.out",
       "stderr_expanded": "",
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
-      "submit_line": "sbatch --parsable -p normal -n 8 --mem=16G -t 05:00:00 -J sweep --array=0-11 -w nid001020 --wrap=sleep 86400",
+      "submit_line": "sbatch --parsable -w nid001020 /opt/swn/jobs/sweep.sbatch",
       "suspend_time": {
         "set": true,
         "infinite": false,
@@ -40479,7 +40479,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -40508,15 +40508,13 @@
         "EXACT_MEMORY_REQUESTED",
         "USING_DEFAULT_ACCOUNT",
         "USING_DEFAULT_QOS",
-        "USING_DEFAULT_WCKEY",
-        "BACKFILL_ATTEMPTED",
-        "SCHEDULING_ATTEMPTED"
+        "USING_DEFAULT_WCKEY"
       ],
       "burst_buffer": "",
       "burst_buffer_state": "",
       "cluster": "swn-dev",
       "cluster_features": "",
-      "command": "",
+      "command": "/opt/swn/jobs/sweep.sbatch",
       "comment": "",
       "container": "",
       "container_id": "",
@@ -40587,7 +40585,7 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
@@ -40642,7 +40640,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795977055
+        "number": 1796032455
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -40771,7 +40769,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93XHT00",
+        "sluid": "sFEDM8NXZY0200",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -40798,17 +40796,17 @@
       "state_description": "",
       "state_reason": "Priority",
       "standard_input": "/dev/null",
-      "standard_output": "slurm-%A_%a.out",
+      "standard_output": "/home/carol/sweep-%A_%a.out",
       "standard_error": "",
       "stdin_expanded": "/dev/null",
-      "stdout_expanded": "/home/carol/slurm-11_4294967294.out",
+      "stdout_expanded": "/home/carol/sweep-11_4294967294.out",
       "stderr_expanded": "",
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
-      "submit_line": "sbatch --parsable -p normal -n 8 --mem=16G -t 05:00:00 -J sweep --array=0-11 -w nid001020 --wrap=sleep 86400",
+      "submit_line": "sbatch --parsable -w nid001020 /opt/swn/jobs/sweep.sbatch",
       "suspend_time": {
         "set": true,
         "infinite": false,
@@ -40849,7 +40847,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -40957,12 +40955,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795994985
+        "number": 1796050431
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -41440,7 +41438,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -41569,7 +41567,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93YDD02",
+        "sluid": "sFEDM8NY00X602",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -41591,7 +41589,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -41604,7 +41602,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "submit_line": "sbatch --parsable -p normal -n 2 --mem=4G -t 05:00:00 -J ensemble --array=1-10%3 --wrap=sleep 86400",
       "suspend_time": {
@@ -41647,7 +41645,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -41755,12 +41753,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795994985
+        "number": 1796050431
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -42238,7 +42236,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -42367,7 +42365,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93YDD03",
+        "sluid": "sFEDM8NY00X700",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -42389,7 +42387,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -42402,7 +42400,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "submit_line": "sbatch --parsable -p normal -n 2 --mem=4G -t 05:00:00 -J ensemble --array=1-10%3 --wrap=sleep 86400",
       "suspend_time": {
@@ -42445,7 +42443,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -42606,7 +42604,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -42735,7 +42733,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93XJ400",
+        "sluid": "sFEDM8NXZY0700",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -42770,7 +42768,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "submit_line": "sbatch --parsable -p normal -n 2 --mem=4G -t 05:00:00 -J ensemble --array=1-10%3 --wrap=sleep 86400",
       "suspend_time": {
@@ -42813,7 +42811,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -42840,9 +42838,7 @@
       "flags": [
         "USING_DEFAULT_ACCOUNT",
         "USING_DEFAULT_QOS",
-        "USING_DEFAULT_WCKEY",
-        "BACKFILL_ATTEMPTED",
-        "SCHEDULING_ATTEMPTED"
+        "USING_DEFAULT_WCKEY"
       ],
       "burst_buffer": "",
       "burst_buffer_state": "",
@@ -42919,12 +42915,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796236185
+        "number": 1796291631
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -42974,7 +42970,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795977055
+        "number": 1796032455
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -43105,7 +43101,7 @@
         "none"
       ],
       "step_id": {
-        "sluid": "s4D5M8M93ZKV00",
+        "sluid": "sFEDM8NY021300",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -43127,10 +43123,10 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1796149785
+        "number": 1796205231
       },
       "state_description": "",
-      "state_reason": "None",
+      "state_reason": "AssocGrpGRES",
       "standard_input": "/dev/null",
       "standard_output": "slurm-%j.out",
       "standard_error": "",
@@ -43140,7 +43136,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "submit_line": "sbatch --parsable -p gpu-a100 --gpus-per-node=a100:8 -N 4 --exclusive -t 1-00:00:00 -J llm-405b --wrap=sleep 86400",
       "suspend_time": {
@@ -43183,7 +43179,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -43210,9 +43206,7 @@
       "flags": [
         "USING_DEFAULT_ACCOUNT",
         "USING_DEFAULT_QOS",
-        "USING_DEFAULT_WCKEY",
-        "BACKFILL_ATTEMPTED",
-        "SCHEDULING_ATTEMPTED"
+        "USING_DEFAULT_WCKEY"
       ],
       "burst_buffer": "",
       "burst_buffer_state": "",
@@ -43289,12 +43283,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796149785
+        "number": 1796205231
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -43344,7 +43338,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795977055
+        "number": 1796032455
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -43475,7 +43469,7 @@
         "none"
       ],
       "step_id": {
-        "sluid": "s4D5M8M93ZKZ00",
+        "sluid": "sFEDM8NY021C00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -43497,7 +43491,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1796063385
+        "number": 1796118831
       },
       "state_description": "",
       "state_reason": "Resources",
@@ -43510,7 +43504,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "submit_line": "sbatch --parsable -p gpu-a100 --gpus-per-node=a100:8 -N 2 --exclusive -t 1-00:00:00 -J llm-sft --wrap=sleep 86400",
       "suspend_time": {
@@ -43553,7 +43547,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -43580,15 +43574,13 @@
       "flags": [
         "USING_DEFAULT_ACCOUNT",
         "USING_DEFAULT_QOS",
-        "USING_DEFAULT_WCKEY",
-        "BACKFILL_ATTEMPTED",
-        "SCHEDULING_ATTEMPTED"
+        "USING_DEFAULT_WCKEY"
       ],
       "burst_buffer": "",
       "burst_buffer_state": "",
       "cluster": "swn-dev",
       "cluster_features": "",
-      "command": "",
+      "command": "/opt/swn/jobs/lattice-xl.sbatch",
       "comment": "",
       "container": "",
       "container_id": "",
@@ -43659,12 +43651,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796056185
+        "number": 1796111628
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -43714,7 +43706,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795977055
+        "number": 1796032455
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -43845,7 +43837,7 @@
         "none"
       ],
       "step_id": {
-        "sluid": "s4D5M8M93ZM500",
+        "sluid": "sFEDM8NY021J00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -43867,7 +43859,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1796012985
+        "number": 1796068428
       },
       "state_description": "",
       "state_reason": "Resources",
@@ -43880,9 +43872,9 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
-      "submit_line": "sbatch --parsable -p normal -N 30 --exclusive -t 12:00:00 -J lattice-xl --wrap=sleep 86400",
+      "submit_line": "sbatch --parsable /opt/swn/jobs/lattice-xl.sbatch",
       "suspend_time": {
         "set": true,
         "infinite": false,
@@ -43923,7 +43915,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -43950,9 +43942,7 @@
       "flags": [
         "USING_DEFAULT_ACCOUNT",
         "USING_DEFAULT_QOS",
-        "USING_DEFAULT_WCKEY",
-        "BACKFILL_ATTEMPTED",
-        "SCHEDULING_ATTEMPTED"
+        "USING_DEFAULT_WCKEY"
       ],
       "burst_buffer": "",
       "burst_buffer_state": "",
@@ -44029,12 +44019,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796099400
+        "number": 1796154840
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -44084,7 +44074,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795977055
+        "number": 1796032455
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -44215,7 +44205,7 @@
         "none"
       ],
       "step_id": {
-        "sluid": "s4D5M8M93ZME00",
+        "sluid": "sFEDM8NY021V00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -44237,7 +44227,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1796056200
+        "number": 1796111640
       },
       "state_description": "",
       "state_reason": "Priority",
@@ -44250,7 +44240,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "submit_line": "sbatch --parsable -p normal -N 30 --exclusive -t 12:00:00 -J md-xl --wrap=sleep 86400",
       "suspend_time": {
@@ -44293,7 +44283,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -44401,12 +44391,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795984195
+        "number": 1796039642
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -44884,7 +44874,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976995
+        "number": 1796032442
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -45013,7 +45003,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93ZMN00",
+        "sluid": "sFEDM8NY022400",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -45035,7 +45025,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976995
+        "number": 1796032442
       },
       "state_description": "",
       "state_reason": "None",
@@ -45048,7 +45038,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "submit_line": "sbatch --parsable -p normal -q low -n 2 --mem=2G -t 02:00:00 -J scav-1 --wrap=sleep 86400",
       "suspend_time": {
@@ -45091,7 +45081,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -45199,12 +45189,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795984195
+        "number": 1796039642
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -45682,7 +45672,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976995
+        "number": 1796032442
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -45811,7 +45801,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93ZMS00",
+        "sluid": "sFEDM8NY022D00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -45833,7 +45823,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976995
+        "number": 1796032442
       },
       "state_description": "",
       "state_reason": "None",
@@ -45846,7 +45836,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "submit_line": "sbatch --parsable -p normal -q low -n 2 --mem=2G -t 02:00:00 -J scav-2 --wrap=sleep 86400",
       "suspend_time": {
@@ -45889,7 +45879,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -45917,9 +45907,7 @@
         "EXACT_TASK_COUNT_REQUESTED",
         "EXACT_MEMORY_REQUESTED",
         "USING_DEFAULT_ACCOUNT",
-        "USING_DEFAULT_WCKEY",
-        "BACKFILL_ATTEMPTED",
-        "SCHEDULING_ATTEMPTED"
+        "USING_DEFAULT_WCKEY"
       ],
       "burst_buffer": "",
       "burst_buffer_state": "",
@@ -45996,7 +45984,7 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
@@ -46051,7 +46039,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795977055
+        "number": 1796032455
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -46180,7 +46168,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93ZMX00",
+        "sluid": "sFEDM8NY022M00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -46215,7 +46203,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "submit_line": "sbatch --parsable -p normal -q low -n 2 --mem=2G -t 02:00:00 -J scav-3 --wrap=sleep 86400",
       "suspend_time": {
@@ -46258,7 +46246,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -46286,9 +46274,7 @@
         "EXACT_TASK_COUNT_REQUESTED",
         "EXACT_MEMORY_REQUESTED",
         "USING_DEFAULT_ACCOUNT",
-        "USING_DEFAULT_WCKEY",
-        "BACKFILL_ATTEMPTED",
-        "SCHEDULING_ATTEMPTED"
+        "USING_DEFAULT_WCKEY"
       ],
       "burst_buffer": "",
       "burst_buffer_state": "",
@@ -46365,7 +46351,7 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
@@ -46420,7 +46406,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795977055
+        "number": 1796032455
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -46549,7 +46535,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93ZN600",
+        "sluid": "sFEDM8NY022T00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -46584,7 +46570,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "submit_line": "sbatch --parsable -p normal -q low -n 2 --mem=2G -t 02:00:00 -J scav-4 --wrap=sleep 86400",
       "suspend_time": {
@@ -46627,7 +46613,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -46733,12 +46719,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795980588
+        "number": 1796036034
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -48572,7 +48558,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976988
+        "number": 1796032434
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -48703,7 +48689,7 @@
         "none"
       ],
       "step_id": {
-        "sluid": "s4D5M8M93ZNH00",
+        "sluid": "sFEDM8NY023100",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -48725,7 +48711,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976988
+        "number": 1796032434
       },
       "state_description": "",
       "state_reason": "None",
@@ -48738,7 +48724,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "submit_line": "sbatch --parsable -p gpu-gh200 -q gpu --gpus-per-node=gh200:4 -N 1 -c 288 --exclusive -t 01:00:00 -J gpu-qos-a --wrap=sleep 86400",
       "suspend_time": {
@@ -48781,7 +48767,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -48887,12 +48873,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795980588
+        "number": 1796036034
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -50726,7 +50712,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976988
+        "number": 1796032434
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -50857,7 +50843,7 @@
         "none"
       ],
       "step_id": {
-        "sluid": "s4D5M8M93ZNR00",
+        "sluid": "sFEDM8NY023700",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -50879,7 +50865,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976988
+        "number": 1796032434
       },
       "state_description": "",
       "state_reason": "None",
@@ -50892,7 +50878,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "submit_line": "sbatch --parsable -p gpu-gh200 -q gpu --gpus-per-node=gh200:4 -N 1 -c 288 --exclusive -t 01:00:00 -J gpu-qos-b --wrap=sleep 86400",
       "suspend_time": {
@@ -50935,7 +50921,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -50962,9 +50948,7 @@
       "flags": [
         "EXACT_CPU_COUNT_REQUESTED",
         "USING_DEFAULT_ACCOUNT",
-        "USING_DEFAULT_WCKEY",
-        "BACKFILL_ATTEMPTED",
-        "SCHEDULING_ATTEMPTED"
+        "USING_DEFAULT_WCKEY"
       ],
       "burst_buffer": "",
       "burst_buffer_state": "",
@@ -51041,7 +51025,7 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
@@ -51096,7 +51080,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795977055
+        "number": 1796032455
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -51227,7 +51211,7 @@
         "none"
       ],
       "step_id": {
-        "sluid": "s4D5M8M93ZNZ00",
+        "sluid": "sFEDM8NY023E00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -51262,7 +51246,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "submit_line": "sbatch --parsable -p gpu-gh200 -q gpu --gpus-per-node=gh200:4 -N 1 -c 288 --exclusive -t 01:00:00 -J gpu-qos-c --wrap=sleep 86400",
       "suspend_time": {
@@ -51333,7 +51317,8 @@
         "EXACT_TASK_COUNT_REQUESTED",
         "USING_DEFAULT_ACCOUNT",
         "USING_DEFAULT_QOS",
-        "USING_DEFAULT_WCKEY"
+        "USING_DEFAULT_WCKEY",
+        "DEPENDENT"
       ],
       "burst_buffer": "",
       "burst_buffer_state": "",
@@ -51465,7 +51450,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -51594,7 +51579,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93ZP600",
+        "sluid": "sFEDM8NY023P00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -51629,7 +51614,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "submit_line": "sbatch --parsable -p normal -n 4 --hold -t 01:00:00 -J held-job --wrap=sleep 86400",
       "suspend_time": {
@@ -51833,7 +51818,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -51962,7 +51947,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93ZPH00",
+        "sluid": "sFEDM8NY023Y00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -51997,7 +51982,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "submit_line": "sbatch --parsable -p normal -n 4 --dependency=afterok:14 -t 01:00:00 -J after-tail --wrap=sleep 86400",
       "suspend_time": {
@@ -52145,12 +52130,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795984186
+        "number": 1796039632
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795984786
+        "number": 1796040232
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -52200,7 +52185,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -52329,7 +52314,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93ZPN00",
+        "sluid": "sFEDM8NY024600",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -52351,7 +52336,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795984186
+        "number": 1796039632
       },
       "state_description": "",
       "state_reason": "BeginTime",
@@ -52364,7 +52349,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "submit_line": "sbatch --parsable -p normal -n 1 --begin=now+2hours -t 00:10:00 -J nightly --wrap=sleep 86400",
       "suspend_time": {
@@ -52407,7 +52392,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -52513,12 +52498,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795978187
+        "number": 1796033634
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -52996,7 +52981,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976987
+        "number": 1796032434
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -53125,7 +53110,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93ZPS00",
+        "sluid": "sFEDM8NY024E00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -53147,7 +53132,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976987
+        "number": 1796032434
       },
       "state_description": "",
       "state_reason": "None",
@@ -53160,7 +53145,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "submit_line": "sbatch --parsable -p debug -q debug -n 4 -t 00:20:00 -J dbg-1 --wrap=sleep 86400",
       "suspend_time": {
@@ -53203,7 +53188,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -53230,9 +53215,7 @@
       "flags": [
         "EXACT_TASK_COUNT_REQUESTED",
         "USING_DEFAULT_ACCOUNT",
-        "USING_DEFAULT_WCKEY",
-        "BACKFILL_ATTEMPTED",
-        "SCHEDULING_ATTEMPTED"
+        "USING_DEFAULT_WCKEY"
       ],
       "burst_buffer": "",
       "burst_buffer_state": "",
@@ -53309,7 +53292,7 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
@@ -53364,7 +53347,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795977055
+        "number": 1796032455
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -53493,7 +53476,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93ZQ500",
+        "sluid": "sFEDM8NY024R00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -53528,7 +53511,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "submit_line": "sbatch --parsable -p debug -q debug -n 4 -t 00:20:00 -J dbg-2 --wrap=sleep 86400",
       "suspend_time": {
@@ -53571,7 +53554,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -53678,12 +53661,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795998588
+        "number": 1796054034
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -54161,7 +54144,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976988
+        "number": 1796032434
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -54290,7 +54273,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93ZQB00",
+        "sluid": "sFEDM8NY025100",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -54312,7 +54295,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976988
+        "number": 1796032434
       },
       "state_description": "",
       "state_reason": "None",
@@ -54325,7 +54308,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "submit_line": "sbatch --parsable -p normal -q high -n 16 --mem=32G -t 06:00:00 -J urgent --wrap=sleep 86400",
       "suspend_time": {
@@ -54368,7 +54351,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -54403,7 +54386,7 @@
       "burst_buffer_state": "",
       "cluster": "swn-dev",
       "cluster_features": "",
-      "command": "",
+      "command": "/opt/swn/jobs/quick-ok.sbatch",
       "comment": "",
       "container": "",
       "container_id": "",
@@ -54474,12 +54457,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976990
+        "number": 1796032436
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -54957,7 +54940,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976987
+        "number": 1796032434
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -55086,7 +55069,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93ZQE00",
+        "sluid": "sFEDM8NY025A00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -55108,7 +55091,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976987
+        "number": 1796032434
       },
       "state_description": "",
       "state_reason": "None",
@@ -55121,9 +55104,9 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
-      "submit_line": "sbatch --parsable -p debug -n 1 -t 00:05:00 -J quick-ok --wrap=sleep 2",
+      "submit_line": "sbatch --parsable /opt/swn/jobs/quick-ok.sbatch",
       "suspend_time": {
         "set": true,
         "infinite": false,
@@ -55164,7 +55147,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -55270,12 +55253,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976990
+        "number": 1796032436
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -55753,7 +55736,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976988
+        "number": 1796032434
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -55882,7 +55865,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93ZQQ00",
+        "sluid": "sFEDM8NY025K00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -55904,7 +55887,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976988
+        "number": 1796032434
       },
       "state_description": "",
       "state_reason": "NonZeroExitCode",
@@ -55917,7 +55900,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "submit_line": "sbatch --parsable -p debug -n 1 -t 00:05:00 -J quick-fail --wrap=sleep 2; exit 3",
       "suspend_time": {
@@ -56065,12 +56048,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -56120,7 +56103,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "licenses": "",
       "licenses_allocated": "",
@@ -56249,7 +56232,7 @@
       "selinux_context": "",
       "shared": [],
       "step_id": {
-        "sluid": "s4D5M8M93ZQY00",
+        "sluid": "sFEDM8NY025W00",
         "job_id": {
           "set": true,
           "infinite": false,
@@ -56271,7 +56254,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "state_description": "",
       "state_reason": "Priority",
@@ -56284,7 +56267,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "submit_line": "sbatch --parsable -p normal -n 1 -t 00:05:00 -J to-cancel --wrap=sleep 86400",
       "suspend_time": {
@@ -56321,17 +56304,812 @@
       "maximum_switch_wait_time": 0,
       "wckey": "",
       "current_working_directory": "/home/dave"
+    },
+    {
+      "account": "astro",
+      "accrue_time": {
+        "set": true,
+        "infinite": false,
+        "number": 1796032451
+      },
+      "admin_comment": "",
+      "allocating_node": "slurmctld",
+      "array_job_id": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "array_task_id": {
+        "set": false,
+        "infinite": false,
+        "number": 0
+      },
+      "array_max_tasks": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "array_task_string": "",
+      "association_id": 16,
+      "batch_features": "",
+      "batch_flag": true,
+      "batch_host": "nid001040",
+      "flags": [
+        "ACCRUE_COUNT_CLEARED",
+        "USING_DEFAULT_ACCOUNT",
+        "USING_DEFAULT_QOS",
+        "USING_DEFAULT_WCKEY"
+      ],
+      "burst_buffer": "",
+      "burst_buffer_state": "",
+      "cluster": "swn-dev",
+      "cluster_features": "",
+      "command": "",
+      "comment": "short test with comment",
+      "container": "",
+      "container_id": "",
+      "contiguous": false,
+      "core_spec": 0,
+      "thread_spec": 32766,
+      "cores_per_socket": {
+        "set": false,
+        "infinite": false,
+        "number": 0
+      },
+      "billable_tres": {
+        "set": true,
+        "infinite": false,
+        "number": 1.0
+      },
+      "cpus_per_task": {
+        "set": true,
+        "infinite": false,
+        "number": 1
+      },
+      "cpu_frequency_minimum": {
+        "set": false,
+        "infinite": false,
+        "number": 0
+      },
+      "cpu_frequency_maximum": {
+        "set": false,
+        "infinite": false,
+        "number": 0
+      },
+      "cpu_frequency_governor": {
+        "set": false,
+        "infinite": false,
+        "number": 0
+      },
+      "cpus_per_tres": "",
+      "cron": "",
+      "deadline": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "delay_boot": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "dependency": "",
+      "derived_exit_code": {
+        "status": [
+          "SUCCESS"
+        ],
+        "return_code": {
+          "set": true,
+          "infinite": false,
+          "number": 0
+        },
+        "signal": {
+          "id": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          },
+          "name": ""
+        }
+      },
+      "eligible_time": {
+        "set": true,
+        "infinite": false,
+        "number": 1796032451
+      },
+      "end_time": {
+        "set": true,
+        "infinite": false,
+        "number": 1796032453
+      },
+      "excluded_nodes": "",
+      "exit_code": {
+        "status": [
+          "SUCCESS"
+        ],
+        "return_code": {
+          "set": true,
+          "infinite": false,
+          "number": 0
+        },
+        "signal": {
+          "id": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          },
+          "name": ""
+        }
+      },
+      "extra": "",
+      "failed_node": "",
+      "features": "",
+      "federation_origin": "",
+      "federation_siblings_active": "",
+      "federation_siblings_viable": "",
+      "gres_detail": [],
+      "group_id": 2002,
+      "group_name": "bob",
+      "het_job_id": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "het_job_id_set": "",
+      "het_job_offset": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "job_id": 57,
+      "job_resources": {
+        "select_type": [
+          "CORE"
+        ],
+        "nodes": {
+          "count": 1,
+          "select_type": [
+            "ONE_ROW"
+          ],
+          "list": "nid001040",
+          "whole": false,
+          "allocation": [
+            {
+              "index": 0,
+              "name": "nid001040",
+              "cpus": {
+                "count": 1,
+                "used": 0
+              },
+              "memory": {
+                "used": 0,
+                "allocated": 1000
+              },
+              "sockets": [
+                {
+                  "index": 0,
+                  "cores": [
+                    {
+                      "index": 0,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 1,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 2,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 3,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 4,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 5,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 6,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 7,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 8,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 9,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 10,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 11,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 12,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 13,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 14,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 15,
+                      "status": [
+                        "ALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 16,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 17,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 18,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 19,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 20,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 21,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 22,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 23,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 24,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 25,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 26,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 27,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 28,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 29,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 30,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 31,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "index": 1,
+                  "cores": [
+                    {
+                      "index": 0,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 1,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 2,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 3,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 4,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 5,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 6,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 7,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 8,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 9,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 10,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 11,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 12,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 13,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 14,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 15,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 16,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 17,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 18,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 19,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 20,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 21,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 22,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 23,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 24,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 25,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 26,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 27,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 28,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 29,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 30,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 31,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "cpus": 1,
+        "threads_per_core": {
+          "set": false,
+          "infinite": false,
+          "number": 0
+        }
+      },
+      "job_size_str": [],
+      "job_state": [
+        "COMPLETED"
+      ],
+      "last_sched_evaluation": {
+        "set": true,
+        "infinite": false,
+        "number": 1796032452
+      },
+      "licenses": "",
+      "licenses_allocated": "",
+      "mail_type": [],
+      "mail_user": "bob",
+      "max_cpus": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "max_nodes": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "mcs_label": "",
+      "memory_per_tres": "",
+      "name": "wrap",
+      "network": "",
+      "nodes": "nid001040",
+      "nice": 0,
+      "tasks_per_core": {
+        "set": false,
+        "infinite": true,
+        "number": 0
+      },
+      "tasks_per_tres": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "tasks_per_node": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "tasks_per_socket": {
+        "set": false,
+        "infinite": true,
+        "number": 0
+      },
+      "tasks_per_board": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "cpus": {
+        "set": true,
+        "infinite": false,
+        "number": 1
+      },
+      "node_count": {
+        "set": true,
+        "infinite": false,
+        "number": 1
+      },
+      "tasks": {
+        "set": true,
+        "infinite": false,
+        "number": 1
+      },
+      "partition": "debug",
+      "prefer": "",
+      "memory_per_cpu": {
+        "set": true,
+        "infinite": false,
+        "number": 1000
+      },
+      "memory_per_node": {
+        "set": false,
+        "infinite": false,
+        "number": 0
+      },
+      "minimum_cpus_per_node": {
+        "set": true,
+        "infinite": false,
+        "number": 1
+      },
+      "minimum_tmp_disk_per_node": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "power": {
+        "flags": []
+      },
+      "preempt_time": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "preemptable_time": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "pre_sus_time": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "hold": false,
+      "priority": {
+        "set": true,
+        "infinite": false,
+        "number": 1000
+      },
+      "priority_by_partition": [],
+      "profile": [
+        "NOT_SET"
+      ],
+      "qos": "normal",
+      "reboot": false,
+      "required_nodes": "",
+      "required_switches": 0,
+      "requeue": true,
+      "resize_time": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "restart_cnt": 0,
+      "resv_name": "",
+      "scheduled_nodes": "",
+      "segment_size": 0,
+      "selinux_context": "",
+      "shared": [],
+      "step_id": {
+        "sluid": "sFEDM8NY0MPW00",
+        "job_id": {
+          "set": true,
+          "infinite": false,
+          "number": 57
+        },
+        "step_het_component": {
+          "set": false,
+          "infinite": false,
+          "number": 0
+        },
+        "step_id": "entire"
+      },
+      "sockets_per_board": 0,
+      "sockets_per_node": {
+        "set": false,
+        "infinite": false,
+        "number": 0
+      },
+      "start_time": {
+        "set": true,
+        "infinite": false,
+        "number": 1796032452
+      },
+      "state_description": "",
+      "state_reason": "None",
+      "standard_input": "/dev/null",
+      "standard_output": "slurm-%j.out",
+      "standard_error": "",
+      "stdin_expanded": "/dev/null",
+      "stdout_expanded": "/home/bob/slurm-57.out",
+      "stderr_expanded": "",
+      "submit_time": {
+        "set": true,
+        "infinite": false,
+        "number": 1796032451
+      },
+      "submit_line": "sbatch --parsable -p debug -t 2 --comment=short test with comment --wrap=sleep 1",
+      "suspend_time": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "system_comment": "",
+      "time_limit": {
+        "set": true,
+        "infinite": false,
+        "number": 2
+      },
+      "time_minimum": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "threads_per_core": {
+        "set": false,
+        "infinite": false,
+        "number": 0
+      },
+      "tres_bind": "",
+      "tres_freq": "",
+      "tres_per_job": "",
+      "tres_per_node": "",
+      "tres_per_socket": "",
+      "tres_per_task": "",
+      "tres_req_str": "cpu=1,mem=1000M,node=1,billing=1",
+      "tres_alloc_str": "cpu=1,mem=1000M,node=1,billing=1",
+      "user_id": 2002,
+      "user_name": "bob",
+      "maximum_switch_wait_time": 0,
+      "wckey": "",
+      "current_working_directory": "/home/bob"
     }
   ],
   "last_backfill": {
     "set": true,
     "infinite": false,
-    "number": 1795977055
+    "number": 1796032442
   },
   "last_update": {
     "set": true,
     "infinite": false,
-    "number": 1795977076
+    "number": 1796032467
   },
   "meta": {
     "plugin": {

@@ -41,6 +41,9 @@ Creates QOS, a 3-level account tree with users (`alice` ... `heidi`, plus `swn`)
 two reservations (one active, one tomorrow), drained/down nodes, and about 55 jobs:
 whole-node, partial (MIXED nodes), 1 and 2 GPU jobs, arrays, and pending jobs with
 reasons Resources, Priority, QOS limits, held, dependency and begin time.
+Some jobs (`post-proc`, `ft-medium`, `sweep` array, `lattice-xl`, `quick-ok`) are submitted
+from the batch scripts in `scripts/jobs/`; the rest use `--wrap`. `swn` gets
+`AdminLevel=Operator` so it can read every stored job script.
 Running it again only refreshes accounting objects; `./seed.sh --force` submits the
 workload again. Jobs sleep for a day.
 
@@ -65,6 +68,14 @@ curl -s -H "X-SLURM-USER-NAME: swn" -H "X-SLURM-USER-TOKEN: $TOKEN" \
     http://localhost:6820/slurmdb/v0.0.44/associations | jq '.associations | length'
 ```
 
+Job batch scripts are stored in accounting (`AccountingStoreFlags=job_script,job_comment`)
+and only come back from the slurmdb jobs list with a job filter:
+
+```sh
+curl -s -H "X-SLURM-USER-NAME: swn" -H "X-SLURM-USER-TOKEN: $TOKEN" \
+    "http://localhost:6820/slurmdb/v0.0.44/jobs?show_batch_script=true&step=4" | jq -r '.jobs[0].script'
+```
+
 Data parser versions offered by 25.11: v0.0.41 to v0.0.44. Set `SLURMRESTD_PORT` to
 publish on another host port.
 
@@ -75,6 +86,7 @@ publish on another host port.
 ```
 
 Writes `fixtures/slurmrestd/<release>/` (newest API) and `<release>-<oldest API>/`.
+`slurmdb-job.json` there is the stored script of the `post-proc` job.
 Needs `curl` and `jq` on the host.
 
 ## Stop and clean

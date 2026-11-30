@@ -48,4 +48,6 @@ mock/server.mjs     development API with generated data, no dependencies
   Clicking a group label, or "show on map" in a job or reservation, filters to exactly those nodes
   (`hosts=` in the URL); the search box matches names by substring, glob or hostlist, and every
   word must match (`nid001 down`).
+- Job scripts are fetched only when "Show script" is pressed (the backend asks accounting live)
+  and kept for the session; they are never polled.
 - Ages and live progress use the server's clock (from the HTTP `Date` header), not the browser's.

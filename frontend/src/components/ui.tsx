@@ -1,9 +1,28 @@
 // Small presentational building blocks shared across views.
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { DASH, fmtPct, ratio } from "../lib/format";
 import { jobTone } from "../lib/jobs";
+
+const WIDE_KEY = "swn.drawer.wide";
+
+function readWide(): boolean {
+  try {
+    return localStorage.getItem(WIDE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function writeWide(v: boolean) {
+  try {
+    if (v) localStorage.setItem(WIDE_KEY, "1");
+    else localStorage.removeItem(WIDE_KEY);
+  } catch {
+    // storage unavailable
+  }
+}
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea, [tabindex]:not([tabindex="-1"])';
 
@@ -12,8 +31,17 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), selec
  * the background is neither clickable nor reachable with Tab or a screen reader, focus stays
  * inside the panel (Tab wraps), Escape closes it, and focus returns to where it was.
  */
-export function Drawer(props: { title: ReactNode; subtitle?: ReactNode; onClose: () => void; children: ReactNode; label: string }) {
+export function Drawer(props: {
+  title: ReactNode;
+  subtitle?: ReactNode;
+  onClose: () => void;
+  children: ReactNode;
+  label: string;
+  /** Offers a widen/narrow toggle (remembered in this browser). */
+  expandable?: boolean;
+}) {
   const ref = useRef<HTMLElement>(null);
+  const [wide, setWide] = useState(readWide);
   // Callers pass a new closure on every render; keep the latest without re-running the focus effect.
   const closeRef = useRef(props.onClose);
   useEffect(() => {
@@ -61,12 +89,40 @@ export function Drawer(props: { title: ReactNode; subtitle?: ReactNode; onClose:
   return createPortal(
     <>
       <div className="drawer-scrim" onClick={() => onClose()} aria-hidden="true" />
-      <aside className="drawer" role="dialog" aria-modal="true" aria-label={props.label} tabIndex={-1} ref={ref}>
+      <aside
+        className={`drawer${props.expandable ? " roomy" : ""}${props.expandable && wide ? " wide" : ""}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label={props.label}
+        tabIndex={-1}
+        ref={ref}
+      >
         <header className="drawer-head">
           <div className="drawer-titles">
             <h2>{props.title}</h2>
             {props.subtitle ? <div className="drawer-sub">{props.subtitle}</div> : null}
           </div>
+          {props.expandable ? (
+            <button
+              type="button"
+              className="icon-btn drawer-widen"
+              aria-pressed={wide}
+              aria-label={wide ? "Make the panel narrower" : "Make the panel wider"}
+              title={wide ? "Narrower" : "Wider"}
+              onClick={() => {
+                setWide(!wide);
+                writeWide(!wide);
+              }}
+            >
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                {wide ? (
+                  <path d="M10 3l-4 5 4 5M14 8H6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                ) : (
+                  <path d="M6 3l4 5-4 5M2 8h8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                )}
+              </svg>
+            </button>
+          ) : null}
           <button type="button" className="icon-btn" onClick={onClose} aria-label="Close details">
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
               <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />

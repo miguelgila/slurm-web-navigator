@@ -147,6 +147,10 @@ export interface Job {
 
 export interface JobDetail extends Job {
   command: string | null;
+  /** The sbatch/srun command line as submitted. */
+  submit_line: string | null;
+  /** Job comment (--comment). */
+  comment: string | null;
   work_dir: string | null;
   stdout: string | null;
   stderr: string | null;
@@ -279,4 +283,15 @@ export interface TopologyResponse extends Stamped {
 
 export interface ApiError {
   detail: string;
+}
+
+/** Why a job script is not returned. */
+export type JobScriptReason = "disabled" | "not_stored" | "unavailable";
+
+/** GET /api/clusters/{id}/jobs/{job_id}/script: fetched on demand, never polled. */
+export interface JobScriptResponse extends Stamped {
+  job_id: number;
+  /** Full batch script text, or null (see `reason`). */
+  script: string | null;
+  reason: JobScriptReason | null;
 }

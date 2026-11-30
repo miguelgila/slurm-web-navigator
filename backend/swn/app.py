@@ -1,6 +1,7 @@
 """HTTP API and static frontend."""
 
 import os
+import time
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -12,6 +13,7 @@ from starlette.middleware.gzip import GZipMiddleware
 
 from swn import __version__
 from swn.config import Config, load_config
+from swn.scripts import Script
 from swn.store import RESOURCES, Payload, Snapshot, Store, make_payload
 
 DEFAULT_STATIC_DIR = "/app/static"
@@ -87,7 +89,7 @@ class SecurityHeaders:
         await self.app(scope, receive, send_with_headers)
 
 
-def _api(store: Store, app_version: str, show_job_commands: bool) -> APIRouter:
+def _api(store: Store, config: Config, app_version: str) -> APIRouter:
     router = APIRouter(prefix="/api")
 
     def get(path: str, **options: Any) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
@@ -136,18 +138,44 @@ def _api(store: Store, app_version: str, show_job_commands: bool) -> APIRouter:
         }
         return payload_response(request, make_payload(body))
 
-    @get("/clusters/{cluster_id}/jobs/{job_id}")
-    def job(request: Request, cluster_id: str, job_id: str) -> Response:
-        snap = snapshot(cluster_id)
+    def known_job(snap: Snapshot, job_id: str) -> dict[str, Any]:
         valid = job_id.isascii() and job_id.isdecimal()
         item = snap.jobs_by_id.get(int(job_id)) if valid else None
         if item is None:
             raise HTTPException(404, f"unknown job {job_id!r}")
+        return item
+
+    @get("/clusters/{cluster_id}/jobs/{job_id}")
+    def job(request: Request, cluster_id: str, job_id: str) -> Response:
+        snap = snapshot(cluster_id)
+        item = known_job(snap, job_id)
         detail = {**item, **snap.data.job_extra[item["id"]]}
-        if not show_job_commands:
-            detail["command"] = None  # command lines can carry passwords or keys
+        if not config.show_job_commands:
+            # Command lines can carry passwords or keys.
+            detail["command"] = detail["submit_line"] = None
         body = {"updated_at": snap.updated_at, "job": detail}
         return payload_response(request, make_payload(body))
+
+    @get("/clusters/{cluster_id}/jobs/{job_id}/script")
+    async def job_script(cluster_id: str, job_id: str) -> Response:
+        """Batch script, looked up in accounting on demand. Only jobs in the current
+        snapshot can be asked for, so the endpoint cannot probe arbitrary job ids."""
+        item = known_job(snapshot(cluster_id), job_id)
+        if config.show_job_scripts:
+            result = await store.clusters[cluster_id].scripts.get(item["id"])
+        else:
+            result = Script(None, "disabled", int(time.time()))
+        body = {
+            "updated_at": result.looked_up_at,
+            "job_id": item["id"],
+            "script": result.script,
+            "reason": result.reason,
+        }
+        return Response(
+            make_payload(body).body,
+            media_type="application/json",
+            headers={"Cache-Control": "no-store"},
+        )
 
     @get("/clusters/{cluster_id}/{resource}")
     def resource(request: Request, cluster_id: str, resource: str) -> Response:
@@ -210,6 +238,6 @@ def create_app(config: Config | None = None, static_dir: str | None = None) -> F
     # Pre-serialised API payloads carry their own Content-Encoding and are skipped here.
     app.add_middleware(GZipMiddleware, minimum_size=1024)
     app.add_middleware(SecurityHeaders)
-    app.include_router(_api(store, version, config.show_job_commands))
+    app.include_router(_api(store, config, version))
     _frontend(app, Path(static_dir or os.environ.get("SWN_STATIC_DIR", DEFAULT_STATIC_DIR)))
     return app

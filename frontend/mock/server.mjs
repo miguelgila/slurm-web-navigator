@@ -848,6 +848,8 @@ function jobDetail(j, stamp) {
   return {
     ...jobView(j, stamp),
     command: `${dir}/run.sh`,
+    submit_line: `sbatch --account=${j.account} --partition=${j.partition} ${dir}/run.sh`,
+    comment: j.id % 5 === 0 ? "checkpoint every 2h" : null,
     work_dir: dir,
     stdout: `${dir}/slurm-${j.id}.out`,
     stderr: `${dir}/slurm-${j.id}.err`,
@@ -859,6 +861,80 @@ function jobDetail(j, stamp) {
     exit_code: j.state === "COMPLETING" ? 0 : null,
     node_list: j.nodes.map((n) => n.name),
   };
+}
+
+// ---- batch scripts (GET .../jobs/{id}/script) ----
+
+const fmtLimit = (s) => {
+  const d = Math.floor(s / 86400);
+  const hms = [Math.floor((s % 86400) / 3600), Math.floor((s % 3600) / 60), s % 60].map((x) => String(x).padStart(2, "0")).join(":");
+  return d ? `${d}-${hms}` : hms;
+};
+
+const APP_BODY = {
+  gpu: (j) => [
+    "# Software environment",
+    "module purge",
+    "module load cray-mpich/8.1.30 cuda/12.6 nccl/2.22",
+    "source $HOME/venvs/${SLURM_JOB_NAME}/bin/activate",
+    "",
+    "export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK",
+    "export NCCL_DEBUG=WARN",
+    "export MASTER_ADDR=$(scontrol show hostnames \"$SLURM_JOB_NODELIST\" | head -n 1)",
+    "export MASTER_PORT=29500",
+    "",
+    "echo \"Job $SLURM_JOB_ID on $SLURM_JOB_NUM_NODES nodes: $SLURM_JOB_NODELIST\"",
+    `srun --cpu-bind=socket --gpus-per-task=1 python -u train.py --config configs/${j.name}.yaml --data /capstor/scratch/${j.user}/datasets/imagenet-1k --checkpoint-dir /capstor/scratch/${j.user}/ckpt/$SLURM_JOB_ID --epochs 90 --batch-size 256 --precision bf16`,
+  ],
+  cpu: (j) => [
+    "module load PrgEnv-gnu",
+    `module load ${j.name}/2024.1`,
+    "",
+    "export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK",
+    "export OMP_PLACES=cores OMP_PROC_BIND=close",
+    "",
+    "cd $SLURM_SUBMIT_DIR",
+    "# Stage input on the fast scratch filesystem first",
+    `rsync -a inputs/ /capstor/scratch/${j.user}/${j.name}-$SLURM_JOB_ID/`,
+    "",
+    `srun --hint=nomultithread ${j.name}.x -i input.inp -o output-$SLURM_JOB_ID.log`,
+    "",
+    "status=$?",
+    "echo \"finished with status $status at $(date -Is)\"",
+    "exit $status",
+  ],
+};
+
+function jobScript(c, j) {
+  // Cases: cluster without script storage, interactive jobs, accounting temporarily down.
+  if (c.id === "eiger") return { script: null, reason: "disabled" };
+  if (j.name === "interactive" || j.id % 11 === 0) return { script: null, reason: "not_stored" };
+  if (j.id % 17 === 0) return { script: null, reason: "unavailable" };
+  const nodes = j.nodeCount ?? 1;
+  const lines = [
+    "#!/bin/bash -l",
+    "#",
+    `# ${j.name}: submitted by ${j.user} for project ${j.account}`,
+    "#",
+    `#SBATCH --job-name=${j.name}`,
+    `#SBATCH --account=${j.account}`,
+    `#SBATCH --partition=${j.partition}`,
+    `#SBATCH --qos=${j.qos}`,
+    `#SBATCH --nodes=${nodes}`,
+    `#SBATCH --ntasks-per-node=${j.gpus ? 4 : 1}`,
+    `#SBATCH --cpus-per-task=${Math.max(1, Math.floor(j.cpus / nodes / (j.gpus ? 4 : 1)))}`,
+    ...(j.gpus ? [`#SBATCH --gpus-per-node=${Math.min(8, Math.ceil(j.gpus / nodes))}`] : []),
+    `#SBATCH --time=${fmtLimit(j.limit)}`,
+    "#SBATCH --output=slurm-%j.out",
+    "#SBATCH --error=slurm-%j.err",
+    "##SBATCH --mail-type=END   (disabled)",
+    "",
+    "set -euo pipefail",
+    "",
+    ...(j.gpus ? APP_BODY.gpu(j) : APP_BODY.cpu(j)),
+    "",
+  ];
+  return { script: lines.join("\n"), reason: null };
 }
 
 function nodeDetail(n) {
@@ -921,9 +997,9 @@ function route(path) {
   if (path === "/api/clusters") {
     return { key: CLUSTERS.map(stampOf).join(":"), build: () => [...CLUSTERS.map(clusterView), DOWN_CLUSTER] };
   }
-  const m = /^\/api\/clusters\/([^/]+)(?:\/([^/]+)(?:\/([^/]+))?)?$/.exec(path);
+  const m = /^\/api\/clusters\/([^/]+)(?:\/([^/]+)(?:\/([^/]+)(?:\/([^/]+))?)?)?$/.exec(path);
   if (!m) return notFound("Not Found");
-  const [, cid, res, sub] = m.map((x) => (x === undefined ? x : decodeURIComponent(x)));
+  const [, cid, res, sub, extra] = m.map((x) => (x === undefined ? x : decodeURIComponent(x)));
   if (cid === DOWN_CLUSTER.id) return { status: 503, payload: { detail: `cluster '${cid}' has not been polled successfully yet: ${DOWN_CLUSTER.error}` } };
   const c = CLUSTER_BY_ID.get(cid);
   if (!c) return notFound(`cluster '${cid}' not found`);
@@ -932,6 +1008,12 @@ function route(path) {
   const key = String(stamp);
   const stamped = (payload) => ({ key, build: () => ({ updated_at: stamp, ...payload() }) });
 
+  if (extra !== undefined) {
+    if (res !== "jobs" || extra !== "script") return notFound("Not Found");
+    const j = /^\d+$/.test(sub) ? c.jobById.get(Number(sub)) : undefined;
+    if (!j) return notFound(`job '${sub}' not found`);
+    return stamped(() => ({ job_id: j.id, ...jobScript(c, j) }));
+  }
   if (sub !== undefined) {
     if (res === "nodes") {
       const n = c.nodeByName.get(sub);

@@ -5,7 +5,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -111,12 +111,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796063385
+        "number": 1796118828
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -1002,7 +1002,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032428
       },
       "licenses": "",
       "mail_type": [],
@@ -1143,7 +1143,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032428
       },
       "state_description": "",
       "state_reason": "None",
@@ -1153,7 +1153,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "suspend_time": {
         "set": true,
@@ -1195,7 +1195,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -1301,12 +1301,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796048985
+        "number": 1796104428
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -2192,7 +2192,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032428
       },
       "licenses": "",
       "mail_type": [],
@@ -2333,7 +2333,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032428
       },
       "state_description": "",
       "state_reason": "None",
@@ -2343,7 +2343,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "suspend_time": {
         "set": true,
@@ -2385,7 +2385,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -2491,12 +2491,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796020185
+        "number": 1796075628
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -4198,7 +4198,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032428
       },
       "licenses": "",
       "mail_type": [],
@@ -4339,7 +4339,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032428
       },
       "state_description": "",
       "state_reason": "None",
@@ -4349,7 +4349,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "suspend_time": {
         "set": true,
@@ -4391,7 +4391,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -4428,8 +4428,8 @@
       "burst_buffer_state": "",
       "cluster": "swn-dev",
       "cluster_features": "",
-      "command": "",
-      "comment": "",
+      "command": "/opt/swn/jobs/post-proc.sbatch",
+      "comment": "checkpoint every 2h",
       "container": "",
       "container_id": "",
       "contiguous": false,
@@ -4499,12 +4499,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796012985
+        "number": 1796068428
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -4982,7 +4982,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032428
       },
       "licenses": "",
       "mail_type": [],
@@ -5119,17 +5119,17 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032428
       },
       "state_description": "",
       "state_reason": "None",
       "standard_error": "",
       "standard_input": "/dev/null",
-      "standard_output": "/home/alice/slurm-4.out",
+      "standard_output": "/home/alice/post-proc-4.out",
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "suspend_time": {
         "set": true,
@@ -5171,7 +5171,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -5279,12 +5279,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796005785
+        "number": 1796061228
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -5762,7 +5762,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032428
       },
       "licenses": "",
       "mail_type": [],
@@ -5899,7 +5899,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032428
       },
       "state_description": "",
       "state_reason": "None",
@@ -5909,7 +5909,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "suspend_time": {
         "set": true,
@@ -5951,7 +5951,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -6059,12 +6059,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795998585
+        "number": 1796054028
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -6542,7 +6542,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032428
       },
       "licenses": "",
       "mail_type": [],
@@ -6679,7 +6679,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032428
       },
       "state_description": "",
       "state_reason": "None",
@@ -6689,7 +6689,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032427
       },
       "suspend_time": {
         "set": true,
@@ -6731,7 +6731,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -6839,12 +6839,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795991385
+        "number": 1796046828
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -7322,7 +7322,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032428
       },
       "licenses": "",
       "mail_type": [],
@@ -7459,7 +7459,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032428
       },
       "state_description": "",
       "state_reason": "None",
@@ -7469,7 +7469,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -7511,7 +7511,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -7619,12 +7619,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796020185
+        "number": 1796075631
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -8510,7 +8510,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "mail_type": [],
@@ -8647,7 +8647,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -8657,7 +8657,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -8699,7 +8699,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -8807,12 +8807,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795984185
+        "number": 1796039631
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -9290,7 +9290,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "mail_type": [],
@@ -9427,7 +9427,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -9437,7 +9437,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -9479,7 +9479,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -9587,12 +9587,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795987785
+        "number": 1796043231
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -10070,7 +10070,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "mail_type": [],
@@ -10207,7 +10207,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -10217,7 +10217,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -10259,7 +10259,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -10296,7 +10296,7 @@
       "burst_buffer_state": "",
       "cluster": "swn-dev",
       "cluster_features": "",
-      "command": "",
+      "command": "/opt/swn/jobs/sweep.sbatch",
       "comment": "",
       "container": "",
       "container_id": "",
@@ -10367,12 +10367,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795994985
+        "number": 1796050431
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -10850,7 +10850,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "mail_type": [],
@@ -10987,17 +10987,17 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
       "standard_error": "",
       "standard_input": "/dev/null",
-      "standard_output": "/home/carol/slurm-11_0.out",
+      "standard_output": "/home/carol/sweep-11_0.out",
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -11039,7 +11039,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -11147,12 +11147,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795994985
+        "number": 1796050431
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -11630,7 +11630,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "mail_type": [],
@@ -11767,7 +11767,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -11777,7 +11777,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -11819,7 +11819,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -11927,12 +11927,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796063384
+        "number": 1796118831
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -12410,7 +12410,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032431
       },
       "licenses": "",
       "mail_type": [],
@@ -12547,7 +12547,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -12557,7 +12557,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -12599,7 +12599,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -12707,12 +12707,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796012985
+        "number": 1796068431
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -13190,7 +13190,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "mail_type": [],
@@ -13327,7 +13327,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -13337,7 +13337,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -13379,7 +13379,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -13487,12 +13487,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796005785
+        "number": 1796061231
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -15326,7 +15326,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "mail_type": [],
@@ -15463,7 +15463,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -15473,7 +15473,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -15515,7 +15515,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -15623,12 +15623,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796005785
+        "number": 1796061231
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -17462,7 +17462,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "mail_type": [],
@@ -17599,7 +17599,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -17609,7 +17609,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -17651,7 +17651,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -17759,12 +17759,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795998585
+        "number": 1796054031
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -19598,7 +19598,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "mail_type": [],
@@ -19735,7 +19735,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -19745,7 +19745,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -19787,7 +19787,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -19824,7 +19824,7 @@
       "burst_buffer_state": "",
       "cluster": "swn-dev",
       "cluster_features": "",
-      "command": "",
+      "command": "/opt/swn/jobs/ft-medium.sbatch",
       "comment": "",
       "container": "",
       "container_id": "",
@@ -19895,12 +19895,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796012985
+        "number": 1796068431
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -21734,7 +21734,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "mail_type": [],
@@ -21871,7 +21871,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -21881,7 +21881,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -21923,7 +21923,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -22029,12 +22029,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796020185
+        "number": 1796075631
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -27394,7 +27394,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "mail_type": [],
@@ -27535,7 +27535,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -27545,7 +27545,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -27587,7 +27587,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -27695,12 +27695,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796020185
+        "number": 1796075631
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -29534,7 +29534,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "mail_type": [],
@@ -29671,7 +29671,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -29681,7 +29681,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -29723,7 +29723,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -29831,12 +29831,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796063385
+        "number": 1796118831
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -30316,7 +30316,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "mail_type": [],
@@ -30453,7 +30453,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -30463,7 +30463,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -30505,7 +30505,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -30613,12 +30613,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796063385
+        "number": 1796118831
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -31098,7 +31098,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "mail_type": [],
@@ -31235,7 +31235,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -31245,7 +31245,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -31287,7 +31287,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -31395,12 +31395,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796063385
+        "number": 1796118831
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -31880,7 +31880,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "mail_type": [],
@@ -32017,7 +32017,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -32027,7 +32027,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -32069,7 +32069,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -32175,12 +32175,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796149785
+        "number": 1796205231
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -33069,7 +33069,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "mail_type": [],
@@ -33210,7 +33210,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -33220,7 +33220,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -33262,7 +33262,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -33368,12 +33368,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796149785
+        "number": 1796205231
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -34262,7 +34262,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "mail_type": [],
@@ -34403,7 +34403,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -34413,7 +34413,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -34455,7 +34455,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -34492,7 +34492,7 @@
       "burst_buffer_state": "",
       "cluster": "swn-dev",
       "cluster_features": "",
-      "command": "",
+      "command": "/opt/swn/jobs/sweep.sbatch",
       "comment": "",
       "container": "",
       "container_id": "",
@@ -34563,12 +34563,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795994985
+        "number": 1796050431
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -35046,7 +35046,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "mail_type": [],
@@ -35183,17 +35183,17 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
       "standard_error": "",
       "standard_input": "/dev/null",
-      "standard_output": "/home/carol/slurm-11_1.out",
+      "standard_output": "/home/carol/sweep-11_1.out",
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -35235,7 +35235,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -35272,7 +35272,7 @@
       "burst_buffer_state": "",
       "cluster": "swn-dev",
       "cluster_features": "",
-      "command": "",
+      "command": "/opt/swn/jobs/sweep.sbatch",
       "comment": "",
       "container": "",
       "container_id": "",
@@ -35343,12 +35343,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795994985
+        "number": 1796050431
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -35826,7 +35826,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "mail_type": [],
@@ -35963,17 +35963,17 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
       "standard_error": "",
       "standard_input": "/dev/null",
-      "standard_output": "/home/carol/slurm-11_2.out",
+      "standard_output": "/home/carol/sweep-11_2.out",
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -36015,7 +36015,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -36052,7 +36052,7 @@
       "burst_buffer_state": "",
       "cluster": "swn-dev",
       "cluster_features": "",
-      "command": "",
+      "command": "/opt/swn/jobs/sweep.sbatch",
       "comment": "",
       "container": "",
       "container_id": "",
@@ -36123,12 +36123,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795994985
+        "number": 1796050431
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -36606,7 +36606,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "mail_type": [],
@@ -36743,17 +36743,17 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
       "standard_error": "",
       "standard_input": "/dev/null",
-      "standard_output": "/home/carol/slurm-11_3.out",
+      "standard_output": "/home/carol/sweep-11_3.out",
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -36795,7 +36795,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -36832,7 +36832,7 @@
       "burst_buffer_state": "",
       "cluster": "swn-dev",
       "cluster_features": "",
-      "command": "",
+      "command": "/opt/swn/jobs/sweep.sbatch",
       "comment": "",
       "container": "",
       "container_id": "",
@@ -36903,12 +36903,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795994985
+        "number": 1796050431
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -37386,7 +37386,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "mail_type": [],
@@ -37523,17 +37523,17 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
       "standard_error": "",
       "standard_input": "/dev/null",
-      "standard_output": "/home/carol/slurm-11_4.out",
+      "standard_output": "/home/carol/sweep-11_4.out",
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -37575,7 +37575,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -37612,7 +37612,7 @@
       "burst_buffer_state": "",
       "cluster": "swn-dev",
       "cluster_features": "",
-      "command": "",
+      "command": "/opt/swn/jobs/sweep.sbatch",
       "comment": "",
       "container": "",
       "container_id": "",
@@ -37683,12 +37683,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795994985
+        "number": 1796050431
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -38166,7 +38166,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "mail_type": [],
@@ -38303,17 +38303,17 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
       "standard_error": "",
       "standard_input": "/dev/null",
-      "standard_output": "/home/carol/slurm-11_5.out",
+      "standard_output": "/home/carol/sweep-11_5.out",
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -38355,7 +38355,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -38392,7 +38392,7 @@
       "burst_buffer_state": "",
       "cluster": "swn-dev",
       "cluster_features": "",
-      "command": "",
+      "command": "/opt/swn/jobs/sweep.sbatch",
       "comment": "",
       "container": "",
       "container_id": "",
@@ -38463,12 +38463,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795994985
+        "number": 1796050431
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -38946,7 +38946,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "mail_type": [],
@@ -39083,17 +39083,17 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
       "standard_error": "",
       "standard_input": "/dev/null",
-      "standard_output": "/home/carol/slurm-11_6.out",
+      "standard_output": "/home/carol/sweep-11_6.out",
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -39135,7 +39135,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -39172,7 +39172,7 @@
       "burst_buffer_state": "",
       "cluster": "swn-dev",
       "cluster_features": "",
-      "command": "",
+      "command": "/opt/swn/jobs/sweep.sbatch",
       "comment": "",
       "container": "",
       "container_id": "",
@@ -39243,12 +39243,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795994985
+        "number": 1796050431
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -39726,7 +39726,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "mail_type": [],
@@ -39863,17 +39863,17 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
       "standard_error": "",
       "standard_input": "/dev/null",
-      "standard_output": "/home/carol/slurm-11_7.out",
+      "standard_output": "/home/carol/sweep-11_7.out",
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -39915,7 +39915,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -39944,15 +39944,13 @@
         "EXACT_MEMORY_REQUESTED",
         "USING_DEFAULT_ACCOUNT",
         "USING_DEFAULT_QOS",
-        "USING_DEFAULT_WCKEY",
-        "BACKFILL_ATTEMPTED",
-        "SCHEDULING_ATTEMPTED"
+        "USING_DEFAULT_WCKEY"
       ],
       "burst_buffer": "",
       "burst_buffer_state": "",
       "cluster": "swn-dev",
       "cluster_features": "",
-      "command": "",
+      "command": "/opt/swn/jobs/sweep.sbatch",
       "comment": "",
       "container": "",
       "container_id": "",
@@ -40023,7 +40021,7 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
@@ -40078,7 +40076,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795977145
+        "number": 1796032455
       },
       "licenses": "",
       "mail_type": [],
@@ -40221,11 +40219,11 @@
       "state_reason": "Priority",
       "standard_error": "",
       "standard_input": "/dev/null",
-      "standard_output": "/home/carol/slurm-11_4294967294.out",
+      "standard_output": "/home/carol/sweep-11_4294967294.out",
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -40267,7 +40265,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -40375,12 +40373,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795994985
+        "number": 1796050431
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -40858,7 +40856,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "mail_type": [],
@@ -40995,7 +40993,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -41005,7 +41003,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -41047,7 +41045,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -41155,12 +41153,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795994985
+        "number": 1796050431
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -41638,7 +41636,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "mail_type": [],
@@ -41775,7 +41773,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "state_description": "",
       "state_reason": "None",
@@ -41785,7 +41783,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -41827,7 +41825,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -41988,7 +41986,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976985
+        "number": 1796032431
       },
       "licenses": "",
       "mail_type": [],
@@ -42135,7 +42133,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976984
+        "number": 1796032428
       },
       "suspend_time": {
         "set": true,
@@ -42177,7 +42175,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -42204,9 +42202,7 @@
       "flags": [
         "USING_DEFAULT_ACCOUNT",
         "USING_DEFAULT_QOS",
-        "USING_DEFAULT_WCKEY",
-        "BACKFILL_ATTEMPTED",
-        "SCHEDULING_ATTEMPTED"
+        "USING_DEFAULT_WCKEY"
       ],
       "burst_buffer": "",
       "burst_buffer_state": "",
@@ -42283,12 +42279,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796236185
+        "number": 1796291631
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -42338,7 +42334,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795977145
+        "number": 1796032455
       },
       "licenses": "",
       "mail_type": [],
@@ -42479,17 +42475,17 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1796149785
+        "number": 1796205231
       },
       "state_description": "",
-      "state_reason": "None",
+      "state_reason": "AssocGrpGRES",
       "standard_error": "",
       "standard_input": "/dev/null",
       "standard_output": "/home/erin/slurm-37.out",
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "suspend_time": {
         "set": true,
@@ -42531,7 +42527,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -42558,9 +42554,7 @@
       "flags": [
         "USING_DEFAULT_ACCOUNT",
         "USING_DEFAULT_QOS",
-        "USING_DEFAULT_WCKEY",
-        "BACKFILL_ATTEMPTED",
-        "SCHEDULING_ATTEMPTED"
+        "USING_DEFAULT_WCKEY"
       ],
       "burst_buffer": "",
       "burst_buffer_state": "",
@@ -42637,12 +42631,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796149785
+        "number": 1796205231
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -42692,7 +42686,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795977145
+        "number": 1796032455
       },
       "licenses": "",
       "mail_type": [],
@@ -42833,7 +42827,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1796063385
+        "number": 1796118831
       },
       "state_description": "",
       "state_reason": "Resources",
@@ -42843,7 +42837,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "suspend_time": {
         "set": true,
@@ -42885,7 +42879,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -42912,15 +42906,13 @@
       "flags": [
         "USING_DEFAULT_ACCOUNT",
         "USING_DEFAULT_QOS",
-        "USING_DEFAULT_WCKEY",
-        "BACKFILL_ATTEMPTED",
-        "SCHEDULING_ATTEMPTED"
+        "USING_DEFAULT_WCKEY"
       ],
       "burst_buffer": "",
       "burst_buffer_state": "",
       "cluster": "swn-dev",
       "cluster_features": "",
-      "command": "",
+      "command": "/opt/swn/jobs/lattice-xl.sbatch",
       "comment": "",
       "container": "",
       "container_id": "",
@@ -42991,12 +42983,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796056185
+        "number": 1796111628
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -43046,7 +43038,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795977145
+        "number": 1796032455
       },
       "licenses": "",
       "mail_type": [],
@@ -43187,7 +43179,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1796012985
+        "number": 1796068428
       },
       "state_description": "",
       "state_reason": "Resources",
@@ -43197,7 +43189,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "suspend_time": {
         "set": true,
@@ -43239,7 +43231,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -43266,9 +43258,7 @@
       "flags": [
         "USING_DEFAULT_ACCOUNT",
         "USING_DEFAULT_QOS",
-        "USING_DEFAULT_WCKEY",
-        "BACKFILL_ATTEMPTED",
-        "SCHEDULING_ATTEMPTED"
+        "USING_DEFAULT_WCKEY"
       ],
       "burst_buffer": "",
       "burst_buffer_state": "",
@@ -43345,12 +43335,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1796099400
+        "number": 1796154840
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -43400,7 +43390,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795977145
+        "number": 1796032455
       },
       "licenses": "",
       "mail_type": [],
@@ -43541,7 +43531,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1796056200
+        "number": 1796111640
       },
       "state_description": "",
       "state_reason": "Priority",
@@ -43551,7 +43541,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "suspend_time": {
         "set": true,
@@ -43593,7 +43583,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -43701,12 +43691,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795984195
+        "number": 1796039642
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -44184,7 +44174,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976995
+        "number": 1796032442
       },
       "licenses": "",
       "mail_type": [],
@@ -44321,7 +44311,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976995
+        "number": 1796032442
       },
       "state_description": "",
       "state_reason": "None",
@@ -44331,7 +44321,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "suspend_time": {
         "set": true,
@@ -44373,7 +44363,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -44481,12 +44471,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795984195
+        "number": 1796039642
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -44964,7 +44954,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976995
+        "number": 1796032442
       },
       "licenses": "",
       "mail_type": [],
@@ -45101,7 +45091,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976995
+        "number": 1796032442
       },
       "state_description": "",
       "state_reason": "None",
@@ -45111,7 +45101,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "suspend_time": {
         "set": true,
@@ -45153,7 +45143,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -45181,9 +45171,7 @@
         "EXACT_TASK_COUNT_REQUESTED",
         "EXACT_MEMORY_REQUESTED",
         "USING_DEFAULT_ACCOUNT",
-        "USING_DEFAULT_WCKEY",
-        "BACKFILL_ATTEMPTED",
-        "SCHEDULING_ATTEMPTED"
+        "USING_DEFAULT_WCKEY"
       ],
       "burst_buffer": "",
       "burst_buffer_state": "",
@@ -45260,7 +45248,7 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
@@ -45315,7 +45303,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795977145
+        "number": 1796032455
       },
       "licenses": "",
       "mail_type": [],
@@ -45462,7 +45450,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "suspend_time": {
         "set": true,
@@ -45504,7 +45492,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -45532,9 +45520,7 @@
         "EXACT_TASK_COUNT_REQUESTED",
         "EXACT_MEMORY_REQUESTED",
         "USING_DEFAULT_ACCOUNT",
-        "USING_DEFAULT_WCKEY",
-        "BACKFILL_ATTEMPTED",
-        "SCHEDULING_ATTEMPTED"
+        "USING_DEFAULT_WCKEY"
       ],
       "burst_buffer": "",
       "burst_buffer_state": "",
@@ -45611,7 +45597,7 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
@@ -45666,7 +45652,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795977145
+        "number": 1796032455
       },
       "licenses": "",
       "mail_type": [],
@@ -45813,7 +45799,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "suspend_time": {
         "set": true,
@@ -45855,7 +45841,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -45961,12 +45947,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795980588
+        "number": 1796036034
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -47800,7 +47786,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976988
+        "number": 1796032434
       },
       "licenses": "",
       "mail_type": [],
@@ -47941,7 +47927,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976988
+        "number": 1796032434
       },
       "state_description": "",
       "state_reason": "None",
@@ -47951,7 +47937,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "suspend_time": {
         "set": true,
@@ -47993,7 +47979,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -48099,12 +48085,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795980588
+        "number": 1796036034
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -49938,7 +49924,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976988
+        "number": 1796032434
       },
       "licenses": "",
       "mail_type": [],
@@ -50079,7 +50065,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976988
+        "number": 1796032434
       },
       "state_description": "",
       "state_reason": "None",
@@ -50089,7 +50075,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "suspend_time": {
         "set": true,
@@ -50131,7 +50117,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -50158,9 +50144,7 @@
       "flags": [
         "EXACT_CPU_COUNT_REQUESTED",
         "USING_DEFAULT_ACCOUNT",
-        "USING_DEFAULT_WCKEY",
-        "BACKFILL_ATTEMPTED",
-        "SCHEDULING_ATTEMPTED"
+        "USING_DEFAULT_WCKEY"
       ],
       "burst_buffer": "",
       "burst_buffer_state": "",
@@ -50237,7 +50221,7 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
@@ -50292,7 +50276,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795977145
+        "number": 1796032455
       },
       "licenses": "",
       "mail_type": [],
@@ -50443,7 +50427,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "suspend_time": {
         "set": true,
@@ -50513,7 +50497,8 @@
         "EXACT_TASK_COUNT_REQUESTED",
         "USING_DEFAULT_ACCOUNT",
         "USING_DEFAULT_QOS",
-        "USING_DEFAULT_WCKEY"
+        "USING_DEFAULT_WCKEY",
+        "DEPENDENT"
       ],
       "burst_buffer": "",
       "burst_buffer_state": "",
@@ -50645,7 +50630,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "licenses": "",
       "mail_type": [],
@@ -50792,7 +50777,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "suspend_time": {
         "set": true,
@@ -50995,7 +50980,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "licenses": "",
       "mail_type": [],
@@ -51142,7 +51127,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "suspend_time": {
         "set": true,
@@ -51289,12 +51274,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795984186
+        "number": 1796039632
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795984786
+        "number": 1796040232
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -51344,7 +51329,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "licenses": "",
       "mail_type": [],
@@ -51481,7 +51466,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795984186
+        "number": 1796039632
       },
       "state_description": "",
       "state_reason": "BeginTime",
@@ -51491,7 +51476,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "suspend_time": {
         "set": true,
@@ -51533,7 +51518,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -51639,12 +51624,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795978187
+        "number": 1796033634
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -52122,7 +52107,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976987
+        "number": 1796032434
       },
       "licenses": "",
       "mail_type": [],
@@ -52259,7 +52244,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976987
+        "number": 1796032434
       },
       "state_description": "",
       "state_reason": "None",
@@ -52269,7 +52254,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "suspend_time": {
         "set": true,
@@ -52311,7 +52296,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -52338,9 +52323,7 @@
       "flags": [
         "EXACT_TASK_COUNT_REQUESTED",
         "USING_DEFAULT_ACCOUNT",
-        "USING_DEFAULT_WCKEY",
-        "BACKFILL_ATTEMPTED",
-        "SCHEDULING_ATTEMPTED"
+        "USING_DEFAULT_WCKEY"
       ],
       "burst_buffer": "",
       "burst_buffer_state": "",
@@ -52417,7 +52400,7 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
@@ -52472,7 +52455,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795977145
+        "number": 1796032455
       },
       "licenses": "",
       "mail_type": [],
@@ -52619,7 +52602,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "suspend_time": {
         "set": true,
@@ -52661,7 +52644,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -52768,12 +52751,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795998588
+        "number": 1796054034
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -53251,7 +53234,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976988
+        "number": 1796032434
       },
       "licenses": "",
       "mail_type": [],
@@ -53388,7 +53371,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976988
+        "number": 1796032434
       },
       "state_description": "",
       "state_reason": "None",
@@ -53398,7 +53381,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "suspend_time": {
         "set": true,
@@ -53440,7 +53423,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -53475,7 +53458,7 @@
       "burst_buffer_state": "",
       "cluster": "swn-dev",
       "cluster_features": "",
-      "command": "",
+      "command": "/opt/swn/jobs/quick-ok.sbatch",
       "comment": "",
       "container": "",
       "container_id": "",
@@ -53546,12 +53529,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976990
+        "number": 1796032436
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -54029,7 +54012,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976987
+        "number": 1796032434
       },
       "licenses": "",
       "mail_type": [],
@@ -54166,7 +54149,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976987
+        "number": 1796032434
       },
       "state_description": "",
       "state_reason": "None",
@@ -54176,7 +54159,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "suspend_time": {
         "set": true,
@@ -54218,7 +54201,7 @@
       "accrue_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "admin_comment": "",
       "allocating_node": "slurmctld",
@@ -54324,12 +54307,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976990
+        "number": 1796032436
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -54807,7 +54790,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976988
+        "number": 1796032434
       },
       "licenses": "",
       "mail_type": [],
@@ -54944,7 +54927,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976988
+        "number": 1796032434
       },
       "state_description": "",
       "state_reason": "NonZeroExitCode",
@@ -54954,7 +54937,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "suspend_time": {
         "set": true,
@@ -55101,12 +55084,12 @@
       "eligible_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "end_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "excluded_nodes": "",
       "exit_code": {
@@ -55156,7 +55139,7 @@
       "last_sched_evaluation": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "licenses": "",
       "mail_type": [],
@@ -55293,7 +55276,7 @@
       "start_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "state_description": "",
       "state_reason": "Priority",
@@ -55303,7 +55286,7 @@
       "submit_time": {
         "set": true,
         "infinite": false,
-        "number": 1795976986
+        "number": 1796032432
       },
       "suspend_time": {
         "set": true,
@@ -55339,17 +55322,794 @@
       "maximum_switch_wait_time": 0,
       "wckey": "",
       "current_working_directory": "/home/dave"
+    },
+    {
+      "account": "astro",
+      "accrue_time": {
+        "set": true,
+        "infinite": false,
+        "number": 1796032451
+      },
+      "admin_comment": "",
+      "allocating_node": "slurmctld",
+      "array_job_id": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "array_task_id": {
+        "set": false,
+        "infinite": false,
+        "number": 0
+      },
+      "array_max_tasks": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "array_task_string": "",
+      "association_id": 16,
+      "batch_features": "",
+      "batch_flag": true,
+      "batch_host": "nid001040",
+      "flags": [
+        "ACCRUE_COUNT_CLEARED",
+        "USING_DEFAULT_ACCOUNT",
+        "USING_DEFAULT_QOS",
+        "USING_DEFAULT_WCKEY"
+      ],
+      "burst_buffer": "",
+      "burst_buffer_state": "",
+      "cluster": "swn-dev",
+      "cluster_features": "",
+      "command": "",
+      "comment": "short test with comment",
+      "container": "",
+      "container_id": "",
+      "contiguous": false,
+      "core_spec": 0,
+      "thread_spec": 32766,
+      "cores_per_socket": {
+        "set": false,
+        "infinite": false,
+        "number": 0
+      },
+      "billable_tres": {
+        "set": true,
+        "infinite": false,
+        "number": 1.0
+      },
+      "cpus_per_task": {
+        "set": true,
+        "infinite": false,
+        "number": 1
+      },
+      "cpu_frequency_minimum": {
+        "set": false,
+        "infinite": false,
+        "number": 0
+      },
+      "cpu_frequency_maximum": {
+        "set": false,
+        "infinite": false,
+        "number": 0
+      },
+      "cpu_frequency_governor": {
+        "set": false,
+        "infinite": false,
+        "number": 0
+      },
+      "cpus_per_tres": "",
+      "cron": "",
+      "deadline": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "delay_boot": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "dependency": "",
+      "derived_exit_code": {
+        "status": [
+          "SUCCESS"
+        ],
+        "return_code": {
+          "set": true,
+          "infinite": false,
+          "number": 0
+        },
+        "signal": {
+          "id": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          },
+          "name": ""
+        }
+      },
+      "eligible_time": {
+        "set": true,
+        "infinite": false,
+        "number": 1796032451
+      },
+      "end_time": {
+        "set": true,
+        "infinite": false,
+        "number": 1796032453
+      },
+      "excluded_nodes": "",
+      "exit_code": {
+        "status": [
+          "SUCCESS"
+        ],
+        "return_code": {
+          "set": true,
+          "infinite": false,
+          "number": 0
+        },
+        "signal": {
+          "id": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          },
+          "name": ""
+        }
+      },
+      "extra": "",
+      "failed_node": "",
+      "features": "",
+      "federation_origin": "",
+      "federation_siblings_active": "",
+      "federation_siblings_viable": "",
+      "gres_detail": [],
+      "group_id": 2002,
+      "group_name": "bob",
+      "het_job_id": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "het_job_id_set": "",
+      "het_job_offset": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "job_id": 57,
+      "job_resources": {
+        "select_type": [
+          "CORE"
+        ],
+        "nodes": {
+          "count": 1,
+          "select_type": [
+            "ONE_ROW"
+          ],
+          "list": "nid001040",
+          "whole": false,
+          "allocation": [
+            {
+              "index": 0,
+              "name": "nid001040",
+              "cpus": {
+                "count": 1,
+                "used": 0
+              },
+              "memory": {
+                "used": 0,
+                "allocated": 1000
+              },
+              "sockets": [
+                {
+                  "index": 0,
+                  "cores": [
+                    {
+                      "index": 0,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 1,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 2,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 3,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 4,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 5,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 6,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 7,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 8,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 9,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 10,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 11,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 12,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 13,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 14,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 15,
+                      "status": [
+                        "ALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 16,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 17,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 18,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 19,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 20,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 21,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 22,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 23,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 24,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 25,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 26,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 27,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 28,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 29,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 30,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 31,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "index": 1,
+                  "cores": [
+                    {
+                      "index": 0,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 1,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 2,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 3,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 4,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 5,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 6,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 7,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 8,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 9,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 10,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 11,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 12,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 13,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 14,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 15,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 16,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 17,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 18,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 19,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 20,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 21,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 22,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 23,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 24,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 25,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 26,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 27,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 28,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 29,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 30,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    },
+                    {
+                      "index": 31,
+                      "status": [
+                        "UNALLOCATED"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "cpus": 1,
+        "threads_per_core": {
+          "set": false,
+          "infinite": false,
+          "number": 0
+        }
+      },
+      "job_size_str": [],
+      "job_state": [
+        "COMPLETED"
+      ],
+      "last_sched_evaluation": {
+        "set": true,
+        "infinite": false,
+        "number": 1796032452
+      },
+      "licenses": "",
+      "mail_type": [],
+      "mail_user": "bob",
+      "max_cpus": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "max_nodes": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "mcs_label": "",
+      "memory_per_tres": "",
+      "name": "wrap",
+      "network": "",
+      "nodes": "nid001040",
+      "nice": 0,
+      "tasks_per_core": {
+        "set": false,
+        "infinite": true,
+        "number": 0
+      },
+      "tasks_per_tres": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "tasks_per_node": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "tasks_per_socket": {
+        "set": false,
+        "infinite": true,
+        "number": 0
+      },
+      "tasks_per_board": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "cpus": {
+        "set": true,
+        "infinite": false,
+        "number": 1
+      },
+      "node_count": {
+        "set": true,
+        "infinite": false,
+        "number": 1
+      },
+      "tasks": {
+        "set": true,
+        "infinite": false,
+        "number": 1
+      },
+      "partition": "debug",
+      "prefer": "",
+      "memory_per_cpu": {
+        "set": true,
+        "infinite": false,
+        "number": 1000
+      },
+      "memory_per_node": {
+        "set": false,
+        "infinite": false,
+        "number": 0
+      },
+      "minimum_cpus_per_node": {
+        "set": true,
+        "infinite": false,
+        "number": 1
+      },
+      "minimum_tmp_disk_per_node": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "power": {
+        "flags": []
+      },
+      "preempt_time": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "preemptable_time": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "pre_sus_time": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "hold": false,
+      "priority": {
+        "set": true,
+        "infinite": false,
+        "number": 1000
+      },
+      "profile": [
+        "NOT_SET"
+      ],
+      "qos": "normal",
+      "reboot": false,
+      "required_nodes": "",
+      "minimum_switches": 0,
+      "requeue": true,
+      "resize_time": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "restart_cnt": 0,
+      "resv_name": "",
+      "scheduled_nodes": "",
+      "selinux_context": "",
+      "shared": [],
+      "exclusive": [],
+      "oversubscribe": true,
+      "show_flags": [],
+      "sockets_per_board": 0,
+      "sockets_per_node": {
+        "set": false,
+        "infinite": false,
+        "number": 0
+      },
+      "start_time": {
+        "set": true,
+        "infinite": false,
+        "number": 1796032452
+      },
+      "state_description": "",
+      "state_reason": "None",
+      "standard_error": "",
+      "standard_input": "/dev/null",
+      "standard_output": "/home/bob/slurm-57.out",
+      "submit_time": {
+        "set": true,
+        "infinite": false,
+        "number": 1796032451
+      },
+      "suspend_time": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "system_comment": "",
+      "time_limit": {
+        "set": true,
+        "infinite": false,
+        "number": 2
+      },
+      "time_minimum": {
+        "set": true,
+        "infinite": false,
+        "number": 0
+      },
+      "threads_per_core": {
+        "set": false,
+        "infinite": false,
+        "number": 0
+      },
+      "tres_bind": "",
+      "tres_freq": "",
+      "tres_per_job": "",
+      "tres_per_node": "",
+      "tres_per_socket": "",
+      "tres_per_task": "",
+      "tres_req_str": "cpu=1,mem=1000M,node=1,billing=1",
+      "tres_alloc_str": "cpu=1,mem=1000M,node=1,billing=1",
+      "user_id": 2002,
+      "user_name": "bob",
+      "maximum_switch_wait_time": 0,
+      "wckey": "",
+      "current_working_directory": "/home/bob"
     }
   ],
   "last_backfill": {
     "set": true,
     "infinite": false,
-    "number": 1795977145
+    "number": 1796032442
   },
   "last_update": {
     "set": true,
     "infinite": false,
-    "number": 1795977148
+    "number": 1796032467
   },
   "meta": {
     "plugin": {

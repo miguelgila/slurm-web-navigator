@@ -140,7 +140,10 @@ function ClusterBar({ cluster, view }: { cluster: Cluster; view: View }) {
   const failures = useFailures();
   const serverDown = failures.find((f) => f.path === CLUSTERS_PATH);
   // Failures of what this cluster's view is using (the cluster's own 503 is covered by its status banner).
-  const viewFailures = failures.filter((f) => f.path !== CLUSTERS_PATH && !(f.status === 503 && cluster.status !== "ok"));
+  // A 404 (e.g. a job that has left the queue) is shown where it happens, not as a refresh failure.
+  const viewFailures = failures.filter(
+    (f) => f.path !== CLUSTERS_PATH && f.status !== 404 && !(f.status === 503 && cluster.status !== "ok"),
+  );
   const health = serverDown ? "down" : viewFailures.length ? "stale" : cluster.status;
   const lastGood = serverDown?.fetchedAt ?? viewFailures[0]?.fetchedAt ?? null;
   return (
