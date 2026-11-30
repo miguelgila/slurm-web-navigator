@@ -105,4 +105,4 @@ Images and the chart are built and published by GitHub Actions: every push to
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE).
+BSD 3-Clause. See [LICENSE](LICENSE).
