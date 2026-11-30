@@ -27,6 +27,9 @@ clusters:
       source: auto
       file: null
       layout_file: null
+    gpu_models:
+      gh: gh200
+      a100: a100
   - id: demo
     name: Demo
     demo: { nodes: 5000 }
@@ -47,6 +50,7 @@ def test_full_example(tmp_path):
     assert daint.slurmrestd.token_file == "/etc/swn/secrets/daint.token"
     assert daint.slurmrestd.verify_tls is True
     assert daint.topology.source == "auto"
+    assert daint.gpu_models == (("gh", "gh200"), ("a100", "a100"))
     assert daint.demo is None
     assert demo.demo.nodes == 5000
     assert demo.demo.job_resources is False
@@ -65,6 +69,7 @@ def test_defaults():
     assert cluster.jobs_interval is None
     assert cluster.slurmrestd.api_version == "auto"
     assert cluster.slurmrestd.timeout == 30
+    assert cluster.gpu_models == ()
 
 
 @pytest.mark.parametrize(
@@ -111,6 +116,11 @@ def test_defaults():
             {"clusters": [{"id": "a", "demo": True, "topology": {"source": "layout"}}]},
             "layout_file",
         ),
+        ({"clusters": [{"id": "a", "demo": True, "gpu_models": ["gh"]}]}, "gpu_models: expected"),
+        ({"clusters": [{"id": "a", "demo": True, "gpu_models": {"gh": ""}}]}, r"gpu_models\.gh"),
+        ({"clusters": [{"id": "a", "demo": True, "gpu_models": {"gh": 200}}]}, "non-empty"),
+        ({"clusters": [{"id": "a", "demo": True, "gpu_models": {1: "x"}}]}, "feature names"),
+        ({"clusters": [{"id": "a", "demo": True, "gpu_models": {"": "x"}}]}, "feature names"),
         ({"server": {"poll_interval": -1}, "clusters": [{"id": "a", "demo": True}]}, "positive"),
         (
             {"server": {"accounting_interval": 0}, "clusters": [{"id": "a", "demo": True}]},
@@ -204,3 +214,11 @@ def test_demo_job_resources_option():
     assert config.clusters[0].demo.job_resources is True
     with pytest.raises(ConfigError, match="job_resources"):
         parse_config({"clusters": [{"id": "d", "demo": {"job_resources": 1}}]})
+
+
+def test_gpu_models_keep_config_order():
+    cluster = {"id": "a", "demo": True, "gpu_models": {"z": "first", "a": "second"}}
+    (parsed,) = parse_config({"clusters": [cluster]}).clusters
+    assert parsed.gpu_models == (("z", "first"), ("a", "second"))
+    (empty,) = parse_config({"clusters": [{**cluster, "gpu_models": None}]}).clusters
+    assert empty.gpu_models == ()

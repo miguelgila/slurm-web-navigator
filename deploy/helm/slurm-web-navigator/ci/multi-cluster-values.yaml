@@ -29,6 +29,8 @@ config:
       poll_interval: 60
       accounting_interval: 1800
       jobs_interval: null
+      gpu_models:
+        gh: gh200
       topology:
         source: layout
         layout_file: /etc/swn/topology/beta-layout.yaml

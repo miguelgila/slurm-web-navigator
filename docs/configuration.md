@@ -39,6 +39,9 @@ clusters:
       source: auto             # auto | file | layout | inferred | none
       file: /etc/swn/topology/daint-topology.conf
       layout_file: null
+    gpu_models:                # only for GPUs Slurm reports without a type (see "GPU models")
+      gh: gh200                # node feature: GPU model
+      a100: a100
 
   - id: eiger
     name: Eiger
@@ -148,6 +151,29 @@ Slurm side:
   as not available.
 
 Scripts are fetched only when someone opens one, not on every refresh.
+
+## GPU models
+
+The dashboard names GPUs after their Slurm type: `Gres=gpu:gh200:4` shows as
+`gh200`. If a cluster declares them without a type (`Gres=gpu:4`), they show
+as plain `gpu`. When the model is visible in the node features, `gpu_models`
+names them:
+
+```yaml
+clusters:
+  - id: daint
+    gpu_models:
+      gh: gh200
+      a100: a100
+```
+
+- It only renames untyped GPUs. GPUs with a type in Slurm keep that type.
+- For each node, the first entry whose feature the node has wins, in the order
+  written. Features must match exactly, including case.
+- A node with none of the features keeps `gpu`.
+
+Model names are shown as written, so use the same spelling as typed GPUs
+(lower case, like Slurm's `gh200`) if a cluster has both.
 
 ## When a cluster is unreachable
 

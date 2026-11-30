@@ -185,6 +185,89 @@ def test_node_typed_total_with_untyped_usage():
     assert data.nodes[0]["gpus"] == [{"model": "a100", "total": 4, "alloc": 2}]
 
 
+def _gpu_node(**fields):
+    return {"name": "g1", "state": ["MIXED"], "features": ["gpu", "gh"], **fields}
+
+
+@pytest.mark.parametrize(
+    ("fields", "gpus"),
+    [
+        # Untyped GRES, usage from gres_used.
+        (
+            {"gres": "gpu:4(S:0-1)", "gres_used": "gpu:4(IDX:0-3)"},
+            [{"model": "gh200", "total": 4, "alloc": 4}],
+        ),
+        # Untyped TRES only, usage from tres_used.
+        (
+            {"tres": "cpu=288,gres/gpu=4", "tres_used": "cpu=10,gres/gpu=1"},
+            [{"model": "gh200", "total": 4, "alloc": 1}],
+        ),
+        # Nothing in use: alloc 0 under the mapped model, not a separate "gpu" entry.
+        (
+            {"gres": "gpu:4", "gres_used": "gpu:0(IDX:N/A)"},
+            [{"model": "gh200", "total": 4, "alloc": 0}],
+        ),
+        # Typed GPUs keep Slurm's type.
+        (
+            {"gres": "gpu:a100:4", "gres_used": "gpu:a100:1(IDX:0)"},
+            [{"model": "a100", "total": 4, "alloc": 1}],
+        ),
+        # Typed and mapped untyped GPUs of the same model are merged.
+        (
+            {"gres": "gpu:gh200:2,gpu:2", "gres_used": "gpu:gh200:1(IDX:0),gpu:1(IDX:2)"},
+            [{"model": "gh200", "total": 4, "alloc": 2}],
+        ),
+        # Untyped next to another typed model.
+        (
+            {"gres": "gpu:a100:2,gpu:2", "gres_used": "gpu:a100:1(IDX:0),gpu:2(IDX:2-3)"},
+            [{"model": "a100", "total": 2, "alloc": 1}, {"model": "gh200", "total": 2, "alloc": 2}],
+        ),
+        # No matching feature: stays "gpu".
+        (
+            {"features": ["cpu"], "gres": "gpu:4", "gres_used": "gpu:2(IDX:0-1)"},
+            [{"model": "gpu", "total": 4, "alloc": 2}],
+        ),
+        # Whole feature names only, case-sensitive.
+        (
+            {"features": ["GH", "ghx"], "gres": "gpu:4", "gres_used": "gpu:2(IDX:0-1)"},
+            [{"model": "gpu", "total": 4, "alloc": 2}],
+        ),
+        # active_features count too, also as a comma separated string.
+        (
+            {"features": "", "active_features": "x,gh", "gres": "gpu:4", "gres_used": "gpu:0"},
+            [{"model": "gh200", "total": 4, "alloc": 0}],
+        ),
+    ],
+)
+def test_untyped_gpu_models_from_features(fields, gpus):
+    raw = _gpu_node(**fields)
+    data = normalize_cluster({"nodes": {"nodes": [raw]}}, FIXTURE_NOW, {"gh": "gh200"})
+    assert data.nodes[0]["gpus"] == gpus
+
+
+def test_first_configured_gpu_model_wins():
+    nodes = {"nodes": {"nodes": [_gpu_node(features=["a", "b"], gres="gpu:4")]}}
+    data = normalize_cluster(nodes, FIXTURE_NOW, {"b": "model-b", "a": "model-a"})
+    assert data.nodes[0]["gpus"][0]["model"] == "model-b"
+    data = normalize_cluster(nodes, FIXTURE_NOW, {"a": "model-a", "b": "model-b"})
+    assert data.nodes[0]["gpus"][0]["model"] == "model-a"
+
+
+def test_gpu_models_in_summary_and_partitions(raw):
+    # gpu002 reports untyped GPUs; give it the feature the mapping looks for.
+    node = next(n for n in raw["nodes"]["nodes"] if n["name"] == "gpu002")
+    node["features"] = node["active_features"] = ["gpu", "gh"]
+    plain = normalize_cluster(raw, FIXTURE_NOW)
+    data = normalize_cluster(raw, FIXTURE_NOW, {"gh": "gh200"})
+    assert data.summary["gpus"]["by_model"] == {
+        "gh200": {"total": 12, "alloc": 6},
+        "a100": {"total": 8, "alloc": 0},
+    }
+    assert data.summary["gpus"]["total"] == plain.summary["gpus"]["total"] == 20
+    assert data.summary["gpus"]["alloc"] == plain.summary["gpus"]["alloc"] == 6
+    assert [p["usage"] for p in data.partitions] == [p["usage"] for p in plain.partitions]
+
+
 def test_jobs_from_fixture(raw):
     data = normalize_cluster(raw, FIXTURE_NOW)
     jobs = {j["id"]: j for j in data.jobs}

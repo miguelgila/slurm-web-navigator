@@ -102,6 +102,8 @@ Images and the chart are built and published by GitHub Actions: every push to
 - slurmrestd looks up the name of every client that connects. If reverse DNS
   for the dashboard's address hangs, every request to slurmrestd takes several
   seconds.
+- GPUs declared without a type (`gpu:4`) can be named from node features with
+  `gpu_models` (see [configuration](docs/configuration.md#gpu-models)).
 
 ## License
 

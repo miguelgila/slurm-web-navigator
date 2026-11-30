@@ -8,6 +8,7 @@ between releases, so every accessor tolerates missing fields, plain numbers vers
 import posixpath
 import re
 from collections import defaultdict
+from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
 
@@ -227,7 +228,21 @@ def node_state(tokens: list[str], busy: bool) -> tuple[str, list[str]]:
     return state, list(dict.fromkeys(flags))
 
 
-def _node_gpus(raw: dict[str, Any]) -> list[dict[str, Any]]:
+def _untyped_model(raw: dict[str, Any], gpu_models: Mapping[str, str]) -> str:
+    """Model for GPUs Slurm reports without a type: first configured feature the node has."""
+    features = set(str_list(raw.get("features")) + str_list(raw.get("active_features")))
+    return next((model for feature, model in gpu_models.items() if feature in features), "gpu")
+
+
+def _rename_untyped(gpus: dict[str, int], model: str) -> dict[str, int]:
+    if model == "gpu" or "gpu" not in gpus:
+        return gpus
+    renamed = {k: v for k, v in gpus.items() if k != "gpu"}
+    renamed[model] = renamed.get(model, 0) + gpus["gpu"]
+    return renamed
+
+
+def _node_gpus(raw: dict[str, Any], gpu_models: Mapping[str, str]) -> list[dict[str, Any]]:
     tres = parse_tres(raw.get("tres"))
     total = gres_gpus(raw.get("gres")) or tres_gpus(tres)
     if not total:
@@ -238,6 +253,10 @@ def _node_gpus(raw: dict[str, Any]) -> list[dict[str, Any]]:
         used = tres_gpus(parse_tres(raw.get("tres_used")))
     else:
         used = None
+    if gpu_models:
+        model = _untyped_model(raw, gpu_models)
+        total = _rename_untyped(total, model)
+        used = None if used is None else _rename_untyped(used, model)
     if used is not None and used and not set(used) <= set(total):
         # Typed totals with untyped usage (or the reverse): only the sum is reliable.
         used = {next(iter(total)): sum(used.values())} if len(total) == 1 else None
@@ -247,7 +266,9 @@ def _node_gpus(raw: dict[str, Any]) -> list[dict[str, Any]]:
     ]
 
 
-def normalize_node(raw: dict[str, Any], jobs: list[int]) -> tuple[dict[str, Any], dict[str, Any]]:
+def normalize_node(
+    raw: dict[str, Any], jobs: list[int], gpu_models: Mapping[str, str] | None = None
+) -> tuple[dict[str, Any], dict[str, Any]]:
     """Return the list item and the extra fields shown on the node page."""
     alloc_cpus = integer(raw.get("alloc_cpus"))
     tokens = state_tokens(raw.get("state")) + state_tokens(raw.get("state_flags"))
@@ -266,7 +287,7 @@ def normalize_node(raw: dict[str, Any], jobs: list[int]) -> tuple[dict[str, Any]
             "alloc": integer(raw.get("alloc_memory")),
             "free": integer(raw.get("free_mem")),
         },
-        "gpus": _node_gpus(raw),
+        "gpus": _node_gpus(raw, gpu_models or {}),
         # slurmctld reports the load average multiplied by 100.
         "cpu_load": None if load is None else round(load / 100, 2),
         "jobs": jobs,
@@ -743,14 +764,22 @@ def _items(payload: dict[str, Any] | None, key: str) -> list[dict[str, Any]]:
     return [i for i in items if isinstance(i, dict)] if isinstance(items, list) else []
 
 
-def normalize_cluster(raw: dict[str, dict[str, Any] | None], now: int) -> ClusterData:
-    """Normalise one poll worth of slurmrestd responses, keyed by endpoint name."""
+def normalize_cluster(
+    raw: dict[str, dict[str, Any] | None],
+    now: int,
+    gpu_models: Mapping[str, str] | None = None,
+) -> ClusterData:
+    """Normalise one poll worth of slurmrestd responses, keyed by endpoint name.
+
+    ``gpu_models`` maps node features to model names for GPUs Slurm reports untyped.
+    """
     raw_jobs = _items(raw.get("jobs"), "jobs")
     running = _running_jobs_by_node(raw_jobs)
 
     nodes, node_extra = [], {}
     for raw_node in _items(raw.get("nodes"), "nodes"):
-        item, extra = normalize_node(raw_node, running.get(raw_node.get("name", ""), []))
+        jobs_on_node = running.get(raw_node.get("name", ""), [])
+        item, extra = normalize_node(raw_node, jobs_on_node, gpu_models)
         nodes.append(item)
         node_extra[item["name"]] = extra
 

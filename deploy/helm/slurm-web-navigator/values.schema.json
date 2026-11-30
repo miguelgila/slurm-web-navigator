@@ -187,6 +187,13 @@
               },
               "demo": {
                 "type": ["object", "boolean"]
+              },
+              "gpu_models": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "minLength": 1
+                }
               }
             }
           }
