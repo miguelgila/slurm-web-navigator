@@ -120,7 +120,7 @@ class ClusterState:
             self.layout = load_layout(topo) if uses_files else demo.cluster.layout()
         else:
             assert config.slurmrestd is not None
-            self.source = SlurmrestdClient(config.slurmrestd)
+            self.source = SlurmrestdClient(config.slurmrestd, config.accounting_interval)
             self.layout = load_layout(topo)
         self.scripts = ScriptCache(self.source.job_script)
 

@@ -5,6 +5,7 @@ from swn.config import ConfigError, load_config, parse_config
 FULL = """
 server:
   poll_interval: 20
+  accounting_interval: 900
 clusters:
   - id: daint
     name: Daint
@@ -19,6 +20,7 @@ clusters:
       ca_file: null
       timeout: 30
     poll_interval: 10
+    accounting_interval: 300
     topology:
       source: auto
       file: null
@@ -37,6 +39,7 @@ def test_full_example(tmp_path):
     assert daint.id == "daint" and daint.name == "Daint"
     assert daint.description == "optional text"
     assert daint.poll_interval == 10
+    assert daint.accounting_interval == 300
     assert daint.slurmrestd.url == "http://slurmrestd.example:6820"
     assert daint.slurmrestd.token_file == "/etc/swn/secrets/daint.token"
     assert daint.slurmrestd.verify_tls is True
@@ -45,6 +48,7 @@ def test_full_example(tmp_path):
     assert demo.demo.nodes == 5000
     assert demo.demo.job_resources is False
     assert demo.poll_interval == 20
+    assert demo.accounting_interval == 900
     assert demo.slurmrestd is None
 
 
@@ -53,6 +57,7 @@ def test_defaults():
     (cluster,) = config.clusters
     assert cluster.name == "c1"
     assert cluster.poll_interval == 20
+    assert cluster.accounting_interval == 600
     assert cluster.slurmrestd.api_version == "auto"
     assert cluster.slurmrestd.timeout == 30
 
@@ -102,6 +107,14 @@ def test_defaults():
             "layout_file",
         ),
         ({"server": {"poll_interval": -1}, "clusters": [{"id": "a", "demo": True}]}, "positive"),
+        (
+            {"server": {"accounting_interval": 0}, "clusters": [{"id": "a", "demo": True}]},
+            r"server\.accounting_interval",
+        ),
+        (
+            {"clusters": [{"id": "a", "demo": True, "accounting_interval": "1h"}]},
+            r"'a'\.accounting_interval",
+        ),
         ({"clusters": [{"id": "a", "demo": True}], "extra": 1}, "unknown key"),
     ],
 )

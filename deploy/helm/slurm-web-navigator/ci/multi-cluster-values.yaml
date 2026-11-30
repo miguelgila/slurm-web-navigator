@@ -3,6 +3,7 @@
 config:
   server:
     poll_interval: 30
+    accounting_interval: 900
   clusters:
     - id: alpha
       name: Alpha
@@ -25,6 +26,7 @@ config:
         token_env: BETA_TOKEN
         ca_file: /etc/swn/ca/ca.pem
       poll_interval: 60
+      accounting_interval: 1800
       topology:
         source: layout
         layout_file: /etc/swn/topology/beta-layout.yaml

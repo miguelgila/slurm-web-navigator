@@ -10,6 +10,7 @@ import yaml
 
 DEFAULT_CONFIG_PATH = "/etc/swn/config.yaml"
 DEFAULT_POLL_INTERVAL = 20
+DEFAULT_ACCOUNTING_INTERVAL = 600
 TOPOLOGY_SOURCES = ("auto", "file", "layout", "inferred", "none")
 _CLUSTER_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]*$")
 _API_VERSION = re.compile(r"^v0\.0\.\d+$")
@@ -53,6 +54,8 @@ class ClusterConfig:
     id: str
     name: str
     poll_interval: float
+    # slurmdb answers (QOS, accounts, associations) are reused for this long.
+    accounting_interval: float = DEFAULT_ACCOUNTING_INTERVAL
     description: str = ""
     slurmrestd: SlurmrestdConfig | None = None
     demo: DemoConfig | None = None
@@ -157,8 +160,8 @@ def _demo(value: Any, where: str) -> DemoConfig:
     return DemoConfig(nodes=nodes, seed=seed, job_resources=bool(job_resources))
 
 
-def _cluster(data: dict[str, Any], where: str, default_interval: float) -> ClusterConfig:
-    allowed = {"id", "name", "description", "slurmrestd", "demo", "poll_interval", "topology"}
+def _cluster(data: dict[str, Any], where: str, defaults: dict[str, float]) -> ClusterConfig:
+    allowed = {"id", "name", "description", "slurmrestd", "demo", "topology", *defaults}
     _reject_unknown(data, allowed, where)
     cluster_id = data.get("id")
     if not isinstance(cluster_id, str) or not _CLUSTER_ID.match(cluster_id):
@@ -167,12 +170,15 @@ def _cluster(data: dict[str, Any], where: str, default_interval: float) -> Clust
     has_demo = data.get("demo") not in (None, False)
     if has_demo == ("slurmrestd" in data):
         raise ConfigError(f"{where}: set exactly one of 'slurmrestd' or 'demo'")
-    interval = data.get("poll_interval", default_interval)
+    intervals = {
+        key: _positive(data.get(key, default), f"{where}.{key}")
+        for key, default in defaults.items()
+    }
     return ClusterConfig(
         id=cluster_id,
         name=_typed(data, "name", str, where) or cluster_id,
         description=_typed(data, "description", str, where) or "",
-        poll_interval=_positive(interval, f"{where}.poll_interval"),
+        **intervals,
         slurmrestd=None if has_demo else _slurmrestd(data["slurmrestd"], f"{where}.slurmrestd"),
         demo=_demo(data["demo"], f"{where}.demo") if has_demo else None,
         topology=_topology(data.get("topology"), f"{where}.topology"),
@@ -184,15 +190,22 @@ def parse_config(data: Any) -> Config:
     data = _mapping(data, "config")
     _reject_unknown(data, {"server", "clusters"}, "config")
     server = _mapping(data.get("server"), "server")
-    _reject_unknown(server, {"poll_interval", "show_job_commands", "show_job_scripts"}, "server")
+    defaults = {
+        "poll_interval": DEFAULT_POLL_INTERVAL,
+        "accounting_interval": DEFAULT_ACCOUNTING_INTERVAL,
+    }
+    _reject_unknown(server, {*defaults, "show_job_commands", "show_job_scripts"}, "server")
     show_commands = _typed(server, "show_job_commands", bool, "server")
     show_scripts = _typed(server, "show_job_scripts", bool, "server")
-    interval = _positive(server.get("poll_interval", DEFAULT_POLL_INTERVAL), "server.poll_interval")
+    intervals = {
+        key: _positive(server.get(key, default), f"server.{key}")
+        for key, default in defaults.items()
+    }
     raw_clusters = data.get("clusters")
     if not isinstance(raw_clusters, list) or not raw_clusters:
         raise ConfigError("clusters: expected a non-empty list")
     clusters = [
-        _cluster(_mapping(c, f"clusters[{i}]"), f"clusters[{i}]", interval)
+        _cluster(_mapping(c, f"clusters[{i}]"), f"clusters[{i}]", intervals)
         for i, c in enumerate(raw_clusters)
     ]
     ids = [c.id for c in clusters]

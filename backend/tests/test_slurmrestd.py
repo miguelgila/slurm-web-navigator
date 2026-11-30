@@ -121,6 +121,48 @@ async def test_slurmdb_unavailable_is_tolerated(router):
     assert data.qos == [] and data.accounts == [] and len(data.jobs) == 7
 
 
+def calls(router: respx.Router, name: str) -> int:
+    return sum(c.request.url.path.endswith(f"/v0.0.42/{name}") for c in router.calls)
+
+
+async def test_accounting_is_fetched_once_per_interval(router, monkeypatch):
+    mock_cluster(router)
+    clock = [1000.0]
+    monkeypatch.setattr(slurmrestd.time, "monotonic", lambda: clock[0])
+    client = SlurmrestdClient(SlurmrestdConfig(url=URL), accounting_interval=600)
+    for _ in range(3):
+        fetched = await client.fetch()
+        assert fetched.raw["associations"]["associations"]
+        clock[0] += 20
+    assert calls(router, "jobs") == calls(router, "nodes") == 3
+    assert all(calls(router, name) == 1 for name in SLURMDB)
+    clock[0] = 1000.0 + 600
+    await client.fetch()
+    assert all(calls(router, name) == 2 for name in SLURMDB)
+
+
+async def test_accounting_failure_keeps_previous_answer_and_retries(router, monkeypatch):
+    mock_cluster(router)
+    clock = [1000.0]
+    monkeypatch.setattr(slurmrestd.time, "monotonic", lambda: clock[0])
+    client = SlurmrestdClient(SlurmrestdConfig(url=URL), accounting_interval=600)
+    first = await client.fetch()
+    clock[0] += 600
+    associations = router.get("/slurmdb/v0.0.42/associations")
+    associations.respond(500, json={"errors": [{"description": "Unable to connect to database"}]})
+    fetched = await client.fetch()
+    assert associations.calls.last.response.status_code == 500
+    assert fetched.raw["associations"] == first.raw["associations"]
+    assert calls(router, "qos") == calls(router, "associations") == 2
+    clock[0] += 20  # retried on the next poll, not after another interval
+    associations.respond(json=load_fixture("associations"))
+    await client.fetch()
+    assert calls(router, "associations") == 3
+    clock[0] += 20
+    await client.fetch()
+    assert calls(router, "associations") == 3
+
+
 async def test_version_is_cached_and_rediscovered_after_failures(router, monkeypatch):
     mock_cluster(router)
     clock = [1000.0]

@@ -20,7 +20,7 @@ from urllib.parse import urlsplit
 import httpx
 import jwt
 
-from swn.config import SlurmrestdConfig
+from swn.config import DEFAULT_ACCOUNTING_INTERVAL, SlurmrestdConfig
 from swn.normalize import JOB_FIELDS
 
 log = logging.getLogger(__name__)
@@ -38,6 +38,9 @@ REDISCOVER_AFTER = 3
 BACKOFF_S = 60.0
 MAX_BACKOFF_S = 3600.0
 AUTH_STATUSES = {401, 403, 511}
+# Polls start about poll_interval apart, give or take timer jitter. Without this slack an
+# interval equal to the poll interval would be missed on every other poll.
+INTERVAL_SLACK_S = 1.0
 _VERSION_PATH = re.compile(r"^/slurm/v0\.0\.(\d+)/")
 _NUMBER_KEYS = frozenset(("set", "infinite", "number"))
 
@@ -239,8 +242,11 @@ async def _parse_stream(response: httpx.Response) -> Any:
 
 
 class SlurmrestdClient:
-    def __init__(self, cfg: SlurmrestdConfig) -> None:
+    def __init__(
+        self, cfg: SlurmrestdConfig, accounting_interval: float = DEFAULT_ACCOUNTING_INTERVAL
+    ) -> None:
         self.cfg = cfg
+        self.accounting_interval = accounting_interval
         verify: ssl.SSLContext | bool = cfg.verify_tls
         if cfg.verify_tls and cfg.ca_file:
             verify = ssl.create_default_context(cafile=cfg.ca_file)
@@ -253,6 +259,9 @@ class SlurmrestdClient:
         self._rediscover_at = 0.0
         self._openapi_at = 0.0
         self._warned_untested = False
+        # Last good answer of each slurmdb endpoint, and when all of them were last fetched.
+        self._accounting: dict[str, dict[str, Any] | None] = dict.fromkeys(SLURMDB_ENDPOINTS)
+        self._accounting_at: float | None = None
 
     async def close(self) -> None:
         await self._http.aclose()
@@ -391,6 +400,23 @@ class SlurmrestdClient:
             self._rediscover_at = now + self._backoff
             self._backoff = min(self._backoff * 2, MAX_BACKOFF_S)
 
+    def _accounting_due(self, now: float) -> bool:
+        if self._accounting_at is None:
+            return True
+        return now - self._accounting_at >= self.accounting_interval - INTERVAL_SLACK_S
+
+    def _keep_accounting(self, answers: list[Any], started: float) -> None:
+        """Remember good slurmdb answers. A failed one keeps the previous answer and makes
+        the next poll ask again instead of waiting a full interval."""
+        complete = True
+        for name, answer in zip(SLURMDB_ENDPOINTS, answers, strict=True):
+            if isinstance(answer, dict):
+                self._accounting[name] = answer
+            else:
+                complete = False
+        if complete:
+            self._accounting_at = started
+
     async def fetch(self) -> Fetched:
         try:
             return await self._fetch()
@@ -404,13 +430,21 @@ class SlurmrestdClient:
             self._version = await self.discover_version(headers)
             log.info("%s: using slurmrestd API %s", self.cfg.url, self._version)
         version = self._version
+        started = time.monotonic()
         slurm = [f"/slurm/{version}/{name}" for name in ("ping", *SLURM_ENDPOINTS)]
-        slurmdb = [f"/slurmdb/{version}/{name}" for name in SLURMDB_ENDPOINTS]
+        slurmdb = (
+            [f"/slurmdb/{version}/{name}" for name in SLURMDB_ENDPOINTS]
+            if self._accounting_due(started)
+            else []
+        )
         results = await asyncio.gather(
             *(self._get(path, headers) for path in slurm),
             *(self._optional(path, headers) for path in slurmdb),
             return_exceptions=True,
         )
+        if slurmdb:
+            self._keep_accounting(results[len(slurm) :], started)
+        results = results[: len(slurm)]
         if error := next((r for r in results if isinstance(r, BaseException)), None):
             raise error
         self._failures, self._backoff = 0, BACKOFF_S
@@ -418,5 +452,5 @@ class SlurmrestdClient:
         return Fetched(
             api_version=version,
             slurm_version=slurm_version(ping),
-            raw=dict(zip((*SLURM_ENDPOINTS, *SLURMDB_ENDPOINTS), raw, strict=True)),
+            raw={**dict(zip(SLURM_ENDPOINTS, raw, strict=True)), **self._accounting},
         )

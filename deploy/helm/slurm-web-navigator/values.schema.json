@@ -60,6 +60,10 @@
               "type": "number",
               "exclusiveMinimum": 0
             },
+            "accounting_interval": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
             "show_job_commands": {
               "type": "boolean"
             },
@@ -87,6 +91,10 @@
                 "type": "string"
               },
               "poll_interval": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "accounting_interval": {
                 "type": "number",
                 "exclusiveMinimum": 0
               },
