@@ -163,6 +163,76 @@ async def test_accounting_failure_keeps_previous_answer_and_retries(router, monk
     assert calls(router, "associations") == 3
 
 
+def fake_clocks(monkeypatch) -> list[float]:
+    """One fake clock for both monotonic and wall time."""
+    clock = [1000.0]
+    monkeypatch.setattr(slurmrestd.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(slurmrestd.time, "time", lambda: clock[0])
+    return clock
+
+
+def slow(clock: list[float], seconds: float, name: str):
+    """A side effect answering with the fixture after advancing the fake clock."""
+
+    def respond(request: httpx.Request) -> httpx.Response:
+        clock[0] += seconds
+        return httpx.Response(200, json=load_fixture(name))
+
+    return respond
+
+
+async def test_job_list_is_reused_within_jobs_interval(router, monkeypatch):
+    mock_cluster(router)
+    clock = fake_clocks(monkeypatch)
+    client = SlurmrestdClient(SlurmrestdConfig(url=URL), jobs_interval=60)
+    first = await client.fetch()
+    assert first.jobs_at is None  # fetched in this poll
+    for t in (1020, 1040):
+        clock[0] = t
+        fetched = await client.fetch()
+        assert fetched.jobs_at == 1000 and fetched.raw["jobs"] == first.raw["jobs"]
+    clock[0] = 1060
+    assert (await client.fetch()).jobs_at is None
+    assert calls(router, "jobs") == 2 and calls(router, "nodes") == 4
+
+
+async def test_slow_jobs_are_asked_for_less_often(router, monkeypatch, caplog):
+    mock_cluster(router)
+    clock = fake_clocks(monkeypatch)
+    router.get("/slurm/v0.0.42/jobs").mock(side_effect=slow(clock, 20, "jobs"))
+    client = SlurmrestdClient(SlurmrestdConfig(url=URL), jobs_interval=20)
+    with caplog.at_level(logging.INFO, logger="swn.slurmrestd"):
+        for t in range(1000, 1201, 20):
+            clock[0] = t
+            await client.fetch()
+    # A 20 s answer is not asked for again until 4 x 20 s after it came.
+    assert calls(router, "jobs") == 3  # at 1000, 1100 and 1200
+    assert caplog.text.count("job list is refreshed at most every 100 s instead of every 20 s") == 1
+
+
+async def test_fast_answers_change_nothing(router, monkeypatch):
+    mock_cluster(router)
+    clock = fake_clocks(monkeypatch)
+    router.get("/slurm/v0.0.42/jobs").mock(side_effect=slow(clock, 0.3, "jobs"))
+    client = SlurmrestdClient(SlurmrestdConfig(url=URL), jobs_interval=20)
+    for t in range(1000, 1101, 20):
+        clock[0] = t
+        await client.fetch()
+        assert client.pause() < 20  # shorter than the poll interval
+    assert calls(router, "jobs") == 6
+
+
+async def test_slow_nodes_delay_the_next_poll(router, monkeypatch):
+    mock_cluster(router)
+    clock = fake_clocks(monkeypatch)
+    router.get("/slurm/v0.0.42/nodes").mock(side_effect=slow(clock, 10, "nodes"))
+    client = SlurmrestdClient(SlurmrestdConfig(url=URL))
+    await client.fetch()
+    assert client.pause() == 40
+    clock[0] += 15
+    assert client.pause() == 25
+
+
 async def test_version_is_cached_and_rediscovered_after_failures(router, monkeypatch):
     mock_cluster(router)
     clock = [1000.0]

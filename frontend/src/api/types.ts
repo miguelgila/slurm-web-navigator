@@ -53,6 +53,10 @@ export interface Cluster {
   api_version: string | null;
   updated_at: number | null;
   poll_interval: number;
+  /** Seconds between reads of the job list (at least poll_interval). */
+  jobs_interval: number;
+  /** Seconds between reads of QOS and accounts (at least poll_interval). */
+  accounting_interval: number;
   summary: ClusterSummary | null;
 }
 
@@ -163,11 +167,17 @@ export interface JobDetail extends Job {
   node_list: string[];
 }
 
+/**
+ * `updated_at` is when the job list was read from Slurm. The list can be reused for a few
+ * polls; `computed_at` is the poll that computed `elapsed_s` and `progress`.
+ */
 export interface JobsResponse extends Stamped {
+  computed_at: number;
   jobs: Job[];
 }
 
 export interface JobResponse extends Stamped {
+  computed_at: number;
   job: JobDetail;
 }
 

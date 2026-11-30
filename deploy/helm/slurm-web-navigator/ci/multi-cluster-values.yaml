@@ -4,6 +4,7 @@ config:
   server:
     poll_interval: 30
     accounting_interval: 900
+    jobs_interval: 60
   clusters:
     - id: alpha
       name: Alpha
@@ -27,6 +28,7 @@ config:
         ca_file: /etc/swn/ca/ca.pem
       poll_interval: 60
       accounting_interval: 1800
+      jobs_interval: null
       topology:
         source: layout
         layout_file: /etc/swn/topology/beta-layout.yaml
