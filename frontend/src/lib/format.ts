@@ -85,6 +85,12 @@ export function fmtAge(ts: number | null | undefined, now: number): string {
   return `${fmtDuration(d)} ago`;
 }
 
+/** How often a cluster is refreshed: "every 20s", or "every 20s, jobs every 120s". */
+export function fmtRefresh(pollInterval: number, jobsInterval: number): string {
+  const every = `every ${pollInterval}s`;
+  return jobsInterval > pollInterval ? `${every}, jobs every ${jobsInterval}s` : every;
+}
+
 /** Relative time either side of now: "in 2h05m" or "3d04h ago". */
 export function fmtRelative(ts: number | null | undefined, now: number): string {
   if (ts === null || ts === undefined) return DASH;

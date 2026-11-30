@@ -6,6 +6,7 @@ FULL = """
 server:
   poll_interval: 20
   accounting_interval: 900
+  jobs_interval: 60
 clusters:
   - id: daint
     name: Daint
@@ -21,6 +22,7 @@ clusters:
       timeout: 30
     poll_interval: 10
     accounting_interval: 300
+    jobs_interval: null
     topology:
       source: auto
       file: null
@@ -40,6 +42,7 @@ def test_full_example(tmp_path):
     assert daint.description == "optional text"
     assert daint.poll_interval == 10
     assert daint.accounting_interval == 300
+    assert daint.jobs_interval is None
     assert daint.slurmrestd.url == "http://slurmrestd.example:6820"
     assert daint.slurmrestd.token_file == "/etc/swn/secrets/daint.token"
     assert daint.slurmrestd.verify_tls is True
@@ -49,6 +52,7 @@ def test_full_example(tmp_path):
     assert demo.demo.job_resources is False
     assert demo.poll_interval == 20
     assert demo.accounting_interval == 900
+    assert demo.jobs_interval == 60
     assert demo.slurmrestd is None
 
 
@@ -58,6 +62,7 @@ def test_defaults():
     assert cluster.name == "c1"
     assert cluster.poll_interval == 20
     assert cluster.accounting_interval == 600
+    assert cluster.jobs_interval is None
     assert cluster.slurmrestd.api_version == "auto"
     assert cluster.slurmrestd.timeout == 30
 
@@ -114,6 +119,18 @@ def test_defaults():
         (
             {"clusters": [{"id": "a", "demo": True, "accounting_interval": "1h"}]},
             r"'a'\.accounting_interval",
+        ),
+        (
+            {"clusters": [{"id": "a", "demo": True, "accounting_interval": None}]},
+            r"'a'\.accounting_interval",
+        ),
+        (
+            {"server": {"jobs_interval": -5}, "clusters": [{"id": "a", "demo": True}]},
+            r"server\.jobs_interval",
+        ),
+        (
+            {"clusters": [{"id": "a", "demo": True, "jobs_interval": True}]},
+            r"'a'\.jobs_interval",
         ),
         ({"clusters": [{"id": "a", "demo": True}], "extra": 1}, "unknown key"),
     ],

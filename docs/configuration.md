@@ -15,6 +15,7 @@ What is used, in order:
 ```yaml
 server:
   poll_interval: 20            # seconds between refreshes, default for all clusters
+  jobs_interval: null          # seconds between reads of the job list; null: every poll
   accounting_interval: 600     # seconds between reads of QOS and accounts (see "Refresh intervals")
   show_job_commands: true      # show the command line of jobs
   show_job_scripts: true       # show the batch script of jobs (see "Job scripts")
@@ -32,6 +33,7 @@ clusters:
       ca_file: null            # CA bundle for https with a private CA
       timeout: 30
     poll_interval: 30          # optional, overrides the default
+    jobs_interval: 60          # optional, overrides the default
     accounting_interval: 900   # optional, overrides the default
     topology:
       source: auto             # auto | file | layout | inferred | none
@@ -52,16 +54,27 @@ clusters:
 
 ## Refresh intervals
 
-Every `poll_interval` seconds the dashboard asks slurmrestd for nodes, jobs,
+Every `poll_interval` seconds the dashboard asks slurmrestd for nodes,
 partitions and reservations.
+
+The job list is the most expensive request: on a large cluster slurmrestd can
+need many seconds to answer it. It is read every `jobs_interval` seconds. Leave
+it unset (or `null`) to read it on every poll; a value below `poll_interval`
+also means every poll. Between reads the last list is shown, and the progress
+of running jobs keeps moving. The Jobs page says how old the list is.
 
 QOS, accounts and associations come from accounting (slurmdbd). They rarely
 change, and on a large site associations alone can keep slurmrestd busy for
 seconds, so they are read only every `accounting_interval` seconds (default
 600, that is 10 minutes). The account tree still shows live running and
-pending job counts: those come from the job list, which is refreshed on every
-poll. If accounting does not answer, the last good answer is kept and asked for
-again on the next poll.
+pending job counts: those come from the job list. If accounting does not
+answer, the last good answer is kept and asked for again on the next poll.
+
+The dashboard also protects slurmrestd on its own. After a request has taken
+some time, it leaves slurmrestd alone for four times as long before asking
+again. If the job list takes 20 seconds, it is read at most about every 100
+seconds, whatever `jobs_interval` says; the log tells you when that happens.
+Answers that come back in a fraction of a second change nothing.
 
 ## Tokens
 

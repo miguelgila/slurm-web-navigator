@@ -3,7 +3,7 @@ import { ClusterContext, CLUSTERS_PATH, type ClusterCtx } from "./api/hooks";
 import { useFailures, useResource } from "./api/store";
 import type { Cluster } from "./api/types";
 import { Loading, Empty } from "./components/ui";
-import { fmtAge } from "./lib/format";
+import { fmtAge, fmtRefresh } from "./lib/format";
 import { buildHash, navigate, useRoute, type View } from "./lib/router";
 import { clientMsToServer, useNow } from "./lib/clock";
 import { setThemePref, useTheme, type ThemePref } from "./lib/theme";
@@ -164,7 +164,7 @@ function ClusterBar({ cluster, view }: { cluster: Cluster; view: View }) {
         <div className="freshness" title={cluster.updated_at ? new Date(cluster.updated_at * 1000).toLocaleString() : "never updated"}>
           <span className={`dot s-${health}`} aria-hidden="true" />
           <span className="num">{serverDown ? "server unreachable · " : viewFailures.length ? "refresh failing · " : ""}updated {fmtAge(cluster.updated_at, now)}</span>
-          <span className="dim"> · every {cluster.poll_interval}s</span>
+          <span className="dim"> · {fmtRefresh(cluster.poll_interval, cluster.jobs_interval)}</span>
         </div>
       </div>
       {serverDown ? (
