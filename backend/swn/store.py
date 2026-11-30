@@ -7,6 +7,7 @@ import hashlib
 import json
 import logging
 import time
+from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any, Protocol
 
@@ -49,8 +50,13 @@ class Snapshot:
     payloads: dict[str, Payload]
 
 
-def build_snapshot(fetched: Fetched, layout: Layout | None, now: int) -> Snapshot:
-    data = normalize_cluster(fetched.raw, now)
+def build_snapshot(
+    fetched: Fetched,
+    layout: Layout | None,
+    now: int,
+    gpu_models: Mapping[str, str] | None = None,
+) -> Snapshot:
+    data = normalize_cluster(fetched.raw, now, gpu_models)
     jobs_at = now if fetched.jobs_at is None else fetched.jobs_at
     resources: dict[str, Any] = {
         "nodes": data.nodes,
@@ -155,7 +161,11 @@ class ClusterState:
         try:
             fetched = await self.source.fetch()
             snapshot = await asyncio.to_thread(
-                build_snapshot, fetched, self.layout, int(time.time())
+                build_snapshot,
+                fetched,
+                self.layout,
+                int(time.time()),
+                dict(self.config.gpu_models),
             )
             del fetched  # only the client keeps the raw answers it reuses
             self.snapshot, self.error = snapshot, None

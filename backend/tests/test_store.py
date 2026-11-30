@@ -1,6 +1,7 @@
 import asyncio
 import json
 import logging
+from typing import Any
 
 import pytest
 
@@ -29,8 +30,10 @@ class FakeSource:
         pass
 
 
-def make_state() -> tuple[ClusterState, FakeSource]:
-    state = ClusterState(ClusterConfig(id="t", name="T", poll_interval=20, demo=DemoConfig(10)))
+def make_state(**config: Any) -> tuple[ClusterState, FakeSource]:
+    state = ClusterState(
+        ClusterConfig(id="t", name="T", poll_interval=20, demo=DemoConfig(10), **config)
+    )
     source = FakeSource()
     state.source = source
     return state, source
@@ -149,3 +152,11 @@ async def test_run_waits_for_the_source(monkeypatch):
     with pytest.raises(asyncio.CancelledError):
         await state.run()
     assert delays == [0, 75.0]
+
+
+async def test_gpu_models_reach_the_snapshot():
+    state, _ = make_state(gpu_models=(("gpu", "gh200"),))
+    await state.refresh()
+    gpus = state.snapshot.nodes_by_name["gpu002"]["gpus"]
+    assert gpus == [{"model": "gh200", "total": 4, "alloc": 4}]
+    assert "gpu" not in state.summary()["summary"]["gpus"]["by_model"]

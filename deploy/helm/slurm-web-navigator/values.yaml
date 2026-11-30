@@ -53,6 +53,8 @@ commonLabels: {}
 #         topology:
 #           source: file
 #           file: /etc/swn/topology/daint-topology.conf
+#         gpu_models:              # node feature -> model, for untyped GPUs
+#           gh: gh200
 #       - id: eiger
 #         name: Eiger
 #         slurmrestd:

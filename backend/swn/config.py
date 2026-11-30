@@ -68,6 +68,8 @@ class ClusterConfig:
     slurmrestd: SlurmrestdConfig | None = None
     demo: DemoConfig | None = None
     topology: TopologyConfig = field(default_factory=TopologyConfig)
+    # (node feature, GPU model) pairs in config order, for GPUs Slurm reports untyped.
+    gpu_models: tuple[tuple[str, str], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -178,9 +180,18 @@ def _intervals(data: dict[str, Any], defaults: dict[str, Any], where: str) -> di
     return values
 
 
+def _gpu_models(value: Any, where: str) -> tuple[tuple[str, str], ...]:
+    data = _mapping(value, where)
+    for feature, model in data.items():
+        if not isinstance(feature, str) or not feature:
+            raise ConfigError(f"{where}: feature names must be non-empty strings, got {feature!r}")
+        if not isinstance(model, str) or not model:
+            raise ConfigError(f"{where}.{feature}: expected a non-empty string, got {model!r}")
+    return tuple(data.items())
+
+
 def _cluster(data: dict[str, Any], where: str, defaults: dict[str, Any]) -> ClusterConfig:
-    allowed = {"id", "name", "description", "slurmrestd", "demo", "topology", *defaults}
-    _reject_unknown(data, allowed, where)
+    _reject_unknown(data, set(ClusterConfig.__dataclass_fields__), where)
     cluster_id = data.get("id")
     if not isinstance(cluster_id, str) or not _CLUSTER_ID.match(cluster_id):
         raise ConfigError(f"{where}.id: required, letters, digits, '-' and '_' only")
@@ -196,6 +207,7 @@ def _cluster(data: dict[str, Any], where: str, defaults: dict[str, Any]) -> Clus
         slurmrestd=None if has_demo else _slurmrestd(data["slurmrestd"], f"{where}.slurmrestd"),
         demo=_demo(data["demo"], f"{where}.demo") if has_demo else None,
         topology=_topology(data.get("topology"), f"{where}.topology"),
+        gpu_models=_gpu_models(data.get("gpu_models"), f"{where}.gpu_models"),
     )
 
 
