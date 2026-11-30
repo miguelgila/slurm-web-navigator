@@ -11,6 +11,7 @@ import {
   fmtLimitValue,
   fmtList,
   fmtMem,
+  fmtRefresh,
   fmtPct,
   fmtRelative,
   fmtTime,
@@ -292,5 +293,15 @@ describe("fmtLimit", () => {
   it("leaves other keys as counts or TRES strings", () => {
     expect(fmtLimit("max_jobs_per_user", 1500)).toEqual({ label: "max jobs per user", value: "1,500" });
     expect(fmtLimit("max_tres_per_job", "cpu=256,gres/gpu=4")).toEqual({ label: "max tres per job", value: "cpu=256,gres/gpu=4" });
+  });
+});
+
+describe("fmtRefresh", () => {
+  it("names the poll interval", () => {
+    expect(fmtRefresh(20, 20)).toBe("every 20s");
+  });
+
+  it("adds a slower job list", () => {
+    expect(fmtRefresh(20, 120)).toBe("every 20s, jobs every 120s");
   });
 });

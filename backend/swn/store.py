@@ -39,6 +39,8 @@ def make_payload(data: Any) -> Payload:
 @dataclass(frozen=True)
 class Snapshot:
     updated_at: int
+    # When the job list was fetched; earlier than updated_at when it was reused.
+    jobs_updated_at: int
     api_version: str
     slurm_version: str | None
     data: ClusterData
@@ -49,9 +51,9 @@ class Snapshot:
 
 def build_snapshot(fetched: Fetched, layout: Layout | None, now: int) -> Snapshot:
     data = normalize_cluster(fetched.raw, now)
+    jobs_at = now if fetched.jobs_at is None else fetched.jobs_at
     resources: dict[str, Any] = {
         "nodes": data.nodes,
-        "jobs": data.jobs,
         "partitions": data.partitions,
         "reservations": data.reservations,
         "qos": data.qos,
@@ -60,10 +62,13 @@ def build_snapshot(fetched: Fetched, layout: Layout | None, now: int) -> Snapsho
     payloads = {
         key: make_payload({"updated_at": now, key: value}) for key, value in resources.items()
     }
+    # Elapsed times and progress are computed at `now`, even for a reused job list.
+    payloads["jobs"] = make_payload({"updated_at": jobs_at, "computed_at": now, "jobs": data.jobs})
     topology = resolve(layout, [n["name"] for n in data.nodes])
     payloads["topology"] = make_payload({"updated_at": now, **topology})
     return Snapshot(
         updated_at=now,
+        jobs_updated_at=jobs_at,
         api_version=fetched.api_version,
         slurm_version=fetched.slurm_version,
         data=data,
@@ -77,6 +82,8 @@ class Source(Protocol):
     async def fetch(self) -> Fetched: ...
 
     async def job_script(self, job_id: int) -> tuple[str | None, str | None]: ...
+
+    def pause(self) -> float: ...
 
     async def close(self) -> None: ...
 
@@ -97,6 +104,9 @@ class DemoSource:
         script = self.cluster.job_script(job_id)
         return (script, None) if script else (None, "not_stored")
 
+    def pause(self) -> float:
+        return 0.0
+
     async def close(self) -> None:
         pass
 
@@ -112,6 +122,11 @@ class ClusterState:
         self.error: str | None = None
         self.source: Source
         self.layout: Layout | None
+        # What is actually used: nothing is fetched more often than the cluster is polled,
+        # and the demo source makes everything anew on every poll.
+        poll = config.poll_interval
+        self.jobs_interval = poll if config.demo else max(config.jobs_interval or poll, poll)
+        self.accounting_interval = poll if config.demo else max(config.accounting_interval, poll)
         topo = config.topology
         if config.demo:
             demo = DemoSource(config.demo)
@@ -120,7 +135,11 @@ class ClusterState:
             self.layout = load_layout(topo) if uses_files else demo.cluster.layout()
         else:
             assert config.slurmrestd is not None
-            self.source = SlurmrestdClient(config.slurmrestd, config.accounting_interval)
+            self.source = SlurmrestdClient(
+                config.slurmrestd,
+                accounting_interval=self.accounting_interval,
+                jobs_interval=self.jobs_interval,
+            )
             self.layout = load_layout(topo)
         self.scripts = ScriptCache(self.source.job_script)
 
@@ -138,7 +157,7 @@ class ClusterState:
             snapshot = await asyncio.to_thread(
                 build_snapshot, fetched, self.layout, int(time.time())
             )
-            del fetched  # the raw responses are not kept beyond normalisation
+            del fetched  # only the client keeps the raw answers it reuses
             self.snapshot, self.error = snapshot, None
             self.scripts.retain(snapshot.jobs_by_id)
         except Exception as err:
@@ -160,7 +179,7 @@ class ClusterState:
             started = time.monotonic()
             await self.refresh()
             elapsed = time.monotonic() - started
-            await asyncio.sleep(max(1.0, self.config.poll_interval - elapsed))
+            await asyncio.sleep(max(1.0, self.config.poll_interval - elapsed, self.source.pause()))
 
     def summary(self) -> dict[str, Any]:
         """The ``/api/clusters`` entry."""
@@ -176,6 +195,8 @@ class ClusterState:
             "api_version": snap.api_version if snap else None,
             "updated_at": snap.updated_at if snap else None,
             "poll_interval": self.config.poll_interval,
+            "jobs_interval": self.jobs_interval,
+            "accounting_interval": self.accounting_interval,
             "summary": snap.data.summary if snap else None,
         }
 

@@ -13,6 +13,7 @@ export function JobDrawer(props: { id: string; clusterId: string; onClose: () =>
   const now = useNow();
   const j = res.data?.job;
   const updatedAt = res.data?.updated_at ?? now;
+  const computedAt = res.data?.computed_at ?? updatedAt;
 
   return (
     <Drawer
@@ -31,7 +32,7 @@ export function JobDrawer(props: { id: string; clusterId: string; onClose: () =>
             <JobState state={j.state} />
             {j.state_reason ? <span className="dim">{j.state_reason}</span> : null}
           </div>
-          <Timeline job={j} updatedAt={updatedAt} now={now} />
+          <Timeline job={j} updatedAt={computedAt} now={now} />
           <Section title="Job">
             <Facts
               items={[

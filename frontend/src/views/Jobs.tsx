@@ -4,7 +4,7 @@ import type { Job } from "../api/types";
 import { DataTable, useSortedRows, type Column } from "../components/DataTable";
 import { JobDrawer } from "../components/JobDrawer";
 import { Chip, JobState, LoadError, Loading } from "../components/ui";
-import { DASH, fmtClock, fmtDuration, fmtInt, fmtMem, fmtPct, fmtTime } from "../lib/format";
+import { DASH, fmtAge, fmtClock, fmtDuration, fmtInt, fmtMem, fmtPct, fmtTime } from "../lib/format";
 import {
   addFilterValue,
   distinctValues,
@@ -52,7 +52,8 @@ export function JobsView() {
   const deferred = useDeferredValue(filterKey);
 
   const jobs = useMemo(() => res.data?.jobs ?? [], [res.data]);
-  const updatedAt = res.data?.updated_at ?? 0;
+  // Progress is computed at the latest poll, even when the job list itself is older.
+  const updatedAt = res.data?.computed_at ?? res.data?.updated_at ?? 0;
   const filtered = useMemo(() => filterJobs(jobs, readJobFilter(new URLSearchParams(deferred))), [jobs, deferred]);
 
   const stateCounts = useMemo(() => distinctValues(jobs, "state"), [jobs]);
@@ -144,8 +145,11 @@ export function JobsView() {
           })}
         </div>
         <AddFilter jobs={jobs} onAdd={(k, v) => setFilter(addFilterValue(filter, k, v))} />
-        <span className="toolbar-count num" aria-live="polite">
-          {isJobFilterActive(filter) ? `${fmtInt(filtered.length)} of ${fmtInt(jobs.length)} jobs` : `${fmtInt(jobs.length)} jobs`}
+        <span className="toolbar-count num">
+          <span aria-live="polite">
+            {isJobFilterActive(filter) ? `${fmtInt(filtered.length)} of ${fmtInt(jobs.length)} jobs` : `${fmtInt(jobs.length)} jobs`}
+          </span>
+          <ListAge at={res.data.updated_at} />
         </span>
       </div>
       {chips.length || filter.node || filter.q ? (
@@ -183,6 +187,12 @@ export function JobsView() {
 }
 
 const idTie = (j: Job) => j.id;
+
+/** Age of the job list, which can be older than the rest of the cluster's data. */
+function ListAge({ at }: { at: number }) {
+  const now = useNow();
+  return <span className="dim" title={new Date(at * 1000).toLocaleString()}> · listed {fmtAge(at, now)}</span>;
+}
 
 function FilterLink(props: { value: string | null; onClick?: (e: MouseEvent) => void }) {
   if (!props.value) return <span className="dim">{DASH}</span>;

@@ -11,7 +11,7 @@ import re
 import ssl
 import sys
 import time
-from collections.abc import Iterator
+from collections.abc import Awaitable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -29,7 +29,8 @@ log = logging.getLogger(__name__)
 # prefers it (or the newest older one) and only uses a newer one when nothing else works.
 MAX_TESTED = 44
 OLDEST_SUPPORTED = 40
-SLURM_ENDPOINTS = ("nodes", "jobs", "partitions", "reservations")
+# Fetched together with /ping. /jobs is fetched on its own, as it is far slower.
+CHEAP_ENDPOINTS = ("nodes", "partitions", "reservations")
 SLURMDB_ENDPOINTS = ("qos", "accounts", "associations")
 JWT_LIFETIME_S = 300
 # After this many failed polls in a row the cached API version is discovered again,
@@ -41,6 +42,11 @@ AUTH_STATUSES = {401, 403, 511}
 # Polls start about poll_interval apart, give or take timer jitter. Without this slack an
 # interval equal to the poll interval would be missed on every other poll.
 INTERVAL_SLACK_S = 1.0
+# A group of requests (ping, nodes, partitions and reservations; jobs; accounting) is not
+# started again before slurmrestd has had LOAD_FACTOR times as long as the group's last
+# run to itself. A 20 s /jobs answer is then asked for at most every 100 s, while 0.3 s
+# answers change nothing. This way the dashboard alone never keeps slurmrestd busy.
+LOAD_FACTOR = 4
 _VERSION_PATH = re.compile(r"^/slurm/v0\.0\.(\d+)/")
 _NUMBER_KEYS = frozenset(("set", "infinite", "number"))
 
@@ -60,6 +66,8 @@ class Fetched:
     api_version: str
     slurm_version: str | None
     raw: dict[str, dict[str, Any] | None]
+    # Wall time the job list was fetched, when it comes from an earlier poll.
+    jobs_at: int | None = None
 
 
 def _compact(obj: dict[str, Any]) -> Any:
@@ -241,12 +249,46 @@ async def _parse_stream(response: httpx.Response) -> Any:
     return await parser
 
 
+class _Pace:
+    """When a group of requests may run again: ``interval`` after its last success, and
+    not before slurmrestd has rested LOAD_FACTOR times as long as the last run took."""
+
+    def __init__(self, interval: float = 0) -> None:
+        self.interval = interval
+        self.succeeded: float | None = None  # start of the last successful run
+        self.finished = 0.0
+        self.took = 0.0
+
+    def rested_at(self) -> float:
+        return self.finished + LOAD_FACTOR * self.took
+
+    def interval_passed(self, now: float) -> bool:
+        return self.succeeded is None or now - self.succeeded >= self.interval - INTERVAL_SLACK_S
+
+    def due(self, now: float) -> bool:
+        return self.interval_passed(now) and now >= self.rested_at()
+
+    async def run(self, requests: list[Awaitable[Any]]) -> list[Any]:
+        """Await the requests concurrently and time them. Exceptions are returned."""
+        if not requests:
+            return []
+        started = time.monotonic()
+        results = await asyncio.gather(*requests, return_exceptions=True)
+        self.finished = time.monotonic()
+        self.took = self.finished - started
+        if all(isinstance(r, dict) for r in results):
+            self.succeeded = started
+        return results
+
+
 class SlurmrestdClient:
     def __init__(
-        self, cfg: SlurmrestdConfig, accounting_interval: float = DEFAULT_ACCOUNTING_INTERVAL
+        self,
+        cfg: SlurmrestdConfig,
+        accounting_interval: float = DEFAULT_ACCOUNTING_INTERVAL,
+        jobs_interval: float = 0,
     ) -> None:
         self.cfg = cfg
-        self.accounting_interval = accounting_interval
         verify: ssl.SSLContext | bool = cfg.verify_tls
         if cfg.verify_tls and cfg.ca_file:
             verify = ssl.create_default_context(cafile=cfg.ca_file)
@@ -259,9 +301,14 @@ class SlurmrestdClient:
         self._rediscover_at = 0.0
         self._openapi_at = 0.0
         self._warned_untested = False
-        # Last good answer of each slurmdb endpoint, and when all of them were last fetched.
-        self._accounting: dict[str, dict[str, Any] | None] = dict.fromkeys(SLURMDB_ENDPOINTS)
-        self._accounting_at: float | None = None
+        self._slurm = _Pace()
+        self._jobs = _Pace(jobs_interval)
+        self._accounting = _Pace(accounting_interval)
+        self._told_slow_jobs = False
+        # Last good (compacted) answers, reused until they are fetched again.
+        self._job_list: dict[str, Any] | None = None
+        self._job_list_at = 0
+        self._slurmdb: dict[str, dict[str, Any] | None] = dict.fromkeys(SLURMDB_ENDPOINTS)
 
     async def close(self) -> None:
         await self._http.aclose()
@@ -400,22 +447,33 @@ class SlurmrestdClient:
             self._rediscover_at = now + self._backoff
             self._backoff = min(self._backoff * 2, MAX_BACKOFF_S)
 
-    def _accounting_due(self, now: float) -> bool:
-        if self._accounting_at is None:
-            return True
-        return now - self._accounting_at >= self.accounting_interval - INTERVAL_SLACK_S
+    def pause(self) -> float:
+        """Seconds the next poll must wait so that /ping, nodes, partitions and
+        reservations respect LOAD_FACTOR too."""
+        return max(0.0, self._slurm.rested_at() - time.monotonic())
 
-    def _keep_accounting(self, answers: list[Any], started: float) -> None:
-        """Remember good slurmdb answers. A failed one keeps the previous answer and makes
-        the next poll ask again instead of waiting a full interval."""
-        complete = True
+    def _jobs_due(self, now: float) -> bool:
+        if self._job_list is None:
+            return True  # nothing to show without a job list
+        pace = self._jobs
+        if pace.interval_passed(now) and now < pace.rested_at() and not self._told_slow_jobs:
+            self._told_slow_jobs = True
+            log.info(
+                "%s: /jobs took %.0f s, so the job list is refreshed at most every %.0f s "
+                "instead of every %.0f s, to leave slurmrestd time for other clients",
+                self.cfg.url,
+                pace.took,
+                (LOAD_FACTOR + 1) * pace.took,
+                pace.interval,
+            )
+        return pace.due(now)
+
+    def _keep_slurmdb(self, answers: list[Any]) -> None:
+        """A failed slurmdb request keeps the previous answer. It is asked for again on the
+        next poll, since only a complete success restarts the accounting interval."""
         for name, answer in zip(SLURMDB_ENDPOINTS, answers, strict=True):
             if isinstance(answer, dict):
-                self._accounting[name] = answer
-            else:
-                complete = False
-        if complete:
-            self._accounting_at = started
+                self._slurmdb[name] = answer
 
     async def fetch(self) -> Fetched:
         try:
@@ -430,27 +488,37 @@ class SlurmrestdClient:
             self._version = await self.discover_version(headers)
             log.info("%s: using slurmrestd API %s", self.cfg.url, self._version)
         version = self._version
-        started = time.monotonic()
-        slurm = [f"/slurm/{version}/{name}" for name in ("ping", *SLURM_ENDPOINTS)]
+        now = time.monotonic()
+        cheap = [f"/slurm/{version}/{name}" for name in ("ping", *CHEAP_ENDPOINTS)]
+        jobs = [f"/slurm/{version}/jobs"] if self._jobs_due(now) else []
         slurmdb = (
             [f"/slurmdb/{version}/{name}" for name in SLURMDB_ENDPOINTS]
-            if self._accounting_due(started)
+            if self._accounting.due(now)
             else []
         )
-        results = await asyncio.gather(
-            *(self._get(path, headers) for path in slurm),
-            *(self._optional(path, headers) for path in slurmdb),
-            return_exceptions=True,
+        cheap_results, jobs_results, slurmdb_results = await asyncio.gather(
+            self._slurm.run([self._get(path, headers) for path in cheap]),
+            self._jobs.run([self._get(path, headers) for path in jobs]),
+            self._accounting.run([self._optional(path, headers) for path in slurmdb]),
         )
-        if slurmdb:
-            self._keep_accounting(results[len(slurm) :], started)
-        results = results[: len(slurm)]
+        if slurmdb_results:
+            self._keep_slurmdb(slurmdb_results)
+        if jobs_results and isinstance(jobs_results[0], dict):
+            self._job_list, self._job_list_at = jobs_results[0], int(time.time())
+        results = (*cheap_results, *jobs_results)
         if error := next((r for r in results if isinstance(r, BaseException)), None):
             raise error
         self._failures, self._backoff = 0, BACKOFF_S
-        ping, *raw = results
+        ping, nodes, partitions, reservations = cheap_results
         return Fetched(
             api_version=version,
             slurm_version=slurm_version(ping),
-            raw={**dict(zip(SLURM_ENDPOINTS, raw, strict=True)), **self._accounting},
+            raw={
+                "nodes": nodes,
+                "jobs": self._job_list,
+                "partitions": partitions,
+                "reservations": reservations,
+                **self._slurmdb,
+            },
+            jobs_at=None if jobs_results else self._job_list_at,
         )

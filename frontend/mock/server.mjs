@@ -745,7 +745,7 @@ const ALPS = {
   lag: 0,
   meta: {
     id: "alps", name: "Alps", description: "HPE Cray EX: GH200, A100 and CPU nodes",
-    demo: false, status: "ok", error: null, poll_interval: 10,
+    demo: false, status: "ok", error: null, poll_interval: 10, jobs_interval: 30, accounting_interval: 600,
   },
   layout: buildAlpsLayout,
   users: 40,
@@ -777,7 +777,8 @@ const EIGER = {
   lag: 300,
   meta: {
     id: "eiger", name: "Eiger", description: "HPE Cray EX: AMD EPYC CPU nodes",
-    demo: true, status: "stale", error: "slurmrestd timeout after 30s", poll_interval: 20,
+    demo: true, status: "stale", error: "slurmrestd timeout after 30s", poll_interval: 20, jobs_interval: 20,
+    accounting_interval: 20,
   },
   layout: buildEigerLayout,
   users: 25,
@@ -805,6 +806,8 @@ const buildMs = Math.round(performance.now() - t0);
 
 const nowS = () => Math.floor(Date.now() / 1000);
 const stampOf = (c) => Math.floor((nowS() - c.lag) / c.poll_interval) * c.poll_interval;
+// The job list can be older than the poll: it is read every jobs_interval seconds.
+const jobsStampOf = (c) => Math.floor((nowS() - c.lag) / c.jobs_interval) * c.jobs_interval;
 
 function jobView(j, stamp) {
   const running = j.state === "RUNNING";
@@ -975,14 +978,16 @@ function reservationView(r, stamp) {
 const DOWN_CLUSTER = {
   id: "todi", name: "Todi", description: "Unreachable test cluster", demo: false, status: "down",
   error: "cannot connect to slurmrestd at http://todi-rest:6820: connection refused",
-  slurm_version: null, api_version: null, updated_at: null, poll_interval: 20, summary: null,
+  slurm_version: null, api_version: null, updated_at: null, poll_interval: 20, jobs_interval: 20,
+  accounting_interval: 600, summary: null,
 };
 
 function clusterView(c) {
   return {
     id: c.id, name: c.name, description: c.description, demo: c.demo, status: c.status,
     error: c.error, slurm_version: SLURM_VERSION, api_version: API_VERSION,
-    updated_at: stampOf(c), poll_interval: c.poll_interval, summary: c.summary,
+    updated_at: stampOf(c), poll_interval: c.poll_interval, jobs_interval: c.jobs_interval,
+    accounting_interval: c.accounting_interval, summary: c.summary,
   };
 }
 
@@ -1007,6 +1012,7 @@ function route(path) {
   const stamp = stampOf(c);
   const key = String(stamp);
   const stamped = (payload) => ({ key, build: () => ({ updated_at: stamp, ...payload() }) });
+  const jobsStamped = (payload) => ({ key, build: () => ({ updated_at: jobsStampOf(c), computed_at: stamp, ...payload() }) });
 
   if (extra !== undefined) {
     if (res !== "jobs" || extra !== "script") return notFound("Not Found");
@@ -1023,13 +1029,13 @@ function route(path) {
     if (res === "jobs") {
       const j = /^\d+$/.test(sub) ? c.jobById.get(Number(sub)) : undefined;
       if (!j) return notFound(`job '${sub}' not found`);
-      return stamped(() => ({ job: jobDetail(j, stamp) }));
+      return jobsStamped(() => ({ job: jobDetail(j, stamp) }));
     }
     return notFound("Not Found");
   }
   switch (res) {
     case "nodes": return stamped(() => ({ nodes: c.nodes.map((n) => n.view) }));
-    case "jobs": return stamped(() => ({ jobs: c.jobs.map((j) => jobView(j, stamp)) }));
+    case "jobs": return jobsStamped(() => ({ jobs: c.jobs.map((j) => jobView(j, stamp)) }));
     case "partitions": return stamped(() => ({ partitions: c.partitions }));
     case "reservations": return stamped(() => ({ reservations: c.reservations.map((r) => reservationView(r, stamp)) }));
     case "qos": return stamped(() => ({ qos: QOS_LIST }));

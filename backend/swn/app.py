@@ -153,7 +153,7 @@ def _api(store: Store, config: Config, app_version: str) -> APIRouter:
         if not config.show_job_commands:
             # Command lines can carry passwords or keys.
             detail["command"] = detail["submit_line"] = None
-        body = {"updated_at": snap.updated_at, "job": detail}
+        body = {"updated_at": snap.jobs_updated_at, "computed_at": snap.updated_at, "job": detail}
         return payload_response(request, make_payload(body))
 
     @get("/clusters/{cluster_id}/jobs/{job_id}/script")

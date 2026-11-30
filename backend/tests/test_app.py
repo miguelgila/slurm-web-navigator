@@ -32,6 +32,7 @@ def test_clusters(client):
     assert demo["id"] == "demo" and demo["demo"] is True and demo["status"] == "ok"
     assert demo["slurm_version"] and demo["api_version"].startswith("v0.0.")
     assert demo["poll_interval"] == 20 and isinstance(demo["updated_at"], int)
+    assert demo["jobs_interval"] == demo["accounting_interval"] == 20
     assert set(demo["summary"]["nodes"]["by_state"]) == set(STATE_KEYS)
     assert demo["summary"]["nodes"]["total"] == 400
     assert dead["status"] == "down" and dead["summary"] is None and dead["demo"] is False
@@ -81,9 +82,11 @@ def test_node_detail(client):
 
 
 def test_job_detail(client):
-    job = client.get("/api/clusters/demo/jobs").json()["jobs"][0]
+    jobs = client.get("/api/clusters/demo/jobs").json()
+    job = jobs["jobs"][0]
     body = client.get(f"/api/clusters/demo/jobs/{job['id']}").json()
     assert body["job"]["id"] == job["id"]
+    assert body["updated_at"] == jobs["updated_at"] and body["computed_at"] == jobs["computed_at"]
     assert {"command", "work_dir", "stdout", "tres_req", "exit_code", "node_list"} <= set(
         body["job"]
     )

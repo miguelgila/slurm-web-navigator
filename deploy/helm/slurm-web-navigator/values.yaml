@@ -36,6 +36,7 @@ commonLabels: {}
 #   config:
 #     server:
 #       poll_interval: 20
+#       jobs_interval: 60          # the job list is read this often (default: every poll)
 #       accounting_interval: 600   # QOS and accounts are read this often
 #       show_job_commands: true    # set to false to hide job command lines
 #       show_job_scripts: true     # set to false to hide job batch scripts
