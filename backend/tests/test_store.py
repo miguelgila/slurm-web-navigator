@@ -1,7 +1,7 @@
 import logging
 
-from swn.config import ClusterConfig, DemoConfig
-from swn.slurmrestd import Fetched
+from swn.config import ClusterConfig, DemoConfig, SlurmrestdConfig
+from swn.slurmrestd import Fetched, SlurmrestdClient
 from swn.store import ClusterState, make_payload
 from tests.conftest import ENDPOINTS, load_fixture
 
@@ -77,3 +77,15 @@ async def test_logs_failures_and_transitions_only(caplog):
         "cluster t: poll failed (stale): TimeoutError",
         "cluster t: ok (Slurm 24.11.3, API v0.0.42)",
     ]
+
+
+def test_slurmrestd_client_gets_the_accounting_interval():
+    config = ClusterConfig(
+        id="t",
+        name="T",
+        poll_interval=20,
+        accounting_interval=300,
+        slurmrestd=SlurmrestdConfig(url="http://slurmrestd.test:6820"),
+    )
+    source = ClusterState(config).source
+    assert isinstance(source, SlurmrestdClient) and source.accounting_interval == 300

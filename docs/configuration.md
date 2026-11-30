@@ -15,6 +15,7 @@ What is used, in order:
 ```yaml
 server:
   poll_interval: 20            # seconds between refreshes, default for all clusters
+  accounting_interval: 600     # seconds between reads of QOS and accounts (see "Refresh intervals")
   show_job_commands: true      # show the command line of jobs
   show_job_scripts: true       # show the batch script of jobs (see "Job scripts")
 
@@ -31,6 +32,7 @@ clusters:
       ca_file: null            # CA bundle for https with a private CA
       timeout: 30
     poll_interval: 30          # optional, overrides the default
+    accounting_interval: 900   # optional, overrides the default
     topology:
       source: auto             # auto | file | layout | inferred | none
       file: /etc/swn/topology/daint-topology.conf
@@ -47,6 +49,19 @@ clusters:
     name: Demo
     demo: { nodes: 5000 }      # a made-up cluster, no slurmrestd needed
 ```
+
+## Refresh intervals
+
+Every `poll_interval` seconds the dashboard asks slurmrestd for nodes, jobs,
+partitions and reservations.
+
+QOS, accounts and associations come from accounting (slurmdbd). They rarely
+change, and on a large site associations alone can keep slurmrestd busy for
+seconds, so they are read only every `accounting_interval` seconds (default
+600, that is 10 minutes). The account tree still shows live running and
+pending job counts: those come from the job list, which is refreshed on every
+poll. If accounting does not answer, the last good answer is kept and asked for
+again on the next poll.
 
 ## Tokens
 
