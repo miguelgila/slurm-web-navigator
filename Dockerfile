@@ -22,7 +22,7 @@ COPY frontend/ ./
 RUN npm run build
 
 # ---------------------------------------------------------------------------
-FROM python:3.12-slim AS backend
+FROM python:3.15-slim AS backend
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1 \
     PIP_NO_INPUT=1
 RUN python -m venv /opt/venv
@@ -33,7 +33,7 @@ RUN --mount=type=cache,target=/root/.cache/pip \
 RUN /opt/venv/bin/python -m pip uninstall -y pip
 
 # ---------------------------------------------------------------------------
-FROM python:3.12-slim AS runtime
+FROM python:3.15-slim AS runtime
 
 ARG VERSION=dev
 ARG REVISION=unknown
