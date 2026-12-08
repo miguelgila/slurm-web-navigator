@@ -66,9 +66,9 @@ fi
 
 say "reservations"
 scontrol create reservation ReservationName=workshop StartTime=now Duration=7-00:00:00 \
-    Nodes=nid[001044-001045] Users=alice,bob Flags=IGNORE_JOBS || true
+    Nodes="nid[001044-001045]" Users=alice,bob Flags=IGNORE_JOBS || true
 scontrol create reservation ReservationName=gh200-maint StartTime=now+1day Duration=04:00:00 \
-    Nodes=nid[002012-002014] Users=root Flags=MAINT,IGNORE_JOBS || true
+    Nodes="nid[002012-002014]" Users=root Flags=MAINT,IGNORE_JOBS || true
 
 say "node states"
 scontrol update NodeName=nid001046 State=DRAIN Reason="bad DIMM, ticket 1234"
@@ -99,16 +99,16 @@ LONG="--wrap=sleep 86400"
 JOBS=/opt/swn/jobs
 
 # Whole-node jobs: nodes ALLOCATED
-run alice -p normal -N 2 --exclusive -t 1-00:00:00 -J sim-big   -w nid[001000-001001] "$LONG"
-run bob   -p normal -N 2 --exclusive -t 20:00:00   -J mhd-run   -w nid[001002-001003] "$LONG"
-run carol -p normal -N 4 --exclusive -t 12:00:00   -J lattice   -w nid[001004-001007] "$LONG"
+run alice -p normal -N 2 --exclusive -t 1-00:00:00 -J sim-big   -w "nid[001000-001001]" "$LONG"
+run bob   -p normal -N 2 --exclusive -t 20:00:00   -J mhd-run   -w "nid[001002-001003]" "$LONG"
+run carol -p normal -N 4 --exclusive -t 12:00:00   -J lattice   -w "nid[001004-001007]" "$LONG"
 
 # Partial jobs: nodes MIXED (cores and memory)
 run alice -w nid001008 --comment="checkpoint every 2h" "$JOBS/post-proc.sbatch"
 run bob   -p normal -n 8  --mem=100G  -t 08:00:00 -J analysis   -w nid001008 "$LONG"
 run carol -p normal -n 32 --mem-per-cpu=2G -t 06:00:00 -J mc-gen -w nid001009 "$LONG"
 run dave  -p normal -n 4  --mem=8G    -t 04:00:00 -J dft-small  -w nid001010 "$LONG"
-run dave  -p normal -N 2 -n 48 --mem=64G -t 12:00:00 -J dft-medium -w nid[001011-001012] "$LONG"
+run dave  -p normal -N 2 -n 48 --mem=64G -t 12:00:00 -J dft-medium -w "nid[001011-001012]" "$LONG"
 run heidi -p normal -n 1  --mem=1G    -t 02:00:00 -J monitor    -w nid001013 "$LONG"
 run heidi -p normal -c 64 --mem=250G  -t 03:00:00 -J stream     -w nid001014 "$LONG"
 
@@ -129,15 +129,15 @@ run erin  -p gpu-gh200 --gres=gpu:gh200:1 -c 72  --mem=100G -t 08:00:00 -J ft-sm
 run erin  -p gpu-gh200 --gres=gpu:gh200:1 -c 72  --mem=100G -t 08:00:00 -J ft-small2 -w nid002001 "$LONG"
 run frank -p gpu-gh200 --gres=gpu:gh200:1 -c 36  --mem=50G  -t 06:00:00 -J eval      -w nid002001 "$LONG"
 run frank -w nid002002 "$JOBS/ft-medium.sbatch"
-run grace -p gpu-gh200 --gpus-per-node=gh200:4 -N 3 --exclusive -t 12:00:00 -J pretrain -w nid[002003-002005] "$LONG"
+run grace -p gpu-gh200 --gpus-per-node=gh200:4 -N 3 --exclusive -t 12:00:00 -J pretrain -w "nid[002003-002005]" "$LONG"
 run erin  -p gpu-gh200 --gpus=gh200:4 -N 1 -c 288 --mem=400G -t 12:00:00 -J infer-node -w nid002006 "$LONG"
 
 # A100: partial GPU use and whole nodes
 run grace -p gpu-a100 --gres=gpu:a100:1 -c 8  --mem=32G  -t 1-00:00:00 -J seg-train -w nid003000 "$LONG"
 run grace -p gpu-a100 --gres=gpu:a100:2 -c 16 --mem=64G  -t 1-00:00:00 -J det-train -w nid003000 "$LONG"
 run frank -p gpu-a100 --gres=gpu:a100:2 -c 32 --mem=128G -t 1-00:00:00 -J tok-train -w nid003001 "$LONG"
-run heidi -p gpu-a100 --gpus-per-node=a100:8 -N 2 --exclusive -t 2-00:00:00 -J nccl-bench -w nid[003002-003003] "$LONG"
-run erin  -p gpu-a100 --gpus-per-node=a100:8 -N 2 --exclusive -t 2-00:00:00 -J llm-70b -w nid[003004-003005] "$LONG"
+run heidi -p gpu-a100 --gpus-per-node=a100:8 -N 2 --exclusive -t 2-00:00:00 -J nccl-bench -w "nid[003002-003003]" "$LONG"
+run erin  -p gpu-a100 --gpus-per-node=a100:8 -N 2 --exclusive -t 2-00:00:00 -J llm-70b -w "nid[003004-003005]" "$LONG"
 
 # Let the scheduler place phase one before anything competes for nodes.
 wait_running

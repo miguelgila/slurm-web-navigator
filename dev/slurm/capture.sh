@@ -22,7 +22,7 @@ versions="$(jq -r '.paths | keys[]' "$openapi" | sed -n 's#^/slurm/\(v[0-9.]*\)/
 newest="$(echo "$versions" | tail -1)"
 oldest="$(echo "$versions" | head -1)"
 release="$(get "/slurm/$newest/ping" | jq -r '.meta.slurm.release')"
-echo "slurm $release, data parsers: $(echo $versions)"
+echo "slurm $release, data parsers: ${versions//$'\n'/ }"
 
 capture() { # api-version dir
     local v=$1 dir=$2
