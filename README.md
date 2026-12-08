@@ -97,6 +97,8 @@ Images and the chart are built and published by GitHub Actions: every push to
 
 - Tested against Slurm 25.11 (slurmrestd API v0.0.41 to v0.0.44). The API
   version is detected automatically.
+- Tested on real hardware up to about 950 nodes. Larger sizes have only been
+  tried with the made-up demo cluster (5,000 nodes).
 - slurmrestd does not expose the network topology, so the node map needs a
   `topology.conf` or a layout file. Without one, nodes are grouped by name.
 - slurmrestd looks up the name of every client that connects. If reverse DNS
