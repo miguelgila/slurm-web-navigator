@@ -7,7 +7,7 @@ name = "swn"
 dynamic = ["version"]
 description = "Read-only web dashboard for Slurm clusters, fed by slurmrestd"
 readme = "README.md"
-license = "Apache-2.0"
+license = "BSD-3-Clause"
 requires-python = ">=3.12"
 dependencies = [
   "fastapi>=0.115",
